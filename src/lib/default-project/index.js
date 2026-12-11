@@ -1,10 +1,10 @@
 import projectData from './project-data';
 
-/* eslint-disable import/no-unresolved */
-import overrideDefaultProject from '!arraybuffer-loader!./override-default-project.sb3';
-import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg';
-import costume1 from '!raw-loader!./dango-cat.svg';
-/* eslint-enable import/no-unresolved */
+// @why override-default-project.sb3 是 0 字节占位文件，原 arraybuffer-loader 只为产出
+// 一个 byteLength=0 的 ArrayBuffer；直接内联等价对象，省掉 loader 与空二进制文件。
+const overrideDefaultProject = new ArrayBuffer(0);
+import backdrop from './cd21514d0531fdffb22204e0ec5ed84a.svg?raw';
+import costume1 from './dango-cat.svg?raw';
 import {TextEncoder} from '../tw-text-encoder';
 
 const defaultProject = translator => {

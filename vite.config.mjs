@@ -4,10 +4,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {webpackInlineLoaderCompat} from './vite-plugins/webpack-loader-compat.mjs';
 import {jsonImport} from './vite-plugins/json-import.mjs';
-import {umdDefaultExport} from './vite-plugins/umd-default-export.mjs';
 import {cssModulesCompat} from './vite-plugins/css-modules-compat.mjs';
 import {cjsNamedExports} from './vite-plugins/cjs-named-exports.mjs';
 import {syncRequire} from './vite-plugins/sync-require.mjs';
+import {twRecolor} from './vite-plugins/tw-recolor.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.ROOT || '/';
@@ -86,9 +86,9 @@ export default defineConfig({
         // `!raw-loader!` 导入），在 rolldownOptions 侧处理 CJS 包的预打包
         // （vm/render/storage 里的 require('worker-loader!...')）。漏掉任一处都会
         // 出现 "No such file or directory" 而不是语法错误，很难从报错反推。
+        twRecolor(),
         webpackInlineLoaderCompat(),
         jsonImport(),
-        umdDefaultExport(),
         cssModulesCompat(),
         cjsNamedExports(),
         syncRequire(),

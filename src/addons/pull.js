@@ -266,12 +266,12 @@ const generateRuntimeEntry = (id, manifest, assets) => {
 
     for (const userstyle of manifest.userstyles || []) {
         const src = userstyle.url;
-        const importName = importSection.add(`!css-loader!./${src}`, 'css');
+        const importName = importSection.add(`./${src}?inline`, 'css');
         exportSection += `  ${JSON.stringify(src)}: ${importName},\n`;
     }
 
     for (const assetName of assets) {
-        const importName = importSection.add(`!url-loader!./${assetName}`, 'asset');
+        const importName = importSection.add(`./${assetName}?url`, 'asset');
         exportSection += `  ${JSON.stringify(assetName)}: ${importName},\n`;
     }
 
@@ -416,7 +416,7 @@ const generateEntries = (items, callback) => {
             // eslint-disable-next-line max-len
             exportSection += `  ${JSON.stringify(i)}: () => import(/* webpackChunkName: ${JSON.stringify(name)} */ ${JSON.stringify(src)}),\n`;
         } else if (type === 'lazy-require') {
-            exportSection += `  ${JSON.stringify(i)}: () => require(${JSON.stringify(src)}),\n`;
+            exportSection += `  ${JSON.stringify(i)}: () => import(${JSON.stringify(src)}).then(m => m.default ?? m),\n`;
         } else if (type === 'eager-import') {
             const importName = importSection.add(src, i);
             exportSection += `  ${JSON.stringify(i)}: ${importName},\n`;

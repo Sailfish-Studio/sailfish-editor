@@ -1,5 +1,4 @@
-// eslint-disable-next-line import/no-unresolved
-import soundThumbnail from '!base64-loader!./sound-thumbnail.png';
+import soundThumbnail from './sound-thumbnail.png?url';
 
 const soundPayload = sound => {
     const assetDataUrl = sound.asset.encodeDataURI();
