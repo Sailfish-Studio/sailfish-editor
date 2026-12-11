@@ -12,13 +12,16 @@ import {readFileSync} from 'node:fs';
  * 生产构建 Rolldown 严格校验才炸 —— 排查成本极高。白名单只覆盖真实需要的 4 个文件。
  */
 
+// @why 用仓内相对片段匹配，不写死 monorepo 的 /apps/editor、/packages/vm 前缀：
+// 拆成独立仓后 editor 自己的源码在 <仓根>/src/，vm 等依赖在 node_modules/@sailfish/*/src/，
+// 绝对路径前缀两种布局下都不同，只有相对片段稳定。
 const TARGETS = new Map([
-    ['/apps/editor/src/lib/brand.js', {
+    ['/src/lib/brand.js', {
         named: ['APP_NAME', 'APP_SHORT_NAME', 'APP_ID', 'APP_WEBSITE']
     }],
-    ['/packages/vm/src/extension-support/argument-type.js', {}],
-    ['/packages/vm/src/extension-support/block-type.js', {}],
-    ['/apps/editor/src/generated/microbit-hex-url.cjs', {assetRequire: true}]
+    ['/src/extension-support/argument-type.js', {}],
+    ['/src/extension-support/block-type.js', {}],
+    ['/src/generated/microbit-hex-url.cjs', {assetRequire: true}]
 ]);
 
 const VIRTUAL_PREFIX = 'sf-cjs:';
