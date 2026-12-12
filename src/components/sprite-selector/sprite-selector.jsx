@@ -1,5 +1,6 @@
 import React from 'react';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 
 import Box from '../box/box.jsx';
 import SpriteInfo from '../../containers/sprite-info.jsx';

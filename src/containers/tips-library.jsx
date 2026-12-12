@@ -1,6 +1,7 @@
 import bindAll from '../lib/bind-all';
 import React from 'react';
-import {injectIntl, intlShape, defineMessages} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 
 import decksLibraryContent from '../lib/libraries/decks/index.jsx';
 import tutorialTags from '../lib/libraries/tutorial-tags';

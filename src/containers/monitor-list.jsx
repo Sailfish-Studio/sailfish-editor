@@ -1,6 +1,6 @@
 import bindAll from '../lib/bind-all';
 import React from 'react';
-import {injectIntl, intlShape} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 
 import {connect} from 'react-redux';
 import {moveMonitorRect, resetMonitorLayout} from '../reducers/monitor-layout';

@@ -1,7 +1,8 @@
 import classNames from 'classnames';
 import bindAll from '../../lib/bind-all';
 import React from 'react';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 
 import LibraryItem from '../../containers/library-item.jsx';
 import Modal from '../../containers/modal.jsx';

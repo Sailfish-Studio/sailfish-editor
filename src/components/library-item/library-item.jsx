@@ -1,4 +1,4 @@
-import {FormattedMessage, intlShape, defineMessages} from 'react-intl';
+import {FormattedMessage, defineMessages} from 'react-intl';
 import React from 'react';
 
 import Box from '../box/box.jsx';

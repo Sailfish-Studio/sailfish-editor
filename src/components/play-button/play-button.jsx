@@ -1,7 +1,8 @@
 import React from 'react';
 import classNames from 'classnames';
 
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 
 import styles from './play-button.module.css';
 

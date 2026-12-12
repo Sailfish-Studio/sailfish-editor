@@ -1,5 +1,6 @@
 import React from 'react';
-import {FormattedMessage, injectIntl, intlShape, defineMessages} from 'react-intl';
+import {FormattedMessage, defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import {connect} from 'react-redux';
 import classNames from 'classnames';
 import bindAll from '../../lib/bind-all';

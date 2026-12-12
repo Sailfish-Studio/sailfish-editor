@@ -3,7 +3,8 @@ import {connect} from 'react-redux';
 import bindAll from './bind-all';
 import VM from '@sailfish/vm';
 import log from './log';
-import {defineMessages, intlShape, injectIntl} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from './inject-intl';
 
 import {
     setUsername

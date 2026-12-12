@@ -1,5 +1,6 @@
 import {SB3FIX_HOMEPAGE} from '../../lib/service-endpoints';
-import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
+import {defineMessages, FormattedMessage} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import React from 'react';
 import Modal from '../../containers/modal.jsx';
 import styles from './invalid-project-modal.module.css';

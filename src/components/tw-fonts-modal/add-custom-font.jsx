@@ -1,5 +1,6 @@
 import React from 'react';
-import {injectIntl, intlShape, defineMessages, FormattedMessage} from 'react-intl';
+import {defineMessages, FormattedMessage} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import bindAll from '../../lib/bind-all';
 import styles from './fonts-modal.module.css';
 import LoadTemporaryFont from './load-temporary-font.jsx';

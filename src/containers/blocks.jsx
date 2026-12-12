@@ -4,7 +4,8 @@ import debounce from 'lodash.debounce';
 import defaultsDeep from 'lodash.defaultsdeep';
 import makeToolboxXML from '../lib/make-toolbox-xml';
 import React from 'react';
-import {intlShape, injectIntl, defineMessages} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import VMScratchBlocks from '../lib/blocks';
 import VM from '@sailfish/vm';
 

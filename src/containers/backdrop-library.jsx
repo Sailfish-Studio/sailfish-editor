@@ -1,6 +1,7 @@
 import bindAll from '../lib/bind-all';
 import React from 'react';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import VM from '@sailfish/vm';
 
 import {getBackdropLibrary} from '../lib/libraries/tw-async-libraries';

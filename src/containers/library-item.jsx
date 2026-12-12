@@ -1,6 +1,7 @@
 import bindAll from '../lib/bind-all';
 import React from 'react';
-import {injectIntl, intlShape, defineMessages} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 
 import LibraryItemComponent from '../components/library-item/library-item.jsx';
 

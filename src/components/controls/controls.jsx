@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import React from 'react';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 
 import GreenFlag from '../green-flag/green-flag.jsx';
 import StopAll from '../stop-all/stop-all.jsx';

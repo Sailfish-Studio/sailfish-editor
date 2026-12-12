@@ -1,6 +1,7 @@
 import React from 'react';
 import bindAll from '../lib/bind-all';
-import {defineMessages, intlShape, injectIntl} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import VM from '@sailfish/vm';
 
 import AssetPanel from '../components/asset-panel/asset-panel.jsx';

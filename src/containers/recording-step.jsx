@@ -2,7 +2,8 @@ import React from 'react';
 import bindAll from '../lib/bind-all';
 import RecordingStepComponent from '../components/record-modal/recording-step.jsx';
 import AudioRecorder from '../lib/audio/audio-recorder.js';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import log from '../lib/log';
 
 const messages = defineMessages({

@@ -4,7 +4,8 @@ import Waveform from '../waveform/waveform.jsx';
 import Meter from '../meter/meter.jsx';
 import AudioTrimmer from '../../containers/audio-trimmer.jsx';
 import TWRenderRecoloredImage from '../../lib/tw-recolor/render.jsx';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 
 import styles from './record-modal.module.css';
 import backIcon from './icon--back.svg?recolor';

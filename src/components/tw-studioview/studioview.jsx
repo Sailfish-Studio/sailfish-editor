@@ -1,7 +1,8 @@
 import React from 'react';
 import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 
 import StudioView from './studioview';
 import styles from './studioview.module.css';

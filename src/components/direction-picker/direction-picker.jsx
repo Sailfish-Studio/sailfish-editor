@@ -1,6 +1,7 @@
 import React from 'react';
-import Popover from 'react-popover';
-import {injectIntl, intlShape, defineMessages, FormattedMessage} from 'react-intl';
+import Popover from '../popover/popover.jsx';
+import {defineMessages, FormattedMessage} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 
 import Label from '../forms/label.jsx';
 import Input from '../forms/input.jsx';

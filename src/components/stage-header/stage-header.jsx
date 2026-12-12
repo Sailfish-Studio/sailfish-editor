@@ -1,5 +1,6 @@
 import classNames from 'classnames';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import React from 'react';
 import {connect} from 'react-redux';
 import VM from '@sailfish/vm';

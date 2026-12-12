@@ -1,6 +1,7 @@
 import bindAll from '../lib/bind-all';
 import React from 'react';
-import {injectIntl, intlShape, defineMessages} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 
 import monitorAdapter from '../lib/monitor-adapter.js';
 import MonitorComponent, {monitorModes} from '../components/monitor/monitor.jsx';

@@ -3,7 +3,7 @@ import {compose} from 'redux';
 import {connect} from 'react-redux';
 import ReactModal from 'react-modal';
 import VM from '@sailfish/vm';
-import {injectIntl, intlShape} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 
 import ErrorBoundaryHOC from '../lib/error-boundary-hoc.jsx';
 import ProjectLoadErrorComponent, {

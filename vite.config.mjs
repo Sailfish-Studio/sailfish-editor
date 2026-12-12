@@ -157,9 +157,7 @@ export default defineConfig({
             // 两个包在 GUI 内部替换实现
             'text-encoding': path.resolve(dirname, 'src/lib/tw-text-encoder'),
             // vm/render 直接 `class X extends EventEmitter`，必须指到浏览器版 events
-            events: path.resolve(dirname, 'node_modules/events/events.js'),
-            // react-virtualized@9 的 es 产物带 flow 类型导入，指向 commonjs 产物绕开
-            'react-virtualized': path.resolve(dirname, 'node_modules/react-virtualized/dist/commonjs/index.js')
+            events: path.resolve(dirname, 'node_modules/events/events.js')
         }
     },
     optimizeDeps: {

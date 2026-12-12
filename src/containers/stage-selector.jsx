@@ -1,7 +1,7 @@
 import bindAll from '../lib/bind-all';
 import omit from '../lib/omit';
 import React from 'react';
-import {intlShape, injectIntl} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 
 import {connect} from 'react-redux';
 import {openBackdropLibrary} from '../reducers/modals';

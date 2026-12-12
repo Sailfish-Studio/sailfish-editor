@@ -1,5 +1,5 @@
 import React from 'react';
-import {intlShape, injectIntl} from 'react-intl';
+import injectIntl from './inject-intl';
 import bindAll from './bind-all';
 import {connect} from 'react-redux';
 

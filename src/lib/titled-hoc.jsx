@@ -1,6 +1,7 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from './inject-intl';
 
 import {
     getIsAnyCreatingNewState,

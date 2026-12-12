@@ -1,13 +1,10 @@
-import {addLocaleData} from 'react-intl';
-
-import {localeData, isRtl} from '@sailfish/i18n';
+import {isRtl} from '@sailfish/i18n';
 import editorMessages from '@sailfish/i18n/locales/editor-msgs';
 import addAdditionalTranslations from '../lib/tw-translations/index.js';
 
 import {LANGUAGE_KEY} from '../lib/detect-locale.js';
 
 addAdditionalTranslations(editorMessages);
-addLocaleData(localeData);
 
 const UPDATE_LOCALES = '@sailfish/gui/locales/UPDATE_LOCALES';
 const SELECT_LOCALE = '@sailfish/gui/locales/SELECT_LOCALE';

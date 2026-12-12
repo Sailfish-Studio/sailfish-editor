@@ -1,7 +1,7 @@
 import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
-import {intlShape, injectIntl} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 
 import {
     openSpriteLibrary,

@@ -1,8 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import Draggable from 'react-draggable';
+import DraggableBox from '../draggable-box/draggable-box.jsx';
 import {FormattedMessage} from 'react-intl';
-import {ContextMenuTrigger} from 'react-contextmenu';
+import {ContextMenuTrigger} from '../context-menu/context-menu.jsx';
 import {BorderedMenuItem, ContextMenu, MenuItem} from '../context-menu/context-menu.jsx';
 import Box from '../box/box.jsx';
 import DefaultMonitor from './default-monitor.jsx';
@@ -46,7 +46,7 @@ const MonitorComponent = props => (
         holdToDisplay={props.mode === 'slider' ? -1 : 1000}
         id={`monitor-${props.id}`}
     >
-        <Draggable
+        <DraggableBox
             bounds=".monitor-overlay" // Class for monitor container
             cancel=".no-drag" // Class used for slider input to prevent drag
             defaultClassNameDragging={styles.dragging}
@@ -69,7 +69,7 @@ const MonitorComponent = props => (
                     ...props
                 })}
             </Box>
-        </Draggable>
+        </DraggableBox>
         {ReactDOM.createPortal((
             // Use a portal to render the context menu outside the flow to avoid
             // positioning conflicts between the monitors `transform: scale` and

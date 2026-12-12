@@ -4,7 +4,7 @@ Nearly identical code appears in scratch-www, and the two should
 eventually be consolidated.
 */
 
-import {injectIntl} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import React from 'react';
 import {connect} from 'react-redux';
 

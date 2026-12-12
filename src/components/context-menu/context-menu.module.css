@@ -36,3 +36,8 @@
 .menu-item-danger:hover {
     background: $error-primary;
 }
+
+.menu-item-disabled {
+    opacity: 0.5;
+    cursor: default;
+}

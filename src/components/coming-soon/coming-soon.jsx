@@ -1,8 +1,9 @@
 import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
-import {defineMessages, injectIntl, intlShape, FormattedMessage} from 'react-intl';
+import {defineMessages, FormattedMessage} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import React from 'react';
-import ReactTooltip from 'react-tooltip';
+import Tooltip from '../tooltip/tooltip.jsx';
 
 import styles from './coming-soon.module.css';
 
@@ -68,7 +69,7 @@ class ComingSoonContent extends React.Component {
     }
     render () {
         return (
-            <ReactTooltip
+            <Tooltip
                 afterHide={this.setHide}
                 afterShow={this.setShow}
                 className={classNames(

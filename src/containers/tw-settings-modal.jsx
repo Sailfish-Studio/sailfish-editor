@@ -1,5 +1,6 @@
 import React from 'react';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import bindAll from '../lib/bind-all';
 import {connect} from 'react-redux';
 import {closeSettingsModal} from '../reducers/modals';

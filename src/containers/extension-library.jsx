@@ -2,7 +2,8 @@ import {EXTENSIONS_ORIGIN, EXTENSIONS_METADATA_URL} from '../lib/service-endpoin
 import bindAll from '../lib/bind-all';
 import React from 'react';
 import VM from '@sailfish/vm';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import log from '../lib/log';
 
 import extensionLibraryContent, {

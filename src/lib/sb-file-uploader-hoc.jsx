@@ -1,6 +1,6 @@
 import bindAll from './bind-all';
 import React from 'react';
-import {intlShape, injectIntl} from 'react-intl';
+import injectIntl from './inject-intl';
 import {connect} from 'react-redux';
 import log from '../lib/log';
 import sharedMessages from './shared-messages';

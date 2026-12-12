@@ -1,7 +1,7 @@
 import React, {Fragment} from 'react';
 import classNames from 'classnames';
 import {FormattedMessage} from 'react-intl';
-import Draggable from 'react-draggable';
+import DraggableBox from '../draggable-box/draggable-box.jsx';
 
 import styles from './card.module.css';
 
@@ -289,7 +289,7 @@ const Cards = props => {
                 left: `${-cardHorizontalDragOffset}px`
             }}
         >
-            <Draggable
+            <DraggableBox
                 bounds="parent"
                 cancel="#video-div" // disable dragging on video div
                 position={{x: x, y: y}}
@@ -346,7 +346,7 @@ const Cards = props => {
                         />
                     </div>
                 </div>
-            </Draggable>
+            </DraggableBox>
         </div>
     );
 };

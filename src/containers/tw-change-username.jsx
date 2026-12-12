@@ -1,7 +1,8 @@
 import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
-import {defineMessages, injectIntl, intlShape} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import {openUsernameModal} from '../reducers/modals';
 import {closeEditMenu} from '../reducers/menus';
 import isScratchDesktop from '../lib/isScratchDesktop';

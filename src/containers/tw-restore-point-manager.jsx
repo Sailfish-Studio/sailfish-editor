@@ -1,6 +1,7 @@
 import React from 'react';
 import {connect} from 'react-redux';
-import {intlShape, injectIntl, defineMessages} from 'react-intl';
+import {defineMessages} from 'react-intl';
+import injectIntl from '../lib/inject-intl';
 import bindAll from '../lib/bind-all';
 import {showAlertWithTimeout, showStandardAlert} from '../reducers/alerts';
 import {closeLoadingProject, closeRestorePointModal, openLoadingProject} from '../reducers/modals';

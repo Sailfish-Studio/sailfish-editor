@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import bindAll from '../../lib/bind-all';
-import ReactTooltip from 'react-tooltip';
+import Tooltip from '../tooltip/tooltip.jsx';
 
 import styles from './action-menu.module.css';
 
@@ -66,7 +66,7 @@ class ActionMenu extends React.Component {
     handleTouchOutside (e) {
         if (this.state.isOpen && !this.containerRef.contains(e.target)) {
             this.setState({isOpen: false});
-            ReactTooltip.hide();
+            Tooltip.hide();
         }
     }
     clickDelayer (fn) {
@@ -75,7 +75,7 @@ class ActionMenu extends React.Component {
         // for now all this work is to ensure the menu closes BEFORE the
         // (possibly slow) action is started.
         return event => {
-            ReactTooltip.hide();
+            Tooltip.hide();
             if (fn) fn(event);
             // Blur the button so it does not keep focus after being clicked
             // This prevents keyboard events from triggering the button
@@ -132,7 +132,7 @@ class ActionMenu extends React.Component {
                         src={mainImg}
                     />
                 </button>
-                <ReactTooltip
+                <Tooltip
                     className={styles.tooltip}
                     effect="solid"
                     id={this.mainTooltipId}
@@ -171,7 +171,7 @@ class ActionMenu extends React.Component {
                                                 onChange={fileChange}
                                             />) : null}
                                     </button>
-                                    <ReactTooltip
+                                    <Tooltip
                                         className={classNames(styles.tooltip, {
                                             [styles.comingSoonTooltip]: isComingSoon
                                         })}

@@ -1,4 +1,5 @@
-import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
+import {defineMessages, FormattedMessage} from 'react-intl';
+import injectIntl from '../../lib/inject-intl';
 import React from 'react';
 import classNames from 'classnames';
 import bindAll from '../../lib/bind-all';
