@@ -747,7 +747,7 @@ const myBlocks = function (isInitialSetup, isStage, targetId, colors) {
 };
 
 // eslint-disable-next-line max-len
-const extraTurboWarpBlocks = `
+const extraTwBlocks = `
 <block type="argument_reporter_boolean"><field name="VALUE">is compiled?</field></block>
 <block type="argument_reporter_boolean"><field name="VALUE">is Sailfish Studio?</field></block>
 `;
@@ -804,9 +804,9 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
 
     // Always display Sailfish Studio blocks as the first extension, if it exists,
     // and also add an "is compiled?" block to the top.
-    let turbowarpXML = moveCategory('tw');
-    if (turbowarpXML && !turbowarpXML.includes(extraTurboWarpBlocks)) {
-        turbowarpXML = turbowarpXML.replace('<block', `${extraTurboWarpBlocks}<block`);
+    let twCategoryXML = moveCategory('tw');
+    if (twCategoryXML && !twCategoryXML.includes(extraTwBlocks)) {
+        twCategoryXML = twCategoryXML.replace('<block', `${extraTwBlocks}<block`);
     }
 
     const everything = [
@@ -822,8 +822,8 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
         myBlocksXML
     ];
 
-    if (turbowarpXML) {
-        everything.push(gap, turbowarpXML);
+    if (twCategoryXML) {
+        everything.push(gap, twCategoryXML);
     }
 
     for (const extensionCategory of categoriesXML) {

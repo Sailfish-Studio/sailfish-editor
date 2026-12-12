@@ -1,3 +1,4 @@
+import {UPSTREAM_GUI_URL} from '../../lib/service-endpoints';
 import React from 'react';
 import PropTypes from 'prop-types';
 import render from '../app-target';
@@ -69,7 +70,7 @@ const Credits = () => (
             <section>
                 <h2>Sailfish Studio</h2>
                 <p>
-                    {APP_NAME} is based on <a href="https://turbowarp.org/">Sailfish Studio</a>.
+                    {APP_NAME} is a fork of <a href={UPSTREAM_GUI_URL}>TurboWarp</a>.
                 </p>
             </section>
         )}

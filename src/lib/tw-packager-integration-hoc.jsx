@@ -1,10 +1,11 @@
+import {PACKAGER_ORIGIN as PACKAGER_SERVICE_ORIGIN} from './service-endpoints';
 import React from 'react';
 import {connect} from 'react-redux';
 import PropTypes from 'prop-types';
 import log from './log';
 import {getIsShowingProject} from '../reducers/project-state';
 
-const PACKAGER_URL = 'https://packager.turbowarp.org';
+const PACKAGER_URL = PACKAGER_SERVICE_ORIGIN;
 const PACKAGER_ORIGIN = PACKAGER_URL;
 
 const PackagerIntegrationHOC = function (WrappedComponent) {

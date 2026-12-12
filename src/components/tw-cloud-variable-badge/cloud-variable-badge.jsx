@@ -1,3 +1,4 @@
+import {CLOUD_HOST, DOCS_ORIGIN} from '../../lib/service-endpoints';
 import React from 'react';
 import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
@@ -9,7 +10,7 @@ import {APP_NAME} from '../../lib/brand';
 const hosts = [
     {
         name: 'US East',
-        cloudHost: 'wss://clouddata.turbowarp.org'
+        cloudHost: CLOUD_HOST
     }
 ];
 
@@ -79,7 +80,7 @@ const CloudVariableBadge = props => {
                 <FormattedMessage
                     defaultMessage="Using a custom cloud variable server: {server}"
                     // eslint-disable-next-line max-len
-                    description="Appears when using a non-Sailfish Studio provided cloud variable server. {server} is replaced with the server's URL, eg. wss://clouddata.turbowarp.org"
+                    description="Appears when using a non-Sailfish Studio provided cloud variable server. {server} is replaced with the server's URL, eg. wss://clouddata.example.org"
                     id="tw.customCloudServer"
                     values={{
                         server: props.cloudHost
@@ -109,7 +110,7 @@ const CloudVariableBadge = props => {
             <a
                 target="_blank"
                 rel="noreferrer"
-                href="https://docs.turbowarp.org/cloud-variables"
+                href={`${DOCS_ORIGIN}/cloud-variables`}
             >
                 <FormattedMessage
                     defaultMessage="Learn more about cloud variables."

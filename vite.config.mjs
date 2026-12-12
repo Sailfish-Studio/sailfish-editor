@@ -2,7 +2,7 @@ import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {webpackInlineLoaderCompat} from './vite-plugins/webpack-loader-compat.mjs';
+import {inlineNodeReads} from './vite-plugins/inline-node-reads.mjs';
 import {jsonImport} from './vite-plugins/json-import.mjs';
 import postcssImport from 'postcss-import';
 import postcssSimpleVars from 'postcss-simple-vars';
@@ -18,27 +18,19 @@ const ROOT = process.env.ROOT || '/';
 // @constraint 必须显式列进 optimizeDeps.include。它们是 pnpm 的 workspace 软链接，
 // Vite 默认把 linked 包当源码（不预打包），只有写进 include 才会交给 esbuild 转成 ESM。
 // @constraint 新增 CJS 包时要同步加进来，否则症状是运行时报 require 未定义，不是构建失败。
-// @constraint 不要把 @sailfish/parser 列进来：editor 没有任何地方直接引用它，它只被
-// vm 内部 require，会随 vm 的预打包一起被内联。从 editor 根解析不到它，写进 include
-// 只会得到 "Failed to resolve dependency" 警告。
-// @constraint @sailfish/fonts 必须列进来：它被 alias 指向 src/lib/tw-scratch-render-fonts.js，
-// 那是个 CJS 文件（require('./xxx.woff2')），不预打包就会在浏览器里报 require 未定义。
 const CJS_PACKAGES = [
-    // 7 个 workspace 内的 CJS 包
-    '@sailfish/vm',
-    '@sailfish/render',
-    '@sailfish/audio',
-    '@sailfish/storage',
-    '@sailfish/svg',
-    '@sailfish/fonts',
+    // org 自有、但上游就是 CJS 的运行时库：预打包后浏览器才能用。
+    '@sailfish/nanolog',
+    '@sailfish/jszip',
+    '@sailfish/startaudiocontext',
+    '@sailfish/sb3fix',
+    '@sailfish/ancient-hull.js',
+    '@sailfish/paper',
     // @why 这些外部包的 CJS 依赖藏在 vm 的预打包产物里，Vite 的静态扫描看不到。
     // 不在启动时一次列全，浏览器加载时会逐批发现新依赖并触发二次预打包，
     // 已发出的请求全部 504 (Outdated Optimize Dep) + 自动 reload，
     // 表现为页面反复白屏闪烁，且每次刷新的报错都不一样。
     '@microbit/microbit-universal-hex',
-    '@turbowarp/jszip',
-    '@turbowarp/nanolog',
-    '@turbowarp/startaudiocontext',
     'balance-text',
     'bowser',
     'classnames',
@@ -82,12 +74,11 @@ export default defineConfig({
     // webpack 的 CopyWebpackPlugin 把 static/ 平铺到产物根目录，Vite 用 publicDir 等价实现
     publicDir: path.resolve(dirname, 'static'),
     plugins: [
-        // @why 挂两处是必须的：这个插件在 Vite 侧处理 ESM 源码（editor 自己的
-        // `!raw-loader!` 导入），在 rolldownOptions 侧处理 CJS 包的预打包
+                // `!raw-loader!` 导入），在 rolldownOptions 侧处理 CJS 包的预打包
         // （vm/render/storage 里的 require('worker-loader!...')）。漏掉任一处都会
         // 出现 "No such file or directory" 而不是语法错误，很难从报错反推。
         twRecolor(),
-        webpackInlineLoaderCompat(),
+        inlineNodeReads(),
         jsonImport(),
         react({
             // @why 上游代码把 JSX 写在 .js 里（scratch-gui 的历史惯例），插件默认只处理
@@ -103,10 +94,32 @@ export default defineConfig({
         // 既导出原始类名，也导出 - / __ 分隔转驼峰的别名（react-tabs__tab → reactTabsTab）。
         // Vite 内置 camelCaseOnly 只处理单横线，漏掉 BEM 双下划线，会让 tabStyles.reactTabsTab 变 undefined。
         modules: {
+            // @constraint 回调的返回值是「导出键名」，值永远是生成的类名，不是类名本身。
+            // 只有单横线的类（.stage、.gui）必须回退到原始名，返回 [generated] 会让
+            // styles.stage 变 undefined —— 症状是整块布局塌成 0 高，且没有任何报错。
             localsConvention: (original, generated) => {
                 const camel = original
                     .replace(/([-_])+([a-zA-Z0-9])/g, (_, _sep, ch) => ch.toUpperCase());
-                return camel === original ? [generated] : [generated, camel];
+                return camel === original ? original : [original, camel];
+            },
+            // @why 必须复刻 webpack 的 localIdentName `[name]_[local]_[hash:base64:5]`：
+            // 大量上游代码（尤其是 addons 的 userstyle.css 与 addon.tab.scratchClass）
+            // 靠 `[class*="gui_tabs"]`、`[class*="input_input-form"]` 这类子串匹配定位元素，
+            // Vite 默认的 `_local_hash_line` 不含文件名，会让这些选择器全部静默失效。
+            // @constraint 文件名里的 `.module` 要去掉：webpack 的 [name] 对应 input.css → input，
+            // 而本仓改名为 input.module.css，不剥离就变成 input.module_input_hash，前缀对不上。
+            generateScopedName: (localName, filename) => {
+                const file = path.basename(filename)
+                    .replace(/\.module\.css$/i, '')
+                    .replace(/\.css$/i, '');
+                // 与 webpack 无关的稳定短哈希：只用于避免不同模块同名类冲突。
+                let hash = 5381;
+                const seed = `${file}_${localName}`;
+                for (let i = 0; i < seed.length; i++) {
+                    hash = ((hash << 5) + hash + seed.charCodeAt(i)) >>> 0;
+                }
+                const digest = Buffer.from(String(hash)).toString('base64url').slice(0, 5);
+                return `${file}_${localName}_${digest}`;
             }
         },
         // @constraint 上游 97 个 css 用 @import、14 个用 $var（postcss-simple-vars），
@@ -140,18 +153,12 @@ export default defineConfig({
         alias: {
             // 与 webpack.config.js 的 alias 保持一致，两个包都在 gui 内部替换实现
             'text-encoding': path.resolve(dirname, 'src/lib/tw-text-encoder'),
-            '@sailfish/fonts': path.resolve(dirname, 'src/lib/tw-scratch-render-fonts'),
             // @why vm/runtime.js、target.js、tw-font-manager.js 都 `require('events')`
             // 并直接 `class X extends EventEmitter`。Rolldown 把 Node 内置模块
             // 替换成浏览器 external 后返回的是命名空间对象，Class extends 会报
             // "Class extends value [object Object] is not a constructor"。
             // @constraint 必须显式 alias 到 npm 的 events polyfill，Vite 默认不处理
             // 裸 `events` 到浏览器的映射。用绝对路径避免 Node 内置模块优先。
-            // @why render 用 `require('!ify-loader!linebreak')`，webpack 侧 alias
-            // 掉了整个 inline 表达式。Vite 没有 ify-loader，直接把带前缀的
-            // specifier aliases 到裸包名（必须在 KNOWN_LOADER 之前拦住）。
-            '!ify-loader!linebreak': 'linebreak',
-            '!ify-loader!grapheme-breaker': 'grapheme-breaker',
             events: path.resolve(dirname, 'node_modules/events/events.js'),
             // @why react-virtualized@9 的 dist/es 里带着 flow 的类型导入
             // （`import { bpfrpt_proptype_WindowScroller } from '../WindowScroller.js'`），
@@ -169,7 +176,21 @@ export default defineConfig({
         // 且不会作用于预打包。插件必须挂在这里，否则 CJS 包里的 inline loader 语法
         // 会在预打包阶段报 "No such file or directory"。
         rolldownOptions: {
-            plugins: [webpackInlineLoaderCompat()]
+            plugins: [inlineNodeReads()]
+        }
+    },
+    build: {
+        // @why webpack 时代按 entry 生成 editor/player/embed/fullscreen/addons/credits
+        // 六个页面；Vite 走多页构建，必须显式列出，否则只会产出 index.html。
+        rollupOptions: {
+            input: {
+                index: path.resolve(dirname, 'index.html'),
+                player: path.resolve(dirname, 'player.html'),
+                embed: path.resolve(dirname, 'embed.html'),
+                fullscreen: path.resolve(dirname, 'fullscreen.html'),
+                addons: path.resolve(dirname, 'addons.html'),
+                credits: path.resolve(dirname, 'credits.html')
+            }
         }
     },
     server: {

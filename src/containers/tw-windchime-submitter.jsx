@@ -1,3 +1,4 @@
+import {WINDCHIME_ENDPOINT} from '../lib/service-endpoints';
 import React from 'react';
 import {connect} from 'react-redux';
 import PropTypes from 'prop-types';
@@ -5,7 +6,7 @@ import VM from '@sailfish/vm';
 import {getIsError} from '../reducers/project-state';
 import {ProjectUnsharedError, ProjectFetchError} from '../lib/tw-load-project-error';
 
-const ENDPOINT = 'https://windchimes.turbowarp.org/api/chime';
+const ENDPOINT = WINDCHIME_ENDPOINT;
 const OPT_OUT_KEY = 'tw:windchime_opt_out';
 const submittedViewsThisSession = new Set();
 const submittedErrorsThisSession = new Set();

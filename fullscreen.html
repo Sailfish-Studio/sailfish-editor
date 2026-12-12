@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sailfish Studio fullscreen player.">
+    <title>Sailfish Studio Fullscreen</title>
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico">
+    <style>
+        html, body { height: 100%; margin: 0; background: white; }
+        #app { height: 100%; }
+    </style>
+    <!-- @why vm 与部分依赖在模块初始化阶段读 process.browser / process.nextTick。
+         必须用普通 script 放在 head：Vite 的 module script 会被提升到 head，放 body 会晚于它执行。 -->
+    <script>
+        if (typeof process === 'undefined') {
+            window.process = {
+                env: {NODE_ENV: 'development'},
+                browser: true,
+                nextTick: function (fn) { setTimeout(fn, 0); }
+            };
+        }
+    </script>
+</head>
+<body>
+    <div id="app"></div>
+    <script type="module" src="/src/playground/fullscreen.jsx"></script>
+</body>
+</html>

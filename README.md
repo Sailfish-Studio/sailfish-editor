@@ -6,14 +6,14 @@ This repository is the editor UI: block workspace, stage, sprite and costume pan
 
 ## Development
 
-Requires Node.js v24 (see `.nvmrc`).
+要求 Bun 1.4+（工作区根目录用 bun workspace 管理本仓与 `packages/*` 下的兄弟包）。
 
 ```bash
-npm install
-npm start
+bun install
+bun run dev      # Vite dev server，默认 http://localhost:8601
 ```
 
-`npm run build` produces the production bundle.
+`bun run build` 产出多页产物（index/player/embed/fullscreen/addons/credits）。
 
 ## Structure
 

@@ -1,3 +1,4 @@
+import {EXTENSIONS_ORIGIN} from '../../lib/service-endpoints';
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
 import PropTypes from 'prop-types';
 import React from 'react';
@@ -86,7 +87,7 @@ const CustomExtensionModal = props => (
                         value={props.url}
                         onChange={props.onChangeURL}
                         onKeyDown={props.onKeyDown}
-                        placeholder="https://extensions.turbowarp.org/..."
+                        placeholder={`${EXTENSIONS_ORIGIN}/...`}
                         autoFocus
                     />
                 </React.Fragment>

@@ -1,3 +1,4 @@
+import {EXTENSIONS_ORIGIN, PROJECT_META_ORIGIN, PROJECT_META_FALLBACK_ORIGIN, WEBSITE} from '../lib/service-endpoints';
 import React from 'react';
 import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
@@ -24,8 +25,8 @@ const manuallyTrustExtension = url => {
  * @returns {boolean} True if the extension can is trusted
  */
 const isTrustedExtension = url => (
-    // Always trust our official extension repostiory.
-    url.startsWith('https://extensions.turbowarp.org/') ||
+    // Always trust our official extension repository.
+    url.startsWith(`${EXTENSIONS_ORIGIN}/`) ||
 
     // For development.
     url.startsWith('http://localhost:8000/') ||
@@ -63,10 +64,11 @@ const isAlwaysTrustedForFetching = parsed => (
     // If we would trust loading an extension from here, we can trust loading resources too.
     isTrustedExtension(parsed.href) ||
 
-    // Any Sailfish Studio service such as trampoline
-    parsed.origin === 'https://turbowarp.org' ||
-    parsed.origin.endsWith('turbowarp.org') ||
-    parsed.origin.endsWith('.turbowarp.xyz') ||
+    // 自有服务（扩展仓库、项目元数据代理）都允许读取资源。
+    parsed.origin === new URL(EXTENSIONS_ORIGIN).origin ||
+    parsed.origin === new URL(PROJECT_META_ORIGIN).origin ||
+    parsed.origin === new URL(PROJECT_META_FALLBACK_ORIGIN).origin ||
+    parsed.origin === new URL(WEBSITE).origin ||
 
     // GitHub API
     // GitHub Pages allows redirects, so not included here.

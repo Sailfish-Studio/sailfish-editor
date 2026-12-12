@@ -1,3 +1,4 @@
+import {PROJECT_META_ORIGIN, PROJECT_META_FALLBACK_ORIGIN, AVATARS_ORIGIN} from './service-endpoints';
 import React from 'react';
 import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
@@ -12,8 +13,8 @@ export const fetchProjectMeta = async projectId => {
     // trampoline says not to, so we're going to try putting a cache buster in here.
     const cacheBuster = `?rudebuster=${Math.random()}`;
     const urls = [
-        `https://trampoline.turbowarp.org/api/projects/${projectId}${cacheBuster}`,
-        `https://trampoline.turbowarp.xyz/api/projects/${projectId}${cacheBuster}`
+        `${PROJECT_META_ORIGIN}/api/projects/${projectId}${cacheBuster}`,
+        `${PROJECT_META_FALLBACK_ORIGIN}/api/projects/${projectId}${cacheBuster}`
     ];
     let firstError;
 
@@ -88,7 +89,7 @@ const TWProjectMetaFetcherHOC = function (WrappedComponent) {
                             this.props.onSetProjectTitle(title);
                         }
                         const authorName = data.author.username;
-                        const authorThumbnail = `https://trampoline.turbowarp.org/avatars/${data.author.id}`;
+                        const authorThumbnail = `${AVATARS_ORIGIN}/avatars/${data.author.id}`;
                         this.props.onSetAuthor(authorName, authorThumbnail);
                         const instructions = data.instructions || '';
                         const credits = data.description || '';

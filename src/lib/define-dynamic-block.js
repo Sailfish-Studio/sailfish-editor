@@ -1,8 +1,9 @@
-// TODO: access `BlockType` and `ArgumentType` without reaching into VM
-// Should we move these into a new extension support module or something?
-import ArgumentType from '@sailfish/vm/src/extension-support/argument-type';
-import BlockType from '@sailfish/vm/src/extension-support/block-type';
+import VM from '@sailfish/vm';
 import {injectExtensionBlockTheme} from './themes/blockHelpers';
+
+// 枚举从包入口拿，不再深路径 require vm 内部文件；这样 vm 内部结构/模块格式
+// 变化不会传导到编辑器。
+const {ArgumentType, BlockType} = VM;
 
 /**
  * Define a block using extension info which has the ability to dynamically determine (and update) its layout.

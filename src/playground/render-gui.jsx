@@ -1,8 +1,9 @@
+import {CLOUD_HOST} from '../lib/service-endpoints';
 import React from 'react';
 import GUI from '../containers/gui.jsx';
 
 const searchParams = new URLSearchParams(location.search);
-const cloudHost = searchParams.get('cloud_host') || 'wss://clouddata.turbowarp.org';
+const cloudHost = searchParams.get('cloud_host') || CLOUD_HOST;
 
 const RenderGUI = props => (
     <GUI

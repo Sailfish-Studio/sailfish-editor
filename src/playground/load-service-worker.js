@@ -1,9 +1,9 @@
 import log from '../lib/log';
-import serviceWorker from '!!file-loader?name=sw.js!./service-worker.js';
+import serviceWorkerUrl from './service-worker.js?url';
 
 let loaded = false;
 const actuallyLoadServiceWorker = () => {
-    navigator.serviceWorker.register(serviceWorker)
+    navigator.serviceWorker.register(serviceWorkerUrl)
         .catch(err => {
             log.error('sw error', err);
         });

@@ -1,3 +1,4 @@
+import {DOCS_ORIGIN} from '../lib/service-endpoints';
 import bindAll from 'lodash.bindall';
 import debounce from 'lodash.debounce';
 import defaultsDeep from 'lodash.defaultsdeep';
@@ -192,7 +193,7 @@ class Blocks extends React.Component {
             }
         });
         toolboxWorkspace.registerButtonCallback('OPEN_RETURN_DOCS', () => {
-            window.open('https://docs.turbowarp.org/return', '_blank');
+            window.open(`${DOCS_ORIGIN}/return`, '_blank');
         });
 
         // Store the xml of the toolbox that is actually rendered.

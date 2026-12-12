@@ -1,3 +1,4 @@
+import {PACKAGER_ORIGIN} from '../../lib/service-endpoints';
 import classNames from 'classnames';
 import {defineMessages, FormattedMessage} from 'react-intl';
 import PropTypes from 'prop-types';
@@ -43,7 +44,7 @@ const messages = defineMessages({
 
 const Packager = () => (
     <a
-        href="https://packager.turbowarp.org"
+        href={PACKAGER_ORIGIN}
         target="_blank"
         rel="noopener noreferrer"
     >
