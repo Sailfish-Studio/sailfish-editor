@@ -250,12 +250,6 @@ class TargetPane extends React.Component {
     }
 }
 
-const {
-    onSelectSprite, // eslint-disable-line no-unused-vars
-    onActivateBlocksTab, // eslint-disable-line no-unused-vars
-    ...targetPaneProps
-} = TargetPaneComponent.propTypes;
-
 const mapStateToProps = state => ({
     editingTarget: state.scratchGui.targets.editingTarget,
     hoveredTarget: state.scratchGui.hoveredTarget,
