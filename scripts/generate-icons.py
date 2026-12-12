@@ -1,12 +1,12 @@
-"""生成 Sailfish Studio 的图标。
+"""Sailfish Studio 图标生成器。
 
-形状不是手画的贝塞尔，而是 Lamé 超椭圆（squircle）：
-    |x/a|^n + |y/b|^n = 1
-取 n = 3.4 —— 曲率连续、比圆角矩形更圆润，接近 iOS 图标的连续曲率轮廓。
-路径按等角采样成多边形（8192 段），所以没有手工控制点带来的曲率突变。
-
-鱼形是品牌符号，存在 static/images/icon-fish.png（白色 + alpha）。
-输出：512.png、192.png、apple-touch-icon.png、favicon.ico（多尺寸）。
+- 外框：Lamé 超椭圆 |x/a|^n + |y/b|^n = 1（n = 3.4，曲率连续，比圆角矩形更圆润）
+- 旗鱼：品牌符号，单独存为 static/images/icon-fish.png（白色 + alpha），
+  轮廓经过 Chaikin 切角平滑处理，转角连续。
+- 布局：按黄金分割 φ = (1+√5)/2
+    鱼宽 = 画布 / φ            （61.8%）
+    鱼心垂向 = 画布 / φ²       （38.2%，水平居中）
+- 渲染：以 2048 合成后 LANCZOS 降采样，输出 512/192/180 与多尺寸 favicon.ico。
 
 用法（需要 Pillow）：
     python3 scripts/generate-icons.py
@@ -23,9 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / 'static'
 IMAGES = STATIC / 'images'
 
+PHI = (1 + math.sqrt(5)) / 2
 SUPERELLIPSE_N = 3.4
 SAMPLES = 8192
-BASE = 2048  # 以 2048 渲染再降采样，边缘更干净
+BASE = 2048
 TOP = (59, 158, 255)      # #3B9EFF
 BOTTOM = (30, 127, 224)   # #1E7FE0
 
@@ -40,14 +41,14 @@ def superellipse_points(n: float, samples: int = SAMPLES):
         )
 
 
-def build_background(size: int = BASE) -> Image.Image:
+def background(size: int = BASE) -> Image.Image:
     gradient = Image.new('RGB', (1, size))
     for y in range(size):
         f = y / (size - 1)
         gradient.putpixel((0, y), tuple(
             round(TOP[i] + (BOTTOM[i] - TOP[i]) * f) for i in range(3)
         ))
-    background = gradient.resize((size, size))
+    bg = gradient.resize((size, size))
 
     mask = Image.new('L', (size, size), 0)
     draw = ImageDraw.Draw(mask)
@@ -58,20 +59,32 @@ def build_background(size: int = BASE) -> Image.Image:
     )
 
     canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    canvas.paste(background, (0, 0), mask)
+    canvas.paste(bg, (0, 0), mask)
     return canvas
 
 
-def main() -> None:
-    canvas = build_background()
-    fish = Image.open(IMAGES / 'icon-fish.png').resize((BASE, BASE), Image.LANCZOS)
-    canvas.alpha_composite(fish)
+def compose(size: int = 512) -> Image.Image:
+    canvas = background(BASE)
+    fish = Image.open(IMAGES / 'icon-fish.png').convert('RGBA')
 
-    icon = canvas.resize((512, 512), Image.LANCZOS)
-    icon.save(IMAGES / '512.png')
-    icon.resize((192, 192), Image.LANCZOS).save(IMAGES / '192.png')
-    icon.resize((180, 180), Image.LANCZOS).save(IMAGES / 'apple-touch-icon.png')
-    icon.save(STATIC / 'favicon.ico', sizes=[
+    # 黄金分割：鱼宽 = 画布 / φ
+    fish_width = int(BASE / PHI)
+    fish_height = round(fish.height * fish_width / fish.width)
+    fish = fish.resize((fish_width, fish_height), Image.LANCZOS)
+
+    # 位置：水平居中，垂向中心落在 1/φ²
+    x = (BASE - fish_width) // 2
+    y = round(BASE / (PHI * PHI)) - fish_height // 2
+    canvas.alpha_composite(fish, (x, y))
+    return canvas.resize((size, size), Image.LANCZOS)
+
+
+def main() -> None:
+    master = compose(512)
+    master.save(IMAGES / '512.png')
+    master.resize((192, 192), Image.LANCZOS).save(IMAGES / '192.png')
+    master.resize((180, 180), Image.LANCZOS).save(IMAGES / 'apple-touch-icon.png')
+    master.save(STATIC / 'favicon.ico', sizes=[
         (16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)
     ])
     print('icons written to', IMAGES)
