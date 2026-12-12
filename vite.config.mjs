@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
+import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {inlineNodeReads} from './vite-plugins/inline-node-reads.mjs';
@@ -153,23 +154,12 @@ export default defineConfig({
     },
     resolve: {
         alias: {
-            // 与 webpack.config.js 的 alias 保持一致，两个包都在 gui 内部替换实现
+            // 两个包在 GUI 内部替换实现
             'text-encoding': path.resolve(dirname, 'src/lib/tw-text-encoder'),
-            // @why vm/runtime.js、target.js、tw-font-manager.js 都 `require('events')`
-            // 并直接 `class X extends EventEmitter`。Rolldown 把 Node 内置模块
-            // 替换成浏览器 external 后返回的是命名空间对象，Class extends 会报
-            // "Class extends value [object Object] is not a constructor"。
-            // @constraint 必须显式 alias 到 npm 的 events polyfill，Vite 默认不处理
-            // 裸 `events` 到浏览器的映射。用绝对路径避免 Node 内置模块优先。
+            // vm/render 直接 `class X extends EventEmitter`，必须指到浏览器版 events
             events: path.resolve(dirname, 'node_modules/events/events.js'),
-            // @why react-virtualized@9 的 dist/es 里带着 flow 的类型导入
-            // （`import { bpfrpt_proptype_WindowScroller } from '../WindowScroller.js'`），
-            // 那个符号运行时根本不存在，webpack 静默容忍，Rolldown 直接判 MISSING_EXPORT。
-            // 指向 dist/commonjs 就绕开了 —— dev 阶段不 care tree-shaking 损失。
-            'react-virtualized': path.resolve(
-                dirname,
-                'node_modules/react-virtualized/dist/commonjs/index.js'
-            )
+            // react-virtualized@9 的 es 产物带 flow 类型导入，指向 commonjs 产物绕开
+            'react-virtualized': path.resolve(dirname, 'node_modules/react-virtualized/dist/commonjs/index.js')
         }
     },
     optimizeDeps: {
