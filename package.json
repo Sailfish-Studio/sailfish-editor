@@ -1,7 +1,7 @@
 {
-  "name": "@sailfish/editor",
+  "name": "@sailfish/gui",
   "version": "0.1.0",
-  "description": "Sailfish Studio editor: a fast, modern block programming editor built on Scratch and TurboWarp.",
+  "description": "Sailfish Studio GUI: a professional block programming editor built on Scratch and TurboWarp.",
   "author": "Massachusetts Institute of Technology",
   "license": "GPL-3.0",
   "homepage": "https://github.com/LLK/scratch-gui#readme",

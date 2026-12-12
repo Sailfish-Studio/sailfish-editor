@@ -167,7 +167,7 @@ export default async function ({ addon, msg, console }) {
   while (true) {
     const addExtensionButton = await addon.tab.waitForElement("[class*='gui_extension-button_']", {
       markAsSeen: true,
-      reduxEvents: ["@sailfish/editor/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/editor/locales/SELECT_LOCALE"],
+      reduxEvents: ["@sailfish/gui/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/gui/locales/SELECT_LOCALE"],
       condition: () => !addon.tab.redux.state.scratchGui.mode.isPlayerOnly,
     });
     const addExtensionLabel = Object.assign(document.createElement("span"), {

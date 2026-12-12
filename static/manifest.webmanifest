@@ -1,7 +1,7 @@
 {
   "short_name": "Sailfish Studio",
   "name": "Sailfish Studio",
-  "description": "A fast, modern block programming editor built on Scratch and TurboWarp.",
+  "description": "A professional block programming editor built on Scratch and TurboWarp.",
   "icons": [
     {
       "src": "images/192.png",

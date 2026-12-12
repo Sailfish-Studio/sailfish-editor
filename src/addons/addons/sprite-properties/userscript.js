@@ -115,7 +115,7 @@ export default async function ({ addon, console, msg }) {
 
   addon.tab.redux.initialize();
   addon.tab.redux.addEventListener("statechanged", (e) => {
-    if (e.detail.action.type === "@sailfish/editor/StageSize/SET_STAGE_SIZE") {
+    if (e.detail.action.type === "@sailfish/gui/StageSize/SET_STAGE_SIZE") {
       setTimeout(updateWideLocaleMode);
     }
   });
@@ -123,7 +123,7 @@ export default async function ({ addon, console, msg }) {
   while (true) {
     propertiesPanel = await addon.tab.waitForElement('[class^="sprite-info_sprite-info_"]', {
       markAsSeen: true,
-      reduxEvents: ["@sailfish/editor/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/editor/locales/SELECT_LOCALE"],
+      reduxEvents: ["@sailfish/gui/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/gui/locales/SELECT_LOCALE"],
       reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly,
     });
 

@@ -2,7 +2,7 @@ import VM from '@sailfish/vm';
 import storage from '../lib/storage';
 import {MAXIMUM_CLOUD_VARIABLES} from '../lib/tw-cloud-limits';
 
-const SET_VM = '@sailfish/editor/vm/SET_VM';
+const SET_VM = '@sailfish/gui/vm/SET_VM';
 const defaultVM = new VM();
 defaultVM.setCompatibilityMode(true);
 defaultVM.runtime.cloudOptions.limit = MAXIMUM_CLOUD_VARIABLES;

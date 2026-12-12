@@ -72,7 +72,7 @@ export default async function ({ addon, console }) {
   while (true) {
     await addon.tab.waitForElement("[class^='green-flag_green-flag']", {
       markAsSeen: true,
-      reduxEvents: ["@sailfish/editor/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/editor/locales/SELECT_LOCALE"],
+      reduxEvents: ["@sailfish/gui/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/gui/locales/SELECT_LOCALE"],
     });
     addon.tab.displayNoneWhileDisabled(container, { display: "flex" });
     addon.tab.appendToSharedSpace({ space: "afterStopButton", element: container, order: 0 });

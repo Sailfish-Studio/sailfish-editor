@@ -1,4 +1,4 @@
-const SET_TIME_TRAVEL = '@sailfish/editor/time-travel/SET_TIME_TRAVEL';
+const SET_TIME_TRAVEL = '@sailfish/gui/time-travel/SET_TIME_TRAVEL';
 const initialState = {
     year: 'NOW'
 };

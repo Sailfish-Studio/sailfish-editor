@@ -421,10 +421,10 @@ export default async function ({ addon, console, msg }) {
       {
         markAsSeen: true,
         reduxEvents: [
-          "@sailfish/editor/mode/SET_PLAYER",
-          "@sailfish/editor/mode/SET_FULL_SCREEN",
+          "@sailfish/gui/mode/SET_PLAYER",
+          "@sailfish/gui/mode/SET_FULL_SCREEN",
           "fontsLoaded/SET_FONTS_LOADED",
-          "@sailfish/editor/locales/SELECT_LOCALE",
+          "@sailfish/gui/locales/SELECT_LOCALE",
         ],
       }
     );

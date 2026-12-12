@@ -825,7 +825,7 @@ export default async function ({ addon, msg, console }) {
 
   addon.tab.redux.initialize();
   addon.tab.redux.addEventListener("statechanged", (e) => {
-    if (e.detail.action.type === "@sailfish/editor/navigation/ACTIVATE_TAB") {
+    if (e.detail.action.type === "@sailfish/gui/navigation/ACTIVATE_TAB") {
       findBar.tabChanged();
     }
   });
@@ -833,7 +833,7 @@ export default async function ({ addon, msg, console }) {
   while (true) {
     const root = await addon.tab.waitForElement("ul[class*=gui_tab-list_]", {
       markAsSeen: true,
-      reduxEvents: ["@sailfish/editor/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/editor/locales/SELECT_LOCALE"],
+      reduxEvents: ["@sailfish/gui/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/gui/locales/SELECT_LOCALE"],
       reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly,
     });
     findBar.createDom(root);

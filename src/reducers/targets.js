@@ -1,5 +1,5 @@
-const UPDATE_TARGET_LIST = '@sailfish/editor/targets/UPDATE_TARGET_LIST';
-const HIGHLIGHT_TARGET = '@sailfish/editor/targets/HIGHLIGHT_TARGET';
+const UPDATE_TARGET_LIST = '@sailfish/gui/targets/UPDATE_TARGET_LIST';
+const HIGHLIGHT_TARGET = '@sailfish/gui/targets/HIGHLIGHT_TARGET';
 
 const initialState = {
     sprites: {},

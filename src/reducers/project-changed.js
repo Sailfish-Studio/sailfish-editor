@@ -1,4 +1,4 @@
-const SET_PROJECT_CHANGED = '@sailfish/editor/project-changed/SET_PROJECT_CHANGED';
+const SET_PROJECT_CHANGED = '@sailfish/gui/project-changed/SET_PROJECT_CHANGED';
 
 const initialState = false;
 

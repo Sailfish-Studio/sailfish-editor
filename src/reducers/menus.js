@@ -1,5 +1,5 @@
-const OPEN_MENU = '@sailfish/editor/menus/OPEN_MENU';
-const CLOSE_MENU = '@sailfish/editor/menus/CLOSE_MENU';
+const OPEN_MENU = '@sailfish/gui/menus/OPEN_MENU';
+const CLOSE_MENU = '@sailfish/gui/menus/CLOSE_MENU';
 
 const MENU_ABOUT = 'aboutMenu';
 const MENU_ACCOUNT = 'accountMenu';

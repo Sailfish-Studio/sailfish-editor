@@ -365,7 +365,7 @@ export default async function ({ addon, console, msg }) {
 
     const newTheme = addon.tab.redux.state.scratchGui.theme.theme.set('blocks', BLOCKS_CUSTOM);
     addon.tab.redux.dispatch({
-      type: '@sailfish/editor/theme/SET_THEME',
+      type: '@sailfish/gui/theme/SET_THEME',
       theme: newTheme
     });
   };
@@ -374,7 +374,7 @@ export default async function ({ addon, console, msg }) {
     const defaultTheme = detectTheme().blocks;
     const newTheme = addon.tab.redux.state.scratchGui.theme.theme.set('blocks', defaultTheme);
     addon.tab.redux.dispatch({
-      type: '@sailfish/editor/theme/SET_THEME',
+      type: '@sailfish/gui/theme/SET_THEME',
       theme: newTheme
     });
   };

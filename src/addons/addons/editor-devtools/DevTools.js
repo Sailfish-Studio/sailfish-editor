@@ -27,9 +27,9 @@ export default class DevTools {
       const root = await this.addon.tab.waitForElement("ul[class*=gui_tab-list_]", {
         markAsSeen: true,
         reduxEvents: [
-          "@sailfish/editor/mode/SET_PLAYER",
+          "@sailfish/gui/mode/SET_PLAYER",
           "fontsLoaded/SET_FONTS_LOADED",
-          "@sailfish/editor/locales/SELECT_LOCALE",
+          "@sailfish/gui/locales/SELECT_LOCALE",
         ],
         reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly,
       });

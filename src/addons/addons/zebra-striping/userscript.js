@@ -58,10 +58,10 @@ export default async function ({ addon, msg, console }) {
     const replacementGlowEl = await addon.tab.waitForElement('filter[id*="blocklyReplacementGlowFilter"]', {
       markAsSeen: true,
       reduxEvents: [
-        "@sailfish/editor/mode/SET_PLAYER",
+        "@sailfish/gui/mode/SET_PLAYER",
         "fontsLoaded/SET_FONTS_LOADED",
-        "@sailfish/editor/locales/SELECT_LOCALE",
-        "@sailfish/editor/theme/SET_THEME",
+        "@sailfish/gui/locales/SELECT_LOCALE",
+        "@sailfish/gui/theme/SET_THEME",
       ],
       reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly,
     });

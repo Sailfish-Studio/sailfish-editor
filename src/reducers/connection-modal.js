@@ -1,4 +1,4 @@
-const SET_ID = '@sailfish/editor/connection-modal/setId';
+const SET_ID = '@sailfish/gui/connection-modal/setId';
 
 const initialState = {
     extensionId: null

@@ -2,15 +2,15 @@ import analytics from '../lib/analytics';
 
 import decks from '../lib/libraries/decks/index.jsx';
 
-const CLOSE_CARDS = '@sailfish/editor/cards/CLOSE_CARDS';
-const SHRINK_EXPAND_CARDS = '@sailfish/editor/cards/SHRINK_EXPAND_CARDS';
-const VIEW_CARDS = '@sailfish/editor/cards/VIEW_CARDS';
-const ACTIVATE_DECK = '@sailfish/editor/cards/ACTIVATE_DECK';
-const NEXT_STEP = '@sailfish/editor/cards/NEXT_STEP';
-const PREV_STEP = '@sailfish/editor/cards/PREV_STEP';
-const DRAG_CARD = '@sailfish/editor/cards/DRAG_CARD';
-const START_DRAG = '@sailfish/editor/cards/START_DRAG';
-const END_DRAG = '@sailfish/editor/cards/END_DRAG';
+const CLOSE_CARDS = '@sailfish/gui/cards/CLOSE_CARDS';
+const SHRINK_EXPAND_CARDS = '@sailfish/gui/cards/SHRINK_EXPAND_CARDS';
+const VIEW_CARDS = '@sailfish/gui/cards/VIEW_CARDS';
+const ACTIVATE_DECK = '@sailfish/gui/cards/ACTIVATE_DECK';
+const NEXT_STEP = '@sailfish/gui/cards/NEXT_STEP';
+const PREV_STEP = '@sailfish/gui/cards/PREV_STEP';
+const DRAG_CARD = '@sailfish/gui/cards/DRAG_CARD';
+const START_DRAG = '@sailfish/gui/cards/START_DRAG';
+const END_DRAG = '@sailfish/gui/cards/END_DRAG';
 
 const initialState = {
     visible: false,

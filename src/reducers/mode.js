@@ -1,5 +1,5 @@
-const SET_FULL_SCREEN = '@sailfish/editor/mode/SET_FULL_SCREEN';
-const SET_PLAYER = '@sailfish/editor/mode/SET_PLAYER';
+const SET_FULL_SCREEN = '@sailfish/gui/mode/SET_FULL_SCREEN';
+const SET_PLAYER = '@sailfish/gui/mode/SET_PLAYER';
 
 const initialState = {
     isEmbedded: false,

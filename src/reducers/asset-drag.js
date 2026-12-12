@@ -1,4 +1,4 @@
-const DRAG_UPDATE = '@sailfish/editor/asset-drag/DRAG_UPDATE';
+const DRAG_UPDATE = '@sailfish/gui/asset-drag/DRAG_UPDATE';
 
 const initialState = {
     dragging: false,

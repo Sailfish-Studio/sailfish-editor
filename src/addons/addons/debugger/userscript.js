@@ -142,7 +142,7 @@ export default async function ({ addon, console, msg }) {
   const compilerWarning = document.createElement("a");
   compilerWarning.addEventListener("click", () => {
     addon.tab.redux.dispatch({
-      type: "@sailfish/editor/modals/OPEN_MODAL",
+      type: "@sailfish/gui/modals/OPEN_MODAL",
       modal: "settingsModal"
     });
   });
@@ -365,7 +365,7 @@ export default async function ({ addon, console, msg }) {
     const redux = addon.tab.redux;
     if (redux.state.scratchGui.editorTab.activeTabIndex !== 0) {
       redux.dispatch({
-        type: "@sailfish/editor/navigation/ACTIVATE_TAB",
+        type: "@sailfish/gui/navigation/ACTIVATE_TAB",
         activeTabIndex: 0,
       });
     }
@@ -748,10 +748,10 @@ export default async function ({ addon, console, msg }) {
       {
         markAsSeen: true,
         reduxEvents: [
-          "@sailfish/editor/mode/SET_PLAYER",
-          "@sailfish/editor/mode/SET_FULL_SCREEN",
+          "@sailfish/gui/mode/SET_PLAYER",
+          "@sailfish/gui/mode/SET_FULL_SCREEN",
           "fontsLoaded/SET_FONTS_LOADED",
-          "@sailfish/editor/locales/SELECT_LOCALE",
+          "@sailfish/gui/locales/SELECT_LOCALE",
         ],
       }
     );

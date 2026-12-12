@@ -1,5 +1,5 @@
-const OPEN_MODAL = '@sailfish/editor/modals/OPEN_MODAL';
-const CLOSE_MODAL = '@sailfish/editor/modals/CLOSE_MODAL';
+const OPEN_MODAL = '@sailfish/gui/modals/OPEN_MODAL';
+const CLOSE_MODAL = '@sailfish/gui/modals/CLOSE_MODAL';
 
 const MODAL_BACKDROP_LIBRARY = 'backdropLibrary';
 const MODAL_COSTUME_LIBRARY = 'costumeLibrary';

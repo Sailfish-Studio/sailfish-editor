@@ -56,10 +56,10 @@ export default async function ({ addon, console, msg }) {
       markAsSeen: true,
       reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly,
       reduxEvents: [
-        "@sailfish/editor/mode/SET_PLAYER",
+        "@sailfish/gui/mode/SET_PLAYER",
         "fontsLoaded/SET_FONTS_LOADED",
-        "@sailfish/editor/locales/SELECT_LOCALE",
-        "@sailfish/editor/navigation/ACTIVATE_TAB",
+        "@sailfish/gui/locales/SELECT_LOCALE",
+        "@sailfish/gui/navigation/ACTIVATE_TAB",
       ],
     });
     let button = menu.parentElement.previousElementSibling.previousElementSibling; //The base button that the popup menu is from

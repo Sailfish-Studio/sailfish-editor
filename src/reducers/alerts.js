@@ -1,11 +1,11 @@
 import alertsData, {AlertTypes, AlertLevels} from '../lib/alerts/index.jsx';
 import extensionData from '../lib/libraries/extensions/index.jsx';
 
-const SHOW_ALERT = '@sailfish/editor/alerts/SHOW_ALERT';
-const SHOW_EXTENSION_ALERT = '@sailfish/editor/alerts/SHOW_EXTENSION_ALERT';
-const CLOSE_ALERT = '@sailfish/editor/alerts/CLOSE_ALERT';
-const CLOSE_ALERTS_WITH_ID = '@sailfish/editor/alerts/CLOSE_ALERTS_WITH_ID';
-const CLOSE_ALERT_WITH_ID = '@sailfish/editor/alerts/CLOSE_ALERT_WITH_ID';
+const SHOW_ALERT = '@sailfish/gui/alerts/SHOW_ALERT';
+const SHOW_EXTENSION_ALERT = '@sailfish/gui/alerts/SHOW_EXTENSION_ALERT';
+const CLOSE_ALERT = '@sailfish/gui/alerts/CLOSE_ALERT';
+const CLOSE_ALERTS_WITH_ID = '@sailfish/gui/alerts/CLOSE_ALERTS_WITH_ID';
+const CLOSE_ALERT_WITH_ID = '@sailfish/gui/alerts/CLOSE_ALERT_WITH_ID';
 
 /**
  * Initial state of alerts reducer

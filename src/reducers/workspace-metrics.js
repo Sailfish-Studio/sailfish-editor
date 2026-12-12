@@ -1,4 +1,4 @@
-const UPDATE_METRICS = '@sailfish/editor/workspace-metrics/UPDATE_METRICS';
+const UPDATE_METRICS = '@sailfish/gui/workspace-metrics/UPDATE_METRICS';
 
 const initialState = {
     targets: {}

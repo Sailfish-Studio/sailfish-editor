@@ -50,7 +50,7 @@ export default async function ({ addon, console }) {
   while (true) {
     await addon.tab.waitForElement('[class*="controls_controls-container"]', {
       markAsSeen: true,
-      reduxEvents: ["@sailfish/editor/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/editor/locales/SELECT_LOCALE"],
+      reduxEvents: ["@sailfish/gui/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/gui/locales/SELECT_LOCALE"],
     });
 
     if (addon.tab.editorMode === "editor") {

@@ -1,12 +1,12 @@
 # Sailfish Studio
 
-A fast, modern block programming editor. Sailfish Studio runs Scratch 3 projects and is built on top of [TurboWarp](https://github.com/TurboWarp), which is itself a fork of Scratch.
+A professional block programming editor. Sailfish Studio runs Scratch 3 projects and is built on top of [TurboWarp](https://github.com/TurboWarp), which is itself a fork of Scratch.
 
-This repository is the editor UI: block workspace, stage, sprite and costume panels, menus, settings, addons, and the theme system.
+This repository is the GUI (formerly "editor"): block workspace, stage, sprite and costume panels, menus, settings, addons, theme system, and the player/embed/fullscreen entry points.
 
 ## Development
 
-要求 Bun 1.4+（工作区根目录用 bun workspace 管理本仓与 `packages/*` 下的兄弟包）。
+要求 Bun 1.4+。本仓独立安装：依赖通过 `github:Sailfish-Studio/<repo>#master` 引用其它仓库。
 
 ```bash
 bun install

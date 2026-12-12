@@ -1,6 +1,6 @@
-const SET_RUNNING_STATE = '@sailfish/editor/vm-status/SET_RUNNING_STATE';
-const SET_TURBO_STATE = '@sailfish/editor/vm-status/SET_TURBO_STATE';
-const SET_STARTED_STATE = '@sailfish/editor/vm-status/SET_STARTED_STATE';
+const SET_RUNNING_STATE = '@sailfish/gui/vm-status/SET_RUNNING_STATE';
+const SET_TURBO_STATE = '@sailfish/gui/vm-status/SET_TURBO_STATE';
+const SET_STARTED_STATE = '@sailfish/gui/vm-status/SET_STARTED_STATE';
 
 const initialState = {
     running: false,

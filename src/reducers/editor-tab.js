@@ -1,4 +1,4 @@
-const ACTIVATE_TAB = '@sailfish/editor/navigation/ACTIVATE_TAB';
+const ACTIVATE_TAB = '@sailfish/gui/navigation/ACTIVATE_TAB';
 
 // Constants use numbers to make it easier to work with react-tabs
 const BLOCKS_TAB_INDEX = 0;

@@ -1,6 +1,6 @@
 import {STAGE_DISPLAY_SIZES} from '../lib/layout-constants.js';
 
-const SET_STAGE_SIZE = '@sailfish/editor/StageSize/SET_STAGE_SIZE';
+const SET_STAGE_SIZE = '@sailfish/gui/StageSize/SET_STAGE_SIZE';
 
 const initialState = {
     stageSize: STAGE_DISPLAY_SIZES.full

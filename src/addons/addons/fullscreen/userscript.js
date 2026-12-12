@@ -44,7 +44,7 @@ export default async function ({ addon, console }) {
       // be disabled.
       if (document.fullscreenElement === null && addon.tab.redux.state.scratchGui.mode.isFullScreen) {
         addon.tab.redux.dispatch({
-          type: "@sailfish/editor/mode/SET_FULL_SCREEN",
+          type: "@sailfish/gui/mode/SET_FULL_SCREEN",
           isFullScreen: false,
         });
       }
@@ -148,7 +148,7 @@ export default async function ({ addon, console }) {
   // (URL change doesn't work when editing project without project page)
   addon.tab.redux.initialize();
   addon.tab.redux.addEventListener("statechanged", (e) => {
-    if (e.detail.action.type === "@sailfish/editor/mode/SET_FULL_SCREEN") {
+    if (e.detail.action.type === "@sailfish/gui/mode/SET_FULL_SCREEN") {
       initScaler();
       updateBrowserFullscreen();
       setPageScrollbar();
@@ -166,7 +166,7 @@ export default async function ({ addon, console }) {
   document.addEventListener("fullscreenchange", () => {
     if (document.fullscreenElement === null && addon.tab.redux.state.scratchGui.mode.isFullScreen) {
       addon.tab.redux.dispatch({
-        type: "@sailfish/editor/mode/SET_FULL_SCREEN",
+        type: "@sailfish/gui/mode/SET_FULL_SCREEN",
         isFullScreen: false,
       });
     }

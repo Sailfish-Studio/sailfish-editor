@@ -1,10 +1,10 @@
 import log from '../lib/log';
 
-const ADD_MONITOR_RECT = '@sailfish/editor/monitors/ADD_MONITOR_RECT';
-const MOVE_MONITOR_RECT = '@sailfish/editor/monitors/MOVE_MONITOR_RECT';
-const RESIZE_MONITOR_RECT = '@sailfish/editor/monitors/RESIZE_MONITOR_RECT';
-const REMOVE_MONITOR_RECT = '@sailfish/editor/monitors/REMOVE_MONITOR_RECT';
-const RESET_MONITOR_LAYOUT = '@sailfish/editor/monitors/RESET_MONITOR_LAYOUT';
+const ADD_MONITOR_RECT = '@sailfish/gui/monitors/ADD_MONITOR_RECT';
+const MOVE_MONITOR_RECT = '@sailfish/gui/monitors/MOVE_MONITOR_RECT';
+const RESIZE_MONITOR_RECT = '@sailfish/gui/monitors/RESIZE_MONITOR_RECT';
+const REMOVE_MONITOR_RECT = '@sailfish/gui/monitors/REMOVE_MONITOR_RECT';
+const RESET_MONITOR_LAYOUT = '@sailfish/gui/monitors/RESET_MONITOR_LAYOUT';
 
 const initialState = {
     monitors: {},

@@ -9,8 +9,8 @@ import {LANGUAGE_KEY} from '../lib/detect-locale.js';
 addAdditionalTranslations(editorMessages);
 addLocaleData(localeData);
 
-const UPDATE_LOCALES = '@sailfish/editor/locales/UPDATE_LOCALES';
-const SELECT_LOCALE = '@sailfish/editor/locales/SELECT_LOCALE';
+const UPDATE_LOCALES = '@sailfish/gui/locales/UPDATE_LOCALES';
+const SELECT_LOCALE = '@sailfish/gui/locales/SELECT_LOCALE';
 
 const initialState = {
     isRtl: false,

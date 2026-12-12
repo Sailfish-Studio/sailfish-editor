@@ -1,5 +1,5 @@
-const SET_HOVERED_SPRITE = '@sailfish/editor/hovered-target/SET_HOVERED_SPRITE';
-const SET_RECEIVED_BLOCKS = '@sailfish/editor/hovered-target/SET_RECEIVED_BLOCKS';
+const SET_HOVERED_SPRITE = '@sailfish/gui/hovered-target/SET_HOVERED_SPRITE';
+const SET_RECEIVED_BLOCKS = '@sailfish/gui/hovered-target/SET_RECEIVED_BLOCKS';
 
 const initialState = {
     sprite: null,

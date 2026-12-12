@@ -180,9 +180,9 @@ const updateClasses = () => {
 };
 reduxInstance.addEventListener('statechanged', e => {
     if (
-        e.detail.action.type === '@sailfish/editor/StageSize/SET_STAGE_SIZE' ||
-        e.detail.action.type === '@sailfish/editor/mode/SET_FULL_SCREEN' ||
-        e.detail.action.type === '@sailfish/editor/mode/SET_PLAYER'
+        e.detail.action.type === '@sailfish/gui/StageSize/SET_STAGE_SIZE' ||
+        e.detail.action.type === '@sailfish/gui/mode/SET_FULL_SCREEN' ||
+        e.detail.action.type === '@sailfish/gui/mode/SET_PLAYER'
     ) {
         updateClasses();
     }

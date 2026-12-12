@@ -404,7 +404,7 @@ export default async function createTimingTab({ debug, addon, console, msg }) {
 
   // Handle sprite switching to reapply heatmap
   addon.tab.redux.addEventListener("statechanged", ({ detail }) => {
-    if (detail.action.type === "@sailfish/editor/targets/UPDATE_TARGET_LIST") {
+    if (detail.action.type === "@sailfish/gui/targets/UPDATE_TARGET_LIST") {
       if (config.showHeatmap) {
         setTimeout(() => {
           heatmapManager.showHeatmapFn(config.currentHeatmapMax);

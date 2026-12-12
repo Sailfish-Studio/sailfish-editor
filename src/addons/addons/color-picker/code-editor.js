@@ -10,19 +10,19 @@ export default async ({ addon, console, msg }) => {
     // The only way to reliably set color is to invoke eye dropper via click()
     // then faking that the eye dropper reported the value.
     const onEyeDropperClosed = ({ detail }) => {
-      if (detail.action.type !== "@sailfish/editor/color-picker/DEACTIVATE_COLOR_PICKER") return;
+      if (detail.action.type !== "@sailfish/gui/color-picker/DEACTIVATE_COLOR_PICKER") return;
       addon.tab.redux.removeEventListener("statechanged", onEyeDropperClosed);
       setTimeout(() => {
         document.body.classList.remove("sa-hide-eye-dropper-background");
       }, 50);
     };
     const onEyeDropperOpened = ({ detail }) => {
-      if (detail.action.type !== "@sailfish/editor/color-picker/ACTIVATE_COLOR_PICKER") return;
+      if (detail.action.type !== "@sailfish/gui/color-picker/ACTIVATE_COLOR_PICKER") return;
       addon.tab.redux.removeEventListener("statechanged", onEyeDropperOpened);
       addon.tab.redux.addEventListener("statechanged", onEyeDropperClosed);
       setTimeout(() => {
         addon.tab.redux.dispatch({
-          type: "@sailfish/editor/color-picker/DEACTIVATE_COLOR_PICKER",
+          type: "@sailfish/gui/color-picker/DEACTIVATE_COLOR_PICKER",
           color: hex,
         });
       }, 50);

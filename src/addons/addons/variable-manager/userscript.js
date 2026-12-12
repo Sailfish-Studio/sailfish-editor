@@ -329,7 +329,7 @@ export default async function ({ addon, console, msg }) {
   }
 
   varTab.addEventListener("click", (e) => {
-    addon.tab.redux.dispatch({ type: "@sailfish/editor/navigation/ACTIVATE_TAB", activeTabIndex: 3 });
+    addon.tab.redux.dispatch({ type: "@sailfish/gui/navigation/ACTIVATE_TAB", activeTabIndex: 3 });
   });
 
   function setVisible(visible) {
@@ -353,7 +353,7 @@ export default async function ({ addon, console, msg }) {
 
   addon.tab.redux.initialize();
   addon.tab.redux.addEventListener("statechanged", ({ detail }) => {
-    if (detail.action.type === "@sailfish/editor/navigation/ACTIVATE_TAB") {
+    if (detail.action.type === "@sailfish/gui/navigation/ACTIVATE_TAB") {
       const varManagerWasSelected = document.body.contains(manager);
       const switchedToVarManager = detail.action.activeTabIndex === 3;
 
@@ -363,7 +363,7 @@ export default async function ({ addon, console, msg }) {
       }
 
       setVisible(switchedToVarManager);
-    } else if (detail.action.type === "@sailfish/editor/mode/SET_PLAYER") {
+    } else if (detail.action.type === "@sailfish/gui/mode/SET_PLAYER") {
       if (!detail.action.isPlayerOnly && addon.tab.redux.state.scratchGui.editorTab.activeTabIndex === 3) {
         // DOM doesn't actually exist yet
         queueMicrotask(() => setVisible(true));
@@ -399,14 +399,14 @@ export default async function ({ addon, console, msg }) {
 
   addon.self.addEventListener("disabled", () => {
     if (addon.tab.redux.state.scratchGui.editorTab.activeTabIndex === 3) {
-      addon.tab.redux.dispatch({ type: "@sailfish/editor/navigation/ACTIVATE_TAB", activeTabIndex: 2 });
+      addon.tab.redux.dispatch({ type: "@sailfish/gui/navigation/ACTIVATE_TAB", activeTabIndex: 2 });
     }
   });
 
   while (true) {
     await addon.tab.waitForElement("[class^='react-tabs_react-tabs__tab-list']", {
       markAsSeen: true,
-      reduxEvents: ["@sailfish/editor/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/editor/locales/SELECT_LOCALE"],
+      reduxEvents: ["@sailfish/gui/mode/SET_PLAYER", "fontsLoaded/SET_FONTS_LOADED", "@sailfish/gui/locales/SELECT_LOCALE"],
       reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly,
     });
     addon.tab.appendToSharedSpace({ space: "afterSoundTab", element: varTab, order: 3 });

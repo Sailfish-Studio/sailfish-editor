@@ -13,9 +13,9 @@ export default async function ({ addon, global, console }) {
       let menuBar = await addon.tab.waitForElement('[class*="menu-bar_menu-bar"]', {
         markAsSeen: true,
         reduxEvents: [
-          "@sailfish/editor/mode/SET_PLAYER",
+          "@sailfish/gui/mode/SET_PLAYER",
           "fontsLoaded/SET_FONTS_LOADED",
-          "@sailfish/editor/locales/SELECT_LOCALE",
+          "@sailfish/gui/locales/SELECT_LOCALE",
         ],
         reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly,
       });
@@ -47,11 +47,11 @@ export default async function ({ addon, global, console }) {
     await addon.tab.waitForElement("[class*='sound-editor_editor-container_']", {
       markAsSeen: true,
       reduxEvents: [
-        "@sailfish/editor/navigation/ACTIVATE_TAB",
-        "@sailfish/editor/mode/SET_PLAYER",
+        "@sailfish/gui/navigation/ACTIVATE_TAB",
+        "@sailfish/gui/mode/SET_PLAYER",
         "fontsLoaded/SET_FONTS_LOADED",
-        "@sailfish/editor/locales/SELECT_LOCALE",
-        "@sailfish/editor/targets/UPDATE_TARGET_LIST",
+        "@sailfish/gui/locales/SELECT_LOCALE",
+        "@sailfish/gui/targets/UPDATE_TARGET_LIST",
       ],
       reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly && state.scratchGui.editorTab.activeTabIndex === 2,
     });

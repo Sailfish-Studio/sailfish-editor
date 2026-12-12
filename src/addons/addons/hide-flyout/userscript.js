@@ -112,7 +112,7 @@ export default async function ({ addon, console, msg }) {
     addon.tab.redux.addEventListener("statechanged", (e) => {
       switch (e.detail.action.type) {
         // Event casted when you switch between tabs
-        case "@sailfish/editor/navigation/ACTIVATE_TAB": {
+        case "@sailfish/gui/navigation/ACTIVATE_TAB": {
           // always 0, 1, 2
           const toggleSetting = getToggleSetting();
           if (
@@ -125,7 +125,7 @@ export default async function ({ addon, console, msg }) {
           }
           break;
         }
-        case "@sailfish/editor/mode/SET_FULL_SCREEN":
+        case "@sailfish/gui/mode/SET_FULL_SCREEN":
           updateIsFullScreen();
           break;
       }
@@ -226,9 +226,9 @@ export default async function ({ addon, console, msg }) {
     flyOut = await addon.tab.waitForElement(".blocklyFlyout", {
       markAsSeen: true,
       reduxEvents: [
-        "@sailfish/editor/mode/SET_PLAYER",
-        "@sailfish/editor/locales/SELECT_LOCALE",
-        "@sailfish/editor/theme/SET_THEME",
+        "@sailfish/gui/mode/SET_PLAYER",
+        "@sailfish/gui/locales/SELECT_LOCALE",
+        "@sailfish/gui/theme/SET_THEME",
         "fontsLoaded/SET_FONTS_LOADED",
       ],
       reduxCondition: (state) => !state.scratchGui.mode.isPlayerOnly,

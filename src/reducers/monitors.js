@@ -1,4 +1,4 @@
-const UPDATE_MONITORS = '@sailfish/editor/monitors/UPDATE_MONITORS';
+const UPDATE_MONITORS = '@sailfish/gui/monitors/UPDATE_MONITORS';
 
 const initialState = null;
 

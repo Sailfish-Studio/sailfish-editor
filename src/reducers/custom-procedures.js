@@ -1,6 +1,6 @@
-const ACTIVATE_CUSTOM_PROCEDURES = '@sailfish/editor/custom-procedures/ACTIVATE_CUSTOM_PROCEDURES';
-const DEACTIVATE_CUSTOM_PROCEDURES = '@sailfish/editor/custom-procedures/DEACTIVATE_CUSTOM_PROCEDURES';
-const SET_CALLBACK = '@sailfish/editor/custom-procedures/SET_CALLBACK';
+const ACTIVATE_CUSTOM_PROCEDURES = '@sailfish/gui/custom-procedures/ACTIVATE_CUSTOM_PROCEDURES';
+const DEACTIVATE_CUSTOM_PROCEDURES = '@sailfish/gui/custom-procedures/DEACTIVATE_CUSTOM_PROCEDURES';
+const SET_CALLBACK = '@sailfish/gui/custom-procedures/SET_CALLBACK';
 
 const initialState = {
     active: false,

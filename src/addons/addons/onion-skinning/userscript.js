@@ -776,11 +776,11 @@ export default async function ({ addon, console, msg }) {
       const canvasControls = await addon.tab.waitForElement("[class^='paint-editor_canvas-controls']", {
         markAsSeen: true,
         reduxEvents: [
-          "@sailfish/editor/navigation/ACTIVATE_TAB",
-          "@sailfish/editor/mode/SET_PLAYER",
+          "@sailfish/gui/navigation/ACTIVATE_TAB",
+          "@sailfish/gui/mode/SET_PLAYER",
           "fontsLoaded/SET_FONTS_LOADED",
-          "@sailfish/editor/locales/SELECT_LOCALE",
-          "@sailfish/editor/targets/UPDATE_TARGET_LIST",
+          "@sailfish/gui/locales/SELECT_LOCALE",
+          "@sailfish/gui/targets/UPDATE_TARGET_LIST",
         ],
         reduxCondition: (state) =>
           state.scratchGui.editorTab.activeTabIndex === 1 && !state.scratchGui.mode.isPlayerOnly,

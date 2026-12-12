@@ -1,4 +1,4 @@
-const BLOCK_DRAG_UPDATE = '@sailfish/editor/block-drag/BLOCK_DRAG_UPDATE';
+const BLOCK_DRAG_UPDATE = '@sailfish/gui/block-drag/BLOCK_DRAG_UPDATE';
 
 const initialState = false;
 

@@ -34,7 +34,7 @@ export default async function ({ addon, msg, console }) {
 
       // When scratch-paint's color picker is activated, also activate scratch-gui's color picker.
       addon.tab.redux.dispatch({
-        type: "@sailfish/editor/color-picker/ACTIVATE_COLOR_PICKER",
+        type: "@sailfish/gui/color-picker/ACTIVATE_COLOR_PICKER",
         callback: (color) => {
           // callback is called from reducer; do not dispatch events in reducer
           queueMicrotask(() => {
@@ -69,7 +69,7 @@ export default async function ({ addon, msg, console }) {
       // When someone selects a color in the scratch-paint picker, cancel the scratch-gui picker
       if (addon.tab.redux.state.scratchGui.colorPicker.active) {
         addon.tab.redux.dispatch({
-          type: "@sailfish/editor/color-picker/DEACTIVATE_COLOR_PICKER",
+          type: "@sailfish/gui/color-picker/DEACTIVATE_COLOR_PICKER",
           [brand]: true,
         });
       }

@@ -209,7 +209,7 @@ export default async function createPerformanceTab({ debug, addon, console, msg 
   };
 
   addon.tab.redux.addEventListener("statechanged", ({ detail }) => {
-    if (detail.action.type === "@sailfish/editor/theme/SET_THEME") {
+    if (detail.action.type === "@sailfish/gui/theme/SET_THEME") {
       // Wait for the new theme's CSS variables to be applied.
       requestAnimationFrame(updateChartTheme);
     }

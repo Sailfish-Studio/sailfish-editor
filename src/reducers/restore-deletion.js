@@ -1,4 +1,4 @@
-const RESTORE_UPDATE = '@sailfish/editor/restore-deletion/RESTORE_UPDATE';
+const RESTORE_UPDATE = '@sailfish/gui/restore-deletion/RESTORE_UPDATE';
 
 const initialState = {
     restoreFun: null,

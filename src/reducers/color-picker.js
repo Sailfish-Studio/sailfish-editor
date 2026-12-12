@@ -1,6 +1,6 @@
-const ACTIVATE_COLOR_PICKER = '@sailfish/editor/color-picker/ACTIVATE_COLOR_PICKER';
-const DEACTIVATE_COLOR_PICKER = '@sailfish/editor/color-picker/DEACTIVATE_COLOR_PICKER';
-const SET_CALLBACK = '@sailfish/editor/color-picker/SET_CALLBACK';
+const ACTIVATE_COLOR_PICKER = '@sailfish/gui/color-picker/ACTIVATE_COLOR_PICKER';
+const DEACTIVATE_COLOR_PICKER = '@sailfish/gui/color-picker/DEACTIVATE_COLOR_PICKER';
+const SET_CALLBACK = '@sailfish/gui/color-picker/SET_CALLBACK';
 
 const initialState = {
     active: false,

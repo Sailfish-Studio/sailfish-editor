@@ -1,6 +1,6 @@
 import {detectTheme} from '../lib/themes/themePersistance';
 
-const SET_THEME = '@sailfish/editor/theme/SET_THEME';
+const SET_THEME = '@sailfish/gui/theme/SET_THEME';
 
 const initialState = {
     theme: detectTheme()

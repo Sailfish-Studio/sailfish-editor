@@ -11,7 +11,7 @@ export default async ({ addon, console, msg }) => {
     setTimeout(
       () =>
         addon.tab.redux.dispatch({
-          type: "@sailfish/editor/restore-deletion/RESTORE_UPDATE",
+          type: "@sailfish/gui/restore-deletion/RESTORE_UPDATE",
           state: restoreDeletionState,
         }),
       100

@@ -58,7 +58,7 @@ const handleClickAddonSettings = addonId => {
 
 const messages = defineMessages({
     defaultTitle: {
-        defaultMessage: 'a block programming editor',
+        defaultMessage: 'a professional block programming editor',
         description: 'Title of homepage',
         id: 'tw.guiDefaultTitle'
     }
@@ -284,7 +284,7 @@ class Interface extends React.Component {
                                 <p>
                                     <FormattedMessage
                                         // eslint-disable-next-line max-len
-                                        defaultMessage="{APP_NAME} is a Scratch mod that compiles projects to JavaScript to make them run really fast. Try it out by inputting a project ID or URL above or choosing a featured project below."
+                                        defaultMessage="{APP_NAME} is a professional block programming environment built on Scratch. Open a project by ID or URL, or start from a featured project below."
                                         description="Description of Sailfish Studio on the homepage"
                                         id="tw.home.description"
                                         values={{

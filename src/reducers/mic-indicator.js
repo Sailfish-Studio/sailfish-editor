@@ -1,4 +1,4 @@
-const UPDATE = '@sailfish/editor/mic-indicator/UPDATE';
+const UPDATE = '@sailfish/gui/mic-indicator/UPDATE';
 
 const initialState = false;
 
