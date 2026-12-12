@@ -3,9 +3,8 @@
 - 外框：Lamé 超椭圆 |x/a|^n + |y/b|^n = 1（n = 3.4，曲率连续，比圆角矩形更圆润）
 - 旗鱼：品牌符号，单独存为 static/images/icon-fish.png（白色 + alpha），
   轮廓经过 Chaikin 切角平滑处理，转角连续。
-- 布局：按黄金分割 φ = (1+√5)/2
+- 布局：按黄金分割 φ = (1+√5)/2 定尺寸，鱼在画布中水平/垂直都居中
     鱼宽 = 画布 / φ            （61.8%）
-    鱼心垂向 = 画布 / φ²       （38.2%，水平居中）
 - 渲染：以 2048 合成后 LANCZOS 降采样，输出 512/192/180 与多尺寸 favicon.ico。
 
 用法（需要 Pillow）：
@@ -66,15 +65,18 @@ def background(size: int = BASE) -> Image.Image:
 def compose(size: int = 512) -> Image.Image:
     canvas = background(BASE)
     fish = Image.open(IMAGES / 'icon-fish.png').convert('RGBA')
+    # 裁到鱼的实际边界，这样“鱼宽 = 画布/φ”才是真的鱼宽
+    bbox = fish.getbbox()
+    if bbox:
+        fish = fish.crop(bbox)
 
-    # 黄金分割：鱼宽 = 画布 / φ
+    # 黄金分割定尺寸：鱼宽 = 画布 / φ；位置严格居中
     fish_width = int(BASE / PHI)
     fish_height = round(fish.height * fish_width / fish.width)
     fish = fish.resize((fish_width, fish_height), Image.LANCZOS)
 
-    # 位置：水平居中，垂向中心落在 1/φ²
     x = (BASE - fish_width) // 2
-    y = round(BASE / (PHI * PHI)) - fish_height // 2
+    y = (BASE - fish_height) // 2
     canvas.alpha_composite(fish, (x, y))
     return canvas.resize((size, size), Image.LANCZOS)
 
