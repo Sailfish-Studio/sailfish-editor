@@ -9,7 +9,8 @@
   - favicon.ico                 浏览器标签页：带底板，小尺寸下才认得出来
 
 不需要底板（transparent）：
-  - icon-mark.png               纯标识，透明背景，给站内/文档/合作方等场景
+  - icon-mark-blue.png          纯标识（品牌蓝），透明底，用于浅色界面/文档页头
+  - icon-mark-white.png         纯标识（白色），透明底，用于深色/品牌蓝底
 
 底板形状：Lamé 超椭圆 |x/a|^n + |y/b|^n = 1，n = 3.4，曲率连续。
 布局：鱼按第一版比例（宽 = 画布 × 388/512）放大，水平垂直居中。
@@ -119,12 +120,16 @@ def main() -> None:
     apple = with_fish(solid_plate(BASE), fish, APPLE_WIDTH_RATIO)
     apple.resize((180, 180), Image.LANCZOS).save(IMAGES / 'apple-touch-icon.png')
 
-    # 不需要底板：纯标识
+    # 不需要底板：纯标识，两种颜色对应不同底色
     mark_size = BASE
-    mark = Image.new('RGBA', (mark_size, mark_size), (0, 0, 0, 0))
     padded = round(mark_size * (1 - MARK_PADDING_RATIO * 2))
-    with_fish(mark, fish, padded / mark_size)
-    mark.resize((512, 512), Image.LANCZOS).save(IMAGES / 'icon-mark.png')
+    for color, name in (((255, 255, 255), 'icon-mark-white.png'),
+                        ((30, 127, 224), 'icon-mark-blue.png')):
+        mark = Image.new('RGBA', (mark_size, mark_size), (0, 0, 0, 0))
+        tinted = Image.new('RGBA', fish.size, color + (255,))
+        tinted.putalpha(fish.getchannel('A'))
+        with_fish(mark, tinted, padded / mark_size)
+        mark.resize((512, 512), Image.LANCZOS).save(IMAGES / name)
 
     print('icons written to', IMAGES)
 
