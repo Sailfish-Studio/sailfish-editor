@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {inlineNodeReads} from './vite-plugins/inline-node-reads.mjs';
+import {blocksMedia} from './vite-plugins/blocks-media.mjs';
 import {jsonImport} from './vite-plugins/json-import.mjs';
 import postcssImport from 'postcss-import';
 import postcssSimpleVars from 'postcss-simple-vars';
@@ -79,6 +80,7 @@ export default defineConfig({
         // 出现 "No such file or directory" 而不是语法错误，很难从报错反推。
         twRecolor(),
         inlineNodeReads(),
+        blocksMedia(dirname),
         jsonImport(),
         react({
             // @why 上游代码把 JSX 写在 .js 里（scratch-gui 的历史惯例），插件默认只处理
