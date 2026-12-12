@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from './bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 
 import {
@@ -57,11 +56,6 @@ const HashParserHOC = function (WrappedComponent) {
             );
         }
     }
-    HashParserComponent.propTypes = {
-        isFetchingWithoutId: PropTypes.bool,
-        reduxProjectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        setProjectId: PropTypes.func
-    };
     const mapStateToProps = state => {
         const loadingState = state.scratchGui.projectState.loadingState;
         return {

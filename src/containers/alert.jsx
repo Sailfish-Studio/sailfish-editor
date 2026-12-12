@@ -1,6 +1,5 @@
 import React from 'react';
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import {connect} from 'react-redux';
 import SB3Downloader from './sb3-downloader.jsx';
 import AlertComponent from '../components/alerts/alert.jsx';
@@ -72,24 +71,6 @@ const mapDispatchToProps = dispatch => ({
         dispatch(manualUpdateProject());
     }
 });
-
-Alert.propTypes = {
-    closeButton: PropTypes.bool,
-    content: PropTypes.element,
-    extensionId: PropTypes.string,
-    extensionName: PropTypes.string,
-    iconSpinner: PropTypes.bool,
-    iconURL: PropTypes.string,
-    index: PropTypes.number,
-    level: PropTypes.string.isRequired,
-    message: PropTypes.string,
-    onCloseAlert: PropTypes.func.isRequired,
-    onOpenConnectionModal: PropTypes.func,
-    onSaveNow: PropTypes.func,
-    showDownload: PropTypes.bool,
-    showReconnect: PropTypes.bool,
-    showSaveNow: PropTypes.bool
-};
 
 export default connect(
     mapStateToProps,

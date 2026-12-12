@@ -1,6 +1,6 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
-import keyMirror from 'keymirror';
+import keyMirror from '../key-mirror';
 
 import successImage from '../assets/icon--success.svg';
 

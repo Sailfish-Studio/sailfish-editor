@@ -1,5 +1,4 @@
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React from 'react';
 
@@ -71,11 +70,5 @@ const ErrorStep = props => (
         </Box>
     </Box>
 );
-
-ErrorStep.propTypes = {
-    connectionIconURL: PropTypes.string.isRequired,
-    onHelp: PropTypes.func,
-    onScanning: PropTypes.func
-};
 
 export default ErrorStep;

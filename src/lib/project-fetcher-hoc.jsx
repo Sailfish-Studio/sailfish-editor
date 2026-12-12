@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {intlShape, injectIntl} from 'react-intl';
-import bindAll from 'lodash.bindall';
+import bindAll from './bind-all';
 import {connect} from 'react-redux';
 
 import {setProjectUnchanged} from '../reducers/project-changed';
@@ -181,26 +180,6 @@ const ProjectFetcherHOC = function (WrappedComponent) {
             );
         }
     }
-    ProjectFetcherComponent.propTypes = {
-        assetHost: PropTypes.string,
-        canSave: PropTypes.bool,
-        intl: intlShape.isRequired,
-        isCreatingNew: PropTypes.bool,
-        isFetchingWithId: PropTypes.bool,
-        isLoadingProject: PropTypes.bool,
-        isShowingProject: PropTypes.bool,
-        loadingState: PropTypes.oneOf(LoadingStates),
-        onActivateTab: PropTypes.func,
-        onError: PropTypes.func,
-        onFetchedProjectData: PropTypes.func,
-        onProjectUnchanged: PropTypes.func,
-        projectHost: PropTypes.string,
-        projectToken: PropTypes.string,
-        projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        reduxProjectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        setProjectId: PropTypes.func,
-        vm: PropTypes.instanceOf(VM)
-    };
     ProjectFetcherComponent.defaultProps = {
         assetHost: 'https://assets.scratch.mit.edu',
         projectHost: 'https://projects.scratch.mit.edu'

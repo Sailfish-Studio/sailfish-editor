@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 
 import styles from './framerate-indicator.module.css';
@@ -35,10 +34,5 @@ const FramerateIndicator = ({framerate, interpolation}) => (
         )}
     </React.Fragment>
 );
-
-FramerateIndicator.propTypes = {
-    framerate: PropTypes.number,
-    interpolation: PropTypes.bool
-};
 
 export default FramerateIndicator;

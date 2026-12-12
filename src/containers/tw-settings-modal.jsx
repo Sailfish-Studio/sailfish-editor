@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {connect} from 'react-redux';
 import {closeSettingsModal} from '../reducers/modals';
 import SettingsModalComponent from '../components/tw-settings-modal/settings-modal.jsx';
@@ -119,35 +118,6 @@ class UsernameModal extends React.Component {
         );
     }
 }
-
-UsernameModal.propTypes = {
-    intl: intlShape,
-    onClose: PropTypes.func,
-    vm: PropTypes.shape({
-        renderer: PropTypes.shape({
-            setUseHighQualityRender: PropTypes.func
-        }),
-        setFramerate: PropTypes.func,
-        setCompilerOptions: PropTypes.func,
-        setInterpolation: PropTypes.func,
-        setRuntimeOptions: PropTypes.func,
-        setStageSize: PropTypes.func,
-        storeProjectOptions: PropTypes.func
-    }),
-    isEmbedded: PropTypes.bool,
-    framerate: PropTypes.number,
-    highQualityPen: PropTypes.bool,
-    interpolation: PropTypes.bool,
-    infiniteClones: PropTypes.bool,
-    removeFencing: PropTypes.bool,
-    removeLimits: PropTypes.bool,
-    warpTimer: PropTypes.bool,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    disableCompiler: PropTypes.bool
-};
 
 const mapStateToProps = state => ({
     vm: state.scratchGui.vm,

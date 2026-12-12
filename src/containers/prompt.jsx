@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import PromptComponent from '../components/prompt/prompt.jsx';
 import VM from '@sailfish/vm';
 import {SCRATCH_MAX_CLOUD_VARIABLES} from '../lib/tw-cloud-limits';
@@ -82,18 +81,5 @@ class Prompt extends React.Component {
         );
     }
 }
-
-Prompt.propTypes = {
-    defaultValue: PropTypes.string,
-    isStage: PropTypes.bool.isRequired,
-    showListMessage: PropTypes.bool.isRequired,
-    label: PropTypes.string.isRequired,
-    onCancel: PropTypes.func.isRequired,
-    onOk: PropTypes.func.isRequired,
-    showCloudOption: PropTypes.bool.isRequired,
-    showVariableOptions: PropTypes.bool.isRequired,
-    title: PropTypes.string.isRequired,
-    vm: PropTypes.instanceOf(VM)
-};
 
 export default Prompt;

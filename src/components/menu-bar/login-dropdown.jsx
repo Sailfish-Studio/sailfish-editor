@@ -5,7 +5,6 @@ eventually be consolidated.
 */
 
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {defineMessages} from 'react-intl';
 
@@ -43,7 +42,6 @@ const LoginDropdownMessages = defineMessages({ // eslint-disable-line no-unused-
     }
 });
 
-
 const LoginDropdown = ({
     className,
     isOpen,
@@ -70,13 +68,5 @@ const LoginDropdown = ({
         </div>
     </MenuBarMenu>
 );
-
-LoginDropdown.propTypes = {
-    className: PropTypes.string,
-    isOpen: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    onClose: PropTypes.func,
-    renderLogin: PropTypes.func
-};
 
 export default LoginDropdown;

@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import Renderer from '@sailfish/render';
 import VM from '@sailfish/vm';
@@ -462,29 +461,6 @@ class Stage extends React.Component {
         );
     }
 }
-
-Stage.propTypes = {
-    onHighQualityPenChanged: PropTypes.func,
-    highQualityPen: PropTypes.bool,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    disableEditingTargetChange: PropTypes.bool,
-    isColorPicking: PropTypes.bool,
-    isFullScreen: PropTypes.bool.isRequired,
-    isPlayerOnly: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    isWindowFullScreen: PropTypes.bool,
-    dimensions: PropTypes.arrayOf(PropTypes.number),
-    isStarted: PropTypes.bool,
-    micIndicator: PropTypes.bool,
-    onActivateColorPicker: PropTypes.func,
-    onDeactivateColorPicker: PropTypes.func,
-    stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired,
-    useEditorDragStyle: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 Stage.defaultProps = {
     useEditorDragStyle: true

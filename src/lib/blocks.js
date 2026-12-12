@@ -49,7 +49,6 @@ export default function (vm) {
         };
     };
 
-
     const jsonForSensingMenus = function (menuOptionsFn) {
         return {
             message0: ScratchBlocks.Msg.SENSING_OF,

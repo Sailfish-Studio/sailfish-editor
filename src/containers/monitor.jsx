@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {injectIntl, intlShape, defineMessages} from 'react-intl';
 
 import monitorAdapter from '../lib/monitor-adapter.js';
@@ -243,49 +242,6 @@ class Monitor extends React.Component {
     }
 }
 
-Monitor.propTypes = {
-    addMonitorRect: PropTypes.func.isRequired,
-    draggable: PropTypes.bool,
-    height: PropTypes.number,
-    id: PropTypes.string.isRequired,
-    intl: intlShape,
-    isDiscrete: PropTypes.bool,
-    max: PropTypes.number,
-    min: PropTypes.number,
-    mode: PropTypes.oneOf(['default', 'slider', 'large', 'list']),
-    monitorLayout: PropTypes.shape({
-        monitors: PropTypes.object, // eslint-disable-line react/forbid-prop-types
-        savedMonitorPositions: PropTypes.object // eslint-disable-line react/forbid-prop-types
-    }).isRequired,
-    onDragEnd: PropTypes.func.isRequired,
-    opcode: PropTypes.string.isRequired, // eslint-disable-line react/no-unused-prop-types
-    params: PropTypes.object, // eslint-disable-line react/no-unused-prop-types, react/forbid-prop-types
-    removeMonitorRect: PropTypes.func.isRequired,
-    resizeMonitorRect: PropTypes.func.isRequired,
-    spriteName: PropTypes.string, // eslint-disable-line react/no-unused-prop-types
-    targetId: PropTypes.string,
-    theme: PropTypes.instanceOf(Theme),
-    toolboxXML: PropTypes.string, // eslint-disable-line react/no-unused-prop-types
-    value: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number,
-        PropTypes.arrayOf(PropTypes.oneOfType([
-            PropTypes.string,
-            PropTypes.number
-        ]))
-    ]), // eslint-disable-line react/no-unused-prop-types
-    vm: PropTypes.instanceOf(VM),
-    width: PropTypes.number,
-    x: PropTypes.number,
-    y: PropTypes.number,
-    stageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number,
-        widthDefault: PropTypes.number,
-        heightDefault: PropTypes.number,
-        scale: PropTypes.number
-    }).isRequired
-};
 Monitor.defaultProps = {
     theme: Theme.light
 };

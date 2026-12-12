@@ -35,7 +35,6 @@ const setStartedState = function (started) {
     };
 };
 
-
 const setRunningState = function (running) {
     return {
         type: SET_RUNNING_STATE,

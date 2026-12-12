@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import styles from './question.module.css';
 import Input from '../forms/input.jsx';
@@ -40,15 +39,6 @@ const QuestionComponent = props => {
             </div>
         </div>
     );
-};
-
-QuestionComponent.propTypes = {
-    answer: PropTypes.string,
-    className: PropTypes.string,
-    onChange: PropTypes.func.isRequired,
-    onClick: PropTypes.func.isRequired,
-    onKeyPress: PropTypes.func.isRequired,
-    question: PropTypes.string
 };
 
 export default QuestionComponent;

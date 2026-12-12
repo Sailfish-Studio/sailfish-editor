@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import {MenuItem} from '../menu/menu.jsx';
 import icon from './tw-desktop-icon.svg';
@@ -23,9 +22,5 @@ const TWDesktopSettings = props => (
         </div>
     </MenuItem>
 );
-
-TWDesktopSettings.propTypes = {
-    onClick: PropTypes.func
-};
 
 export default TWDesktopSettings;

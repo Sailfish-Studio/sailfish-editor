@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import stopAllIcon from './icon--stop-all.svg';
@@ -29,13 +28,6 @@ const StopAllComponent = function (props) {
             {...componentProps}
         />
     );
-};
-
-StopAllComponent.propTypes = {
-    active: PropTypes.bool,
-    className: PropTypes.string,
-    onClick: PropTypes.func.isRequired,
-    title: PropTypes.string
 };
 
 StopAllComponent.defaultProps = {

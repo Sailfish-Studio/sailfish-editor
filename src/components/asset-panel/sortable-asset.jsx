@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 
 class SortableAsset extends React.Component {
     constructor (props) {
@@ -33,13 +32,5 @@ class SortableAsset extends React.Component {
         );
     }
 }
-
-SortableAsset.propTypes = {
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
-    index: PropTypes.number.isRequired,
-    onAddSortable: PropTypes.func.isRequired,
-    onRemoveSortable: PropTypes.func.isRequired
-};
 
 export default SortableAsset;

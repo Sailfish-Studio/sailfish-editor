@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
 
 import styles from './menu-bar.module.css';
@@ -64,12 +63,5 @@ class MenuLabel extends React.Component {
         );
     }
 }
-
-MenuLabel.propTypes = {
-    children: PropTypes.node,
-    open: PropTypes.bool,
-    onOpen: PropTypes.func,
-    onClose: PropTypes.func
-};
 
 export default MenuLabel;

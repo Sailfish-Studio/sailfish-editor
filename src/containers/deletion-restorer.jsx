@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 import {setRestore} from '../reducers/restore-deletion';
@@ -46,13 +45,6 @@ class DeletionRestorer extends React.Component {
         });
     }
 }
-
-DeletionRestorer.propTypes = {
-    children: PropTypes.func,
-    deletedItem: PropTypes.string,
-    dispatchUpdateRestore: PropTypes.func,
-    restore: PropTypes.func
-};
 
 const mapStateToProps = state => ({
     deletedItem: state.scratchGui.restoreDeletion.deletedItem,

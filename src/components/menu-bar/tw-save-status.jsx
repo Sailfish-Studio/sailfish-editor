@@ -1,6 +1,5 @@
 import {connect} from 'react-redux';
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import InlineMessages from '../../containers/inline-messages.jsx';
 import SB3Downloader from '../../containers/sb3-downloader.jsx';
@@ -45,15 +44,6 @@ const TWSaveStatus = ({
             )}
         </SB3Downloader>
     ));
-
-TWSaveStatus.propTypes = {
-    alertsList: PropTypes.arrayOf(PropTypes.object),
-    fileHandle: PropTypes.shape({
-        name: PropTypes.string
-    }),
-    projectChanged: PropTypes.bool,
-    showSaveFilePicker: PropTypes.func
-};
 
 const mapStateToProps = state => ({
     alertsList: state.scratchGui.alerts.alertsList,

@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import {FormattedMessage} from 'react-intl';
 import styles from './file-input.module.css';
 
@@ -64,11 +63,5 @@ class FileInput extends React.Component {
         );
     }
 }
-
-FileInput.propTypes = {
-    files: PropTypes.instanceOf(FileList),
-    accept: PropTypes.string,
-    onChange: PropTypes.func
-};
 
 export default FileInput;

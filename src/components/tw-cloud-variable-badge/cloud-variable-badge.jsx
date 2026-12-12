@@ -1,6 +1,5 @@
 import {CLOUD_HOST, DOCS_ORIGIN} from '../../lib/service-endpoints';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import cloudIcon from './clouddata.svg';
 import CloudServerButton from './cloud-server-button.jsx';
@@ -120,12 +119,6 @@ const CloudVariableBadge = props => {
             </a>
         </div>
     );
-};
-
-CloudVariableBadge.propTypes = {
-    cloudHost: PropTypes.string,
-    onSetCloudHost: PropTypes.func,
-    onOpenChangeUsername: PropTypes.func
 };
 
 export default CloudVariableBadge;

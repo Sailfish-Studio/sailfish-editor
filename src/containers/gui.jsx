@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {compose} from 'redux';
 import {connect} from 'react-redux';
@@ -119,32 +118,6 @@ class GUI extends React.Component {
         );
     }
 }
-
-GUI.propTypes = {
-    assetHost: PropTypes.string,
-    children: PropTypes.node,
-    cloudHost: PropTypes.string,
-    error: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
-    fetchingProject: PropTypes.bool,
-    intl: intlShape,
-    isError: PropTypes.bool,
-    isEmbedded: PropTypes.bool,
-    isFullScreen: PropTypes.bool,
-    isLoading: PropTypes.bool,
-    isScratchDesktop: PropTypes.bool,
-    isShowingProject: PropTypes.bool,
-    isTotallyNormal: PropTypes.bool,
-    loadingStateVisible: PropTypes.bool,
-    onProjectLoaded: PropTypes.func,
-    onSeeCommunity: PropTypes.func,
-    onStorageInit: PropTypes.func,
-    onUpdateProjectId: PropTypes.func,
-    onVmInit: PropTypes.func,
-    projectHost: PropTypes.string,
-    projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-    telemetryModalVisible: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 GUI.defaultProps = {
     isScratchDesktop: false,

@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
@@ -34,13 +33,6 @@ class ChangeUsername extends React.Component {
         return this.props.children(this.changeUsername);
     }
 }
-
-ChangeUsername.propTypes = {
-    children: PropTypes.func,
-    onOpenUsernameModal: PropTypes.func,
-    running: PropTypes.bool,
-    intl: intlShape
-};
 
 const mapStateToProps = state => ({
     running: state.scratchGui.vmStatus.running

@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -36,14 +35,6 @@ const Dots = props => (
     </Box>
 );
 
-Dots.propTypes = {
-    className: PropTypes.string,
-    counter: PropTypes.number,
-    error: PropTypes.bool,
-    success: PropTypes.bool,
-    total: PropTypes.number
-};
-
 const Dot = props => (
     <div
         className={classNames(
@@ -57,9 +48,5 @@ const Dot = props => (
         )}
     />
 );
-
-Dot.propTypes = {
-    type: PropTypes.string
-};
 
 export default Dots;

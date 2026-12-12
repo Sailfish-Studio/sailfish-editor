@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import {defineMessages, FormattedMessage, injectIntl, intlShape} from 'react-intl';
@@ -398,43 +397,5 @@ const SoundEditor = props => (
         )}
     </div>
 );
-
-SoundEditor.propTypes = {
-    isStereo: PropTypes.bool.isRequired,
-    duration: PropTypes.number.isRequired,
-    size: PropTypes.number.isRequired,
-    canPaste: PropTypes.bool.isRequired,
-    canRedo: PropTypes.bool.isRequired,
-    canUndo: PropTypes.bool.isRequired,
-    chunkLevels: PropTypes.arrayOf(PropTypes.number).isRequired,
-    intl: intlShape,
-    name: PropTypes.string.isRequired,
-    onChangeName: PropTypes.func.isRequired,
-    onContainerClick: PropTypes.func.isRequired,
-    onCopy: PropTypes.func.isRequired,
-    onCopyToNew: PropTypes.func.isRequired,
-    onDelete: PropTypes.func,
-    onEcho: PropTypes.func.isRequired,
-    onFadeIn: PropTypes.func.isRequired,
-    onFadeOut: PropTypes.func.isRequired,
-    onFaster: PropTypes.func.isRequired,
-    onLouder: PropTypes.func.isRequired,
-    onMute: PropTypes.func.isRequired,
-    onPaste: PropTypes.func.isRequired,
-    onPlay: PropTypes.func.isRequired,
-    onRedo: PropTypes.func.isRequired,
-    onReverse: PropTypes.func.isRequired,
-    onRobot: PropTypes.func.isRequired,
-    onSetTrim: PropTypes.func,
-    onSlower: PropTypes.func.isRequired,
-    onSofter: PropTypes.func.isRequired,
-    onStop: PropTypes.func.isRequired,
-    onUndo: PropTypes.func.isRequired,
-    playhead: PropTypes.number,
-    setRef: PropTypes.func,
-    tooLoud: PropTypes.bool.isRequired,
-    trimEnd: PropTypes.number,
-    trimStart: PropTypes.number
-};
 
 export default injectIntl(SoundEditor);

@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import SliderPromptComponent from '../components/slider-prompt/slider-prompt.jsx';
 
 class SliderPrompt extends React.Component {
@@ -67,14 +66,6 @@ class SliderPrompt extends React.Component {
         );
     }
 }
-
-SliderPrompt.propTypes = {
-    isDiscrete: PropTypes.bool,
-    maxValue: PropTypes.number,
-    minValue: PropTypes.number,
-    onCancel: PropTypes.func.isRequired,
-    onOk: PropTypes.func.isRequired
-};
 
 SliderPrompt.defaultProps = {
     maxValue: 100,

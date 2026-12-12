@@ -1,6 +1,5 @@
 import classNames from 'classnames';
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../../lib/bind-all';
 import React from 'react';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 
@@ -364,40 +363,6 @@ class LibraryComponent extends React.Component {
         );
     }
 }
-
-LibraryComponent.propTypes = {
-    data: PropTypes.oneOfType([
-        PropTypes.arrayOf(PropTypes.oneOfType([
-            /* eslint-disable react/no-unused-prop-types, lines-around-comment */
-            // An item in the library
-            PropTypes.shape({
-                // @todo remove md5/rawURL prop from library, refactor to use storage
-                md5: PropTypes.string,
-                name: PropTypes.oneOfType([
-                    PropTypes.string,
-                    PropTypes.node
-                ]),
-                rawURL: PropTypes.string
-            }),
-            PropTypes.string
-            /* eslint-enable react/no-unused-prop-types, lines-around-comment */
-        ])),
-        PropTypes.instanceOf(Promise)
-    ]),
-    filterable: PropTypes.bool,
-    id: PropTypes.string.isRequired,
-    persistableKey: PropTypes.string,
-    intl: intlShape.isRequired,
-    onItemMouseEnter: PropTypes.func,
-    onItemMouseLeave: PropTypes.func,
-    onItemSelected: PropTypes.func,
-    onRequestClose: PropTypes.func,
-    setStopHandler: PropTypes.func,
-    showPlayButton: PropTypes.bool,
-    tags: PropTypes.arrayOf(PropTypes.shape(TagButton.propTypes)),
-    title: PropTypes.string.isRequired,
-    removedTrademarks: PropTypes.bool
-};
 
 LibraryComponent.defaultProps = {
     filterable: true,

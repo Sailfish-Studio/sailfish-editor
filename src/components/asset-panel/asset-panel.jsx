@@ -16,8 +16,4 @@ const AssetPanel = props => (
     </Box>
 );
 
-AssetPanel.propTypes = {
-    ...Selector.propTypes
-};
-
 export default AssetPanel;

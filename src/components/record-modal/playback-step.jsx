@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import Box from '../box/box.jsx';
 import Waveform from '../waveform/waveform.jsx';
@@ -110,21 +109,5 @@ const PlaybackStep = props => (
         </Box>
     </Box>
 );
-
-PlaybackStep.propTypes = {
-    encoding: PropTypes.bool.isRequired,
-    intl: intlShape.isRequired,
-    levels: PropTypes.arrayOf(PropTypes.number).isRequired,
-    onBack: PropTypes.func.isRequired,
-    onPlay: PropTypes.func.isRequired,
-    onSetTrimEnd: PropTypes.func.isRequired,
-    onSetTrimStart: PropTypes.func.isRequired,
-    onStopPlaying: PropTypes.func.isRequired,
-    onSubmit: PropTypes.func.isRequired,
-    playhead: PropTypes.number,
-    playing: PropTypes.bool.isRequired,
-    trimEnd: PropTypes.number.isRequired,
-    trimStart: PropTypes.number.isRequired
-};
 
 export default injectIntl(PlaybackStep);

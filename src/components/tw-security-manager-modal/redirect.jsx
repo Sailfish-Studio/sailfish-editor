@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import {APP_NAME} from '../../lib/brand';
 import URL from './url.jsx';
@@ -26,9 +25,5 @@ const RedirectModal = props => (
     </div>
 
 );
-
-RedirectModal.propTypes = {
-    url: PropTypes.string.isRequired
-};
 
 export default RedirectModal;

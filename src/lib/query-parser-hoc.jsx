@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import queryString from 'query-string';
 import {connect} from 'react-redux';
 
@@ -45,10 +44,6 @@ const QueryParserHOC = function (WrappedComponent) {
             );
         }
     }
-    QueryParserComponent.propTypes = {
-        onOpenTipsLibrary: PropTypes.func,
-        onUpdateReduxDeck: PropTypes.func
-    };
     const mapDispatchToProps = dispatch => ({
         onOpenTipsLibrary: () => {
             dispatch(openTipsLibrary());

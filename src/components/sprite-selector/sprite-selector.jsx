@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 
@@ -144,49 +143,6 @@ const SpriteSelectorComponent = function (props) {
             />
         </Box>
     );
-};
-
-SpriteSelectorComponent.propTypes = {
-    editingTarget: PropTypes.string,
-    hoveredTarget: PropTypes.shape({
-        hoveredSprite: PropTypes.string,
-        receivedBlocks: PropTypes.bool
-    }),
-    intl: intlShape.isRequired,
-    onChangeSpriteDirection: PropTypes.func,
-    onChangeSpriteName: PropTypes.func,
-    onChangeSpriteRotationStyle: PropTypes.func,
-    onChangeSpriteSize: PropTypes.func,
-    onChangeSpriteVisibility: PropTypes.func,
-    onChangeSpriteX: PropTypes.func,
-    onChangeSpriteY: PropTypes.func,
-    onDeleteSprite: PropTypes.func,
-    onDrop: PropTypes.func,
-    onDuplicateSprite: PropTypes.func,
-    onExportSprite: PropTypes.func,
-    onFileUploadClick: PropTypes.func,
-    onNewSpriteClick: PropTypes.func,
-    onPaintSpriteClick: PropTypes.func,
-    onSelectSprite: PropTypes.func,
-    onSpriteUpload: PropTypes.func,
-    onSurpriseSpriteClick: PropTypes.func,
-    raised: PropTypes.bool,
-    selectedId: PropTypes.string,
-    spriteFileInput: PropTypes.func,
-    sprites: PropTypes.shape({
-        id: PropTypes.shape({
-            costume: PropTypes.shape({
-                url: PropTypes.string,
-                name: PropTypes.string.isRequired,
-                bitmapResolution: PropTypes.number.isRequired,
-                rotationCenterX: PropTypes.number.isRequired,
-                rotationCenterY: PropTypes.number.isRequired
-            }),
-            name: PropTypes.string.isRequired,
-            order: PropTypes.number.isRequired
-        })
-    }),
-    stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired
 };
 
 export default injectIntl(SpriteSelectorComponent);

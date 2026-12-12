@@ -88,5 +88,4 @@ const projectData = translateFunction => {
     });
 };
 
-
 export default projectData;

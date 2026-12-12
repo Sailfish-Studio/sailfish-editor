@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {applyGuiColors} from '../lib/themes/guiHelpers';
 import {BLOCKS_CUSTOM, Theme} from '../lib/themes';
 import {detectTheme, onSystemPreferenceChange} from '../lib/themes/themePersistance';
@@ -49,11 +48,6 @@ const TWThemeManagerHOC = function (WrappedComponent) {
             );
         }
     }
-
-    TWThemeManagerComponent.propTypes = {
-        reduxTheme: PropTypes.instanceOf(Theme),
-        onChangeTheme: PropTypes.func
-    };
 
     const mapStateToProps = (state, ownProps) => ({
         // Allow embed page to override theme

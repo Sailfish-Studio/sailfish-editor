@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -101,38 +100,6 @@ const SpriteList = function (props) {
             </Box>
         </Box>
     );
-};
-
-SpriteList.propTypes = {
-    containerRef: PropTypes.func,
-    draggingIndex: PropTypes.number,
-    draggingType: PropTypes.oneOf(Object.keys(DragConstants)),
-    editingTarget: PropTypes.string,
-    hoveredTarget: PropTypes.shape({
-        hoveredSprite: PropTypes.string,
-        receivedBlocks: PropTypes.bool,
-        sprite: PropTypes.string
-    }),
-    items: PropTypes.arrayOf(PropTypes.shape({
-        costume: PropTypes.shape({
-            url: PropTypes.string,
-            name: PropTypes.string.isRequired,
-            bitmapResolution: PropTypes.number.isRequired,
-            rotationCenterX: PropTypes.number.isRequired,
-            rotationCenterY: PropTypes.number.isRequired
-        }),
-        name: PropTypes.any, // modified by folders addon
-        order: PropTypes.number.isRequired
-    })),
-    onAddSortable: PropTypes.func,
-    onDeleteSprite: PropTypes.func,
-    onDuplicateSprite: PropTypes.func,
-    onExportSprite: PropTypes.func,
-    onRemoveSortable: PropTypes.func,
-    onSelectSprite: PropTypes.func,
-    ordering: PropTypes.arrayOf(PropTypes.number),
-    raised: PropTypes.bool,
-    selectedId: PropTypes.string
 };
 
 export default SortableHOC(SpriteList);

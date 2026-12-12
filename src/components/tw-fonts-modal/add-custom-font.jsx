@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {injectIntl, intlShape, defineMessages, FormattedMessage} from 'react-intl';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import styles from './fonts-modal.module.css';
 import LoadTemporaryFont from './load-temporary-font.jsx';
 import FontName from './font-name.jsx';
@@ -184,17 +183,5 @@ class AddCustomFont extends React.Component {
         );
     }
 }
-
-AddCustomFont.propTypes = {
-    intl: intlShape,
-    fontManager: PropTypes.shape({
-        addCustomFont: PropTypes.func,
-        runtime: PropTypes.shape({
-            // eslint-disable-next-line react/forbid-prop-types
-            storage: PropTypes.any
-        })
-    }),
-    onClose: PropTypes.func.isRequired
-};
 
 export default injectIntl(AddCustomFont);

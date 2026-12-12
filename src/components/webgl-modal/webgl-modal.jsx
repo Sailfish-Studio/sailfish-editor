@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import ReactModal from 'react-modal';
 import Box from '../box/box.jsx';
@@ -91,11 +90,5 @@ const WebGlModal = ({intl, ...props}) => (
         </div>
     </ReactModal>
 );
-
-WebGlModal.propTypes = {
-    intl: intlShape.isRequired,
-    isRtl: PropTypes.bool,
-    onBack: PropTypes.func.isRequired
-};
 
 export default injectIntl(WebGlModal);

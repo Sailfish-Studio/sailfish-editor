@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import styles from './button.module.css';
@@ -44,17 +43,6 @@ const ButtonComponent = ({
             <div className={styles.content}>{children}</div>
         </span>
     );
-};
-
-ButtonComponent.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    disabled: PropTypes.bool,
-    iconClassName: PropTypes.string,
-    iconSrc: PropTypes.string,
-    iconHeight: PropTypes.number,
-    iconWidth: PropTypes.number,
-    onClick: PropTypes.func
 };
 
 export default ButtonComponent;

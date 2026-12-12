@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import VM from '@sailfish/vm';
 import {connect} from 'react-redux';
@@ -200,24 +199,6 @@ class ListMonitor extends React.Component {
         );
     }
 }
-
-ListMonitor.propTypes = {
-    height: PropTypes.number,
-    id: PropTypes.string,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    targetId: PropTypes.string,
-    value: PropTypes.oneOfType([
-        PropTypes.number,
-        PropTypes.string
-    ]),
-    vm: PropTypes.instanceOf(VM),
-    width: PropTypes.number,
-    x: PropTypes.number,
-    y: PropTypes.number
-};
 
 const mapStateToProps = state => ({
     customStageSize: state.scratchGui.customStageSize,

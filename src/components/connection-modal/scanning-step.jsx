@@ -1,5 +1,4 @@
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -127,19 +126,6 @@ const ScanningStep = props => {
             </Box>
         </Box>
     </Box>);
-};
-
-ScanningStep.propTypes = {
-    connectionSmallIconURL: PropTypes.string,
-    onConnecting: PropTypes.func,
-    onRefresh: PropTypes.func,
-    onUpdatePeripheral: PropTypes.func,
-    peripheralList: PropTypes.arrayOf(PropTypes.shape({
-        name: PropTypes.string,
-        rssi: PropTypes.number,
-        peripheralId: PropTypes.string
-    })),
-    scanning: PropTypes.bool.isRequired
 };
 
 ScanningStep.defaultProps = {

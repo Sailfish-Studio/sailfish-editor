@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../../lib/bind-all';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {connect} from 'react-redux';
@@ -87,12 +86,6 @@ class FeaturedProjects extends React.Component {
         );
     }
 }
-
-FeaturedProjects.propTypes = {
-    setProjectId: PropTypes.func,
-    projectId: PropTypes.string,
-    studio: PropTypes.string
-};
 
 const mapStateToProps = state => ({
     projectId: state.scratchGui.projectState.projectId

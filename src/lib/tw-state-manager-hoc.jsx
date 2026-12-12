@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from './bind-all';
 import VM from '@sailfish/vm';
 import log from './log';
 import {defineMessages, intlShape, injectIntl} from 'react-intl';
@@ -541,39 +540,6 @@ const TWStateManager = function (WrappedComponent) {
             );
         }
     }
-    StateManagerComponent.propTypes = {
-        intl: intlShape,
-        customStageSize: PropTypes.shape({
-            width: PropTypes.number,
-            height: PropTypes.number
-        }),
-        isFullScreen: PropTypes.bool,
-        isPlayerOnly: PropTypes.bool,
-        isEmbedded: PropTypes.bool,
-        projectChanged: PropTypes.bool,
-        projectId: PropTypes.string,
-        compilerOptions: PropTypes.shape({
-            enabled: PropTypes.bool,
-            warpTimer: PropTypes.bool
-        }),
-        runtimeOptions: PropTypes.shape({
-            miscLimits: PropTypes.bool,
-            fencing: PropTypes.bool,
-            maxClones: PropTypes.number
-        }),
-        highQualityPen: PropTypes.bool,
-        framerate: PropTypes.number,
-        interpolation: PropTypes.bool,
-        turbo: PropTypes.bool,
-        onSetIsFullScreen: PropTypes.func,
-        onSetIsPlayerOnly: PropTypes.func,
-        onSetProjectId: PropTypes.func,
-        onSetUsername: PropTypes.func,
-        reduxProjectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        routingStyle: PropTypes.oneOf(Object.keys(routers)),
-        username: PropTypes.string,
-        vm: PropTypes.instanceOf(VM)
-    };
     StateManagerComponent.defaultProps = {
         routingStyle: process.env.ROUTING_STYLE
     };

@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import {FormattedMessage} from 'react-intl';
@@ -44,14 +43,6 @@ const ActualAuthorInfo = ({
     </div>
 );
 
-ActualAuthorInfo.propTypes = {
-    className: PropTypes.string,
-    imageUrl: PropTypes.string,
-    projectTitle: PropTypes.string,
-    userId: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
-    username: PropTypes.oneOfType([PropTypes.string, PropTypes.bool])
-};
-
 const AuthorInfo = ({projectId, ...props}) => (
     projectId ? (
         <a
@@ -64,8 +55,4 @@ const AuthorInfo = ({projectId, ...props}) => (
         </a>
     ) : <ActualAuthorInfo {...props} />
 );
-AuthorInfo.propTypes = {
-    projectId: PropTypes.string
-};
-
 export default AuthorInfo;

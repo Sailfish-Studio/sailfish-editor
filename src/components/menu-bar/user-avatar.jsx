@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import styles from './user-avatar.module.css';
@@ -17,10 +16,5 @@ const UserAvatar = ({
         draggable={false}
     />
 );
-
-UserAvatar.propTypes = {
-    className: PropTypes.string,
-    imageUrl: PropTypes.string
-};
 
 export default UserAvatar;

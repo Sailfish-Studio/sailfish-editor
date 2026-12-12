@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import Box from '../box/box.jsx';
@@ -39,15 +38,5 @@ const AudioSelector = props => (
         ) : null}
     </div>
 );
-
-AudioSelector.propTypes = {
-    containerRef: PropTypes.func,
-    onNewSelectionMouseDown: PropTypes.func.isRequired,
-    onTrimEndMouseDown: PropTypes.func.isRequired,
-    onTrimStartMouseDown: PropTypes.func.isRequired,
-    playhead: PropTypes.number,
-    trimEnd: PropTypes.number,
-    trimStart: PropTypes.number
-};
 
 export default AudioSelector;

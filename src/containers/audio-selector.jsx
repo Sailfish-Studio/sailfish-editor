@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import AudioSelectorComponent from '../components/audio-trimmer/audio-selector.jsx';
 import {getEventXY} from '../lib/touch-utils';
 import DragRecognizer from '../lib/drag-recognizer';
@@ -145,12 +144,5 @@ class AudioSelector extends React.Component {
         );
     }
 }
-
-AudioSelector.propTypes = {
-    onSetTrim: PropTypes.func,
-    playhead: PropTypes.number,
-    trimEnd: PropTypes.number,
-    trimStart: PropTypes.number
-};
 
 export default AudioSelector;

@@ -1,5 +1,4 @@
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import Box from '../box/box.jsx';
 import Modal from '../../containers/modal.jsx';
@@ -128,18 +127,5 @@ const UsernameModalComponent = props => (
         </Box>
     </Modal>
 );
-
-UsernameModalComponent.propTypes = {
-    intl: intlShape,
-    mustChangeUsername: PropTypes.bool.isRequired,
-    value: PropTypes.string.isRequired,
-    valueValid: PropTypes.bool.isRequired,
-    onCancel: PropTypes.func.isRequired,
-    onChange: PropTypes.func.isRequired,
-    onFocus: PropTypes.func.isRequired,
-    onKeyPress: PropTypes.func.isRequired,
-    onOk: PropTypes.func.isRequired,
-    onReset: PropTypes.func.isRequired
-};
 
 export default injectIntl(UsernameModalComponent);

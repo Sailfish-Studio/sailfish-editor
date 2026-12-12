@@ -1,7 +1,6 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from './bind-all';
 import React from 'react';
-import omit from 'lodash.omit';
+import omit from './omit';
 import {connect} from 'react-redux';
 
 /**
@@ -88,20 +87,6 @@ const DropAreaHOC = function (dragTypes) {
                 );
             }
         }
-
-        DropAreaWrapper.propTypes = {
-            componentRef: PropTypes.func,
-            dragInfo: PropTypes.shape({
-                currentOffset: PropTypes.shape({
-                    x: PropTypes.number,
-                    y: PropTypes.number
-                }),
-                dragType: PropTypes.string,
-                dragging: PropTypes.bool,
-                index: PropTypes.number
-            }),
-            onDrop: PropTypes.func
-        };
 
         const mapStateToProps = state => ({
             dragInfo: state.scratchGui.assetDrag

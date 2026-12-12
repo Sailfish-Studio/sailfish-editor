@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -52,12 +51,6 @@ class ProjectWatcher extends React.Component {
         );
     }
 }
-
-ProjectWatcher.propTypes = {
-    children: PropTypes.func,
-    isShowingWithId: PropTypes.bool,
-    onDoneUpdating: PropTypes.func
-};
 
 ProjectWatcher.defaultProps = {
     onDoneUpdating: () => {}

@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import Box from '../box/box.jsx';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
@@ -50,28 +49,5 @@ const RecordModal = props => (
         </Box>
     </Modal>
 );
-
-RecordModal.propTypes = {
-    encoding: PropTypes.bool.isRequired,
-    intl: intlShape.isRequired,
-    levels: PropTypes.arrayOf(PropTypes.number),
-    onBack: PropTypes.func.isRequired,
-    onCancel: PropTypes.func.isRequired,
-    onPlay: PropTypes.func.isRequired,
-    onRecord: PropTypes.func.isRequired,
-    onSetPlayhead: PropTypes.func.isRequired,
-    onSetTrimEnd: PropTypes.func.isRequired,
-    onSetTrimStart: PropTypes.func.isRequired,
-    onStopPlaying: PropTypes.func.isRequired,
-    onStopRecording: PropTypes.func.isRequired,
-    onSubmit: PropTypes.func.isRequired,
-    playhead: PropTypes.number,
-    playing: PropTypes.bool,
-    recording: PropTypes.bool,
-    sampleRate: PropTypes.number,
-    samples: PropTypes.instanceOf(Float32Array),
-    trimEnd: PropTypes.number.isRequired,
-    trimStart: PropTypes.number.isRequired
-};
 
 export default injectIntl(RecordModal);

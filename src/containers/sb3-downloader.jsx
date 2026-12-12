@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 import {projectTitleInitialState, setProjectTitle} from '../reducers/project-title';
@@ -275,25 +274,6 @@ const getProjectFilename = (curTitle, defaultTitle) => {
     return `${filenameTitle.substring(0, 100)}.sb3`;
 };
 
-SB3Downloader.propTypes = {
-    children: PropTypes.func,
-    className: PropTypes.string,
-    fileHandle: PropTypes.shape({
-        name: PropTypes.string
-    }),
-    onSaveFinished: PropTypes.func,
-    projectFilename: PropTypes.string,
-    saveProjectSb3: PropTypes.func,
-    saveProjectSb3Stream: PropTypes.func,
-    canSaveProject: PropTypes.bool,
-    onSetFileHandle: PropTypes.func,
-    onSetProjectTitle: PropTypes.func,
-    onShowSavingAlert: PropTypes.func,
-    onShowSaveSuccessAlert: PropTypes.func,
-    onShowSaveErrorAlert: PropTypes.func,
-    onProjectUnchanged: PropTypes.func,
-    showSaveFilePicker: PropTypes.func
-};
 SB3Downloader.defaultProps = {
     className: '',
     showSaveFilePicker: getShowSaveFilePicker()

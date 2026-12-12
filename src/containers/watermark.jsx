@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
-import omit from 'lodash.omit';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
+import omit from '../lib/omit';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -36,11 +35,6 @@ class Watermark extends React.Component {
         );
     }
 }
-
-Watermark.propTypes = {
-    asset: PropTypes.instanceOf(storage.Asset),
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 const mapStateToProps = state => {
     const targets = state.scratchGui.targets;

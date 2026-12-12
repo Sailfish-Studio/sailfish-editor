@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import {FormattedMessage} from 'react-intl';
 
 import styles from './monitor.module.css';
@@ -101,25 +100,4 @@ class ListMonitorScroller extends React.Component {
     }
 }
 
-ListMonitorScroller.propTypes = {
-    activeIndex: PropTypes.number,
-    activeValue: PropTypes.string,
-    categoryColor: PropTypes.shape({
-        background: PropTypes.string.isRequired,
-        text: PropTypes.string.isRequired
-    }).isRequired,
-    draggable: PropTypes.bool,
-    height: PropTypes.number,
-    onActivate: PropTypes.func,
-    onDeactivate: PropTypes.func,
-    onFocus: PropTypes.func,
-    onInput: PropTypes.func,
-    onKeyPress: PropTypes.func,
-    onRemove: PropTypes.func,
-    values: PropTypes.arrayOf(PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-    ])),
-    width: PropTypes.number
-};
 export default ListMonitorScroller;

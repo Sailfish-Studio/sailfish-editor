@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {injectIntl, intlShape, defineMessages} from 'react-intl';
 
@@ -98,14 +97,6 @@ class TipsLibrary extends React.PureComponent {
         );
     }
 }
-
-TipsLibrary.propTypes = {
-    intl: intlShape.isRequired,
-    onActivateDeck: PropTypes.func.isRequired,
-    onRequestClose: PropTypes.func,
-    projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-    visible: PropTypes.bool
-};
 
 const mapStateToProps = state => ({
     visible: state.scratchGui.modals.tipsLibrary,

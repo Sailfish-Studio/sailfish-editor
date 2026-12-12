@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {injectIntl, intlShape, defineMessages} from 'react-intl';
 import VM from '@sailfish/vm';
@@ -56,12 +55,5 @@ class SpriteLibrary extends React.PureComponent {
         );
     }
 }
-
-SpriteLibrary.propTypes = {
-    intl: intlShape.isRequired,
-    onActivateBlocksTab: PropTypes.func.isRequired,
-    onRequestClose: PropTypes.func,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 export default injectIntl(SpriteLibrary);

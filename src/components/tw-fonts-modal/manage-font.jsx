@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {injectIntl, intlShape, defineMessages, FormattedMessage} from 'react-intl';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import {formatBytes} from '../../lib/tw-bytes-utils';
 import downloadBlob from '../../lib/download-blob';
 import styles from './fonts-modal.module.css';
@@ -99,18 +98,5 @@ class ManageFont extends React.Component {
         );
     }
 }
-
-ManageFont.propTypes = {
-    intl: intlShape,
-    system: PropTypes.bool.isRequired,
-    name: PropTypes.string.isRequired,
-    family: PropTypes.string.isRequired,
-    data: PropTypes.instanceOf(Uint8Array),
-    format: PropTypes.string,
-    index: PropTypes.number.isRequired,
-    fontManager: PropTypes.shape({
-        deleteFont: PropTypes.func.isRequired
-    }).isRequired
-};
 
 export default injectIntl(ManageFont);

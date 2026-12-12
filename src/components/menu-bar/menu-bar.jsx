@@ -2,9 +2,8 @@ import classNames from 'classnames';
 import {connect} from 'react-redux';
 import {compose} from 'redux';
 import {defineMessages, FormattedMessage, injectIntl, intlShape} from 'react-intl';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
-import bowser from 'bowser';
+import bindAll from '../../lib/bind-all';
+import Bowser from 'bowser';
 import React from 'react';
 
 import VM from '@sailfish/vm';
@@ -150,15 +149,6 @@ const MenuBarItemTooltip = ({
     );
 };
 
-
-MenuBarItemTooltip.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    enable: PropTypes.bool,
-    id: PropTypes.string,
-    place: PropTypes.oneOf(['top', 'bottom', 'left', 'right'])
-};
-
 const MenuItemTooltip = ({id, isRtl, children, className}) => (
     <ComingSoonTooltip
         className={classNames(styles.comingSoon, className)}
@@ -171,13 +161,6 @@ const MenuItemTooltip = ({id, isRtl, children, className}) => (
     </ComingSoonTooltip>
 );
 
-MenuItemTooltip.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    id: PropTypes.string,
-    isRtl: PropTypes.bool
-};
-
 const AboutButton = props => (
     <Button
         className={classNames(styles.menuBarItem, styles.hoverable)}
@@ -186,10 +169,6 @@ const AboutButton = props => (
         onClick={props.onClick}
     />
 );
-
-AboutButton.propTypes = {
-    onClick: PropTypes.func.isRequired
-};
 
 // Unlike <MenuItem href="">, this uses an actual <a>
 const MenuItemLink = props => (
@@ -202,11 +181,6 @@ const MenuItemLink = props => (
         <MenuItem>{props.children}</MenuItem>
     </a>
 );
-
-MenuItemLink.propTypes = {
-    children: PropTypes.node.isRequired,
-    href: PropTypes.string.isRequired
-};
 
 class MenuBar extends React.Component {
     constructor (props) {
@@ -337,7 +311,9 @@ class MenuBar extends React.Component {
         };
     }
     handleKeyPress (event) {
-        const modifier = bowser.mac ? event.metaKey : event.ctrlKey;
+        const modifier = Bowser.getParser(window.navigator.userAgent).getOSName() === 'macOS' ?
+            event.metaKey :
+            event.ctrlKey;
         if (modifier) {
             if (event.key.toLowerCase() === 's') {
                 this.props.handleSaveProject();
@@ -1052,109 +1028,6 @@ class MenuBar extends React.Component {
         );
     }
 }
-
-MenuBar.propTypes = {
-    enableSeeInside: PropTypes.bool,
-    onClickSeeInside: PropTypes.func,
-    aboutMenuOpen: PropTypes.bool,
-    accountMenuOpen: PropTypes.bool,
-    authorId: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
-    authorThumbnailUrl: PropTypes.string,
-    authorUsername: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
-    autoUpdateProject: PropTypes.func,
-    canChangeLanguage: PropTypes.bool,
-    canChangeTheme: PropTypes.bool,
-    canCreateCopy: PropTypes.bool,
-    canCreateNew: PropTypes.bool,
-    canEditTitle: PropTypes.bool,
-    canManageFiles: PropTypes.bool,
-    canRemix: PropTypes.bool,
-    canSave: PropTypes.bool,
-    canShare: PropTypes.bool,
-    className: PropTypes.string,
-    errors: PropTypes.arrayOf(PropTypes.shape({
-        sprite: PropTypes.string,
-        error: PropTypes.string,
-        id: PropTypes.number
-    })),
-    errorsMenuOpen: PropTypes.bool,
-    onClickErrors: PropTypes.func,
-    onRequestCloseErrors: PropTypes.func,
-    confirmReadyToReplaceProject: PropTypes.func,
-    currentLocale: PropTypes.string.isRequired,
-    editMenuOpen: PropTypes.bool,
-    enableCommunity: PropTypes.bool,
-    fileMenuOpen: PropTypes.bool,
-    handleSaveProject: PropTypes.func,
-    intl: intlShape,
-    isPlayerOnly: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    isShared: PropTypes.bool,
-    isShowingProject: PropTypes.bool,
-    isTotallyNormal: PropTypes.bool,
-    isUpdating: PropTypes.bool,
-    locale: PropTypes.string.isRequired,
-    loginMenuOpen: PropTypes.bool,
-    mode1920: PropTypes.bool,
-    mode1990: PropTypes.bool,
-    mode2020: PropTypes.bool,
-    mode220022BC: PropTypes.bool,
-    modeMenuOpen: PropTypes.bool,
-    modeNow: PropTypes.bool,
-    onClickAbout: PropTypes.oneOfType([
-        PropTypes.func, // button mode: call this callback when the About button is clicked
-        PropTypes.arrayOf( // menu mode: list of items in the About menu
-            PropTypes.shape({
-                title: PropTypes.string, // text for the menu item
-                onClick: PropTypes.func // call this callback when the menu item is clicked
-            })
-        )
-    ]),
-    onClickAccount: PropTypes.func,
-    onClickAddonSettings: PropTypes.func,
-    onClickDesktopSettings: PropTypes.func,
-    onClickPackager: PropTypes.func,
-    onClickRestorePoints: PropTypes.func,
-    onClickEdit: PropTypes.func,
-    onClickFile: PropTypes.func,
-    onClickLogin: PropTypes.func,
-    onClickMode: PropTypes.func,
-    onClickNew: PropTypes.func,
-    onClickNewWindow: PropTypes.func,
-    onClickRemix: PropTypes.func,
-    onClickSave: PropTypes.func,
-    onClickSaveAsCopy: PropTypes.func,
-    onClickSettings: PropTypes.func,
-    onClickSettingsModal: PropTypes.func,
-    onLogOut: PropTypes.func,
-    onOpenRegistration: PropTypes.func,
-    onOpenTipLibrary: PropTypes.func,
-    onProjectTelemetryEvent: PropTypes.func,
-    onRequestCloseAbout: PropTypes.func,
-    onRequestCloseAccount: PropTypes.func,
-    onRequestCloseEdit: PropTypes.func,
-    onRequestCloseFile: PropTypes.func,
-    onRequestCloseLogin: PropTypes.func,
-    onRequestCloseMode: PropTypes.func,
-    onRequestCloseSettings: PropTypes.func,
-    onRequestOpenAbout: PropTypes.func,
-    onSeeCommunity: PropTypes.func,
-    onSetTimeTravelMode: PropTypes.func,
-    onShare: PropTypes.func,
-    onStartSelectingFileUpload: PropTypes.func,
-    onToggleLoginOpen: PropTypes.func,
-    projectId: PropTypes.string,
-    projectTitle: PropTypes.string,
-    renderLogin: PropTypes.func,
-    sessionExists: PropTypes.bool,
-    settingsMenuOpen: PropTypes.bool,
-    shouldSaveBeforeTransition: PropTypes.func,
-    showSaveFilePicker: PropTypes.func,
-    showComingSoon: PropTypes.bool,
-    username: PropTypes.string,
-    userOwnsProject: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 MenuBar.defaultProps = {
     onShare: () => {}

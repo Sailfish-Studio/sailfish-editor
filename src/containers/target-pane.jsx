@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 import {intlShape, injectIntl} from 'react-intl';
 
@@ -256,13 +255,6 @@ const {
     onActivateBlocksTab, // eslint-disable-line no-unused-vars
     ...targetPaneProps
 } = TargetPaneComponent.propTypes;
-
-TargetPane.propTypes = {
-    intl: intlShape.isRequired,
-    onCloseImporting: PropTypes.func,
-    onShowImporting: PropTypes.func,
-    ...targetPaneProps
-};
 
 const mapStateToProps = state => ({
     editingTarget: state.scratchGui.targets.editingTarget,

@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
 let fontId = 0;
 
@@ -38,10 +37,5 @@ class LoadFont extends React.Component {
         return this.props.children(this.getFamily());
     }
 }
-
-LoadFont.propTypes = {
-    url: PropTypes.string.isRequired,
-    children: PropTypes.func.isRequired
-};
 
 export default LoadFont;

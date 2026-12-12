@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {defineMessages, intlShape, injectIntl} from 'react-intl';
 import VM from '@sailfish/vm';
 
@@ -327,33 +326,6 @@ class CostumeTab extends React.Component {
         );
     }
 }
-
-CostumeTab.propTypes = {
-    dispatchUpdateRestore: PropTypes.func,
-    editingTarget: PropTypes.string,
-    intl: intlShape,
-    isRtl: PropTypes.bool,
-    onActivateSoundsTab: PropTypes.func.isRequired,
-    onCloseImporting: PropTypes.func.isRequired,
-    onNewLibraryBackdropClick: PropTypes.func.isRequired,
-    onNewLibraryCostumeClick: PropTypes.func.isRequired,
-    onShowImporting: PropTypes.func.isRequired,
-    sprites: PropTypes.shape({
-        id: PropTypes.shape({
-            costumes: PropTypes.arrayOf(PropTypes.shape({
-                url: PropTypes.string,
-                name: PropTypes.string.isRequired,
-                skinId: PropTypes.number
-            }))
-        })
-    }),
-    stage: PropTypes.shape({
-        sounds: PropTypes.arrayOf(PropTypes.shape({
-            name: PropTypes.string.isRequired
-        }))
-    }),
-    vm: PropTypes.instanceOf(VM)
-};
 
 const mapStateToProps = state => ({
     editingTarget: state.scratchGui.targets.editingTarget,

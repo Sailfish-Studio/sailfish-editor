@@ -9,7 +9,6 @@
  * The optional `strokeWidthPx` prop is the width of the ring, in pixels.
  */
 
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -68,14 +67,6 @@ const ProgressRingComponent = ({
             </svg>
         </div>
     );
-};
-
-ProgressRingComponent.propTypes = {
-    className: PropTypes.string,
-    max: PropTypes.number, // default = 1
-    sizePx: PropTypes.number.isRequired,
-    strokeWidthPx: PropTypes.number, // default = sizePx/6
-    value: PropTypes.number.isRequired
 };
 
 export default ProgressRingComponent;

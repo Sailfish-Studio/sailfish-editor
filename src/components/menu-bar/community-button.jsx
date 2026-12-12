@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import Button from '../button/button.jsx';
 
@@ -29,11 +28,6 @@ const CommunityButton = ({
         />
     </Button>
 );
-
-CommunityButton.propTypes = {
-    className: PropTypes.string,
-    onClick: PropTypes.func
-};
 
 CommunityButton.defaultProps = {
     onClick: () => {}

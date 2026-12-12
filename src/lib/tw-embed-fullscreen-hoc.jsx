@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from './bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 
 import {setFullScreen} from '../reducers/mode';
@@ -56,11 +55,6 @@ const TWFullScreenHOC = function (WrappedComponent) {
             );
         }
     }
-    FullScreenComponent.propTypes = {
-        isFullScreen: PropTypes.bool,
-        onSetIsFullScreen: PropTypes.func,
-        onSetWindowIsFullScreen: PropTypes.func
-    };
     const mapStateToProps = state => ({
         isFullScreen: state.scratchGui.mode.isFullScreen
     });

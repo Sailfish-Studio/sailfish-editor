@@ -1,8 +1,7 @@
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import Box from '../box/box.jsx';
 import Modal from '../../containers/modal.jsx';
 import FancyCheckbox from '../tw-fancy-checkbox/checkbox.jsx';
@@ -96,14 +95,6 @@ class UnwrappedSetting extends React.Component {
         );
     }
 }
-UnwrappedSetting.propTypes = {
-    intl: intlShape,
-    active: PropTypes.bool,
-    help: PropTypes.node,
-    primary: PropTypes.node,
-    secondary: PropTypes.node,
-    slug: PropTypes.string
-};
 const Setting = injectIntl(UnwrappedSetting);
 
 const BooleanSetting = ({value, onChange, label, ...props}) => (
@@ -122,12 +113,6 @@ const BooleanSetting = ({value, onChange, label, ...props}) => (
         }
     />
 );
-BooleanSetting.propTypes = {
-    onChange: PropTypes.func.isRequired,
-    value: PropTypes.bool.isRequired,
-    label: PropTypes.node.isRequired
-};
-
 const HighQualityPen = props => (
     <BooleanSetting
         {...props}
@@ -186,12 +171,6 @@ const CustomFPS = props => (
         slug="custom-fps"
     />
 );
-CustomFPS.propTypes = {
-    framerate: PropTypes.number,
-    onChange: PropTypes.func,
-    onCustomizeFramerate: PropTypes.func
-};
-
 const Interpolation = props => (
     <BooleanSetting
         {...props}
@@ -386,14 +365,6 @@ const CustomStageSize = ({
         slug="custom-stage-size"
     />
 );
-CustomStageSize.propTypes = {
-    customStageSizeEnabled: PropTypes.bool,
-    stageWidth: PropTypes.number,
-    onStageWidthChange: PropTypes.func,
-    stageHeight: PropTypes.number,
-    onStageHeightChange: PropTypes.func
-};
-
 const StoreProjectOptions = ({onStoreProjectOptions}) => (
     <div className={styles.setting}>
         <div>
@@ -418,20 +389,12 @@ const StoreProjectOptions = ({onStoreProjectOptions}) => (
         </div>
     </div>
 );
-StoreProjectOptions.propTypes = {
-    onStoreProjectOptions: PropTypes.func
-};
-
 const Header = props => (
     <div className={styles.header}>
         {props.children}
         <div className={styles.divider} />
     </div>
 );
-Header.propTypes = {
-    children: PropTypes.node
-};
-
 const SettingsModalComponent = props => (
     <Modal
         className={styles.modalContent}
@@ -507,28 +470,5 @@ const SettingsModalComponent = props => (
         </Box>
     </Modal>
 );
-
-SettingsModalComponent.propTypes = {
-    intl: intlShape,
-    onClose: PropTypes.func,
-    isEmbedded: PropTypes.bool,
-    framerate: PropTypes.number,
-    onFramerateChange: PropTypes.func,
-    onCustomizeFramerate: PropTypes.func,
-    highQualityPen: PropTypes.bool,
-    onHighQualityPenChange: PropTypes.func,
-    interpolation: PropTypes.bool,
-    onInterpolationChange: PropTypes.func,
-    infiniteClones: PropTypes.bool,
-    onInfiniteClonesChange: PropTypes.func,
-    removeFencing: PropTypes.bool,
-    onRemoveFencingChange: PropTypes.func,
-    removeLimits: PropTypes.bool,
-    onRemoveLimitsChange: PropTypes.func,
-    warpTimer: PropTypes.bool,
-    onWarpTimerChange: PropTypes.func,
-    disableCompiler: PropTypes.bool,
-    onDisableCompilerChange: PropTypes.func
-};
 
 export default injectIntl(SettingsModalComponent);

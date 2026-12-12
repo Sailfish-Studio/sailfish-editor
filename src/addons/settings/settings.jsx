@@ -15,7 +15,6 @@
  */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 import Search from './search';
@@ -173,13 +172,6 @@ const CreditList = ({credits}) => (
         );
     })
 );
-CreditList.propTypes = {
-    credits: PropTypes.arrayOf(PropTypes.shape({
-        name: PropTypes.string,
-        link: PropTypes.string
-    }))
-};
-
 const Switch = ({onChange, value, ...props}) => (
     <button
         className={styles.switch}
@@ -191,11 +183,6 @@ const Switch = ({onChange, value, ...props}) => (
         {...props}
     />
 );
-Switch.propTypes = {
-    onChange: PropTypes.func,
-    value: PropTypes.bool
-};
-
 const Select = ({
     onChange,
     value,
@@ -217,15 +204,6 @@ const Select = ({
         })}
     </div>
 );
-Select.propTypes = {
-    onChange: PropTypes.func,
-    value: PropTypes.string,
-    values: PropTypes.arrayOf(PropTypes.shape({
-        id: PropTypes.string,
-        name: PropTypes.string
-    }))
-};
-
 const Tags = ({manifest}) => (
     <span className={styles.tagContainer}>
         {manifest.tags.includes('recommended') && (
@@ -255,12 +233,6 @@ const Tags = ({manifest}) => (
         )}
     </span>
 );
-Tags.propTypes = {
-    manifest: PropTypes.shape({
-        tags: PropTypes.arrayOf(PropTypes.string.isRequired).isRequired
-    }).isRequired
-};
-
 class TextInput extends React.Component {
     constructor (props) {
         super(props);
@@ -327,12 +299,6 @@ class TextInput extends React.Component {
         );
     }
 }
-TextInput.propTypes = {
-    onChange: PropTypes.func.isRequired,
-    type: PropTypes.string,
-    value: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
-};
-
 const ColorInput = props => (
     <input
         type="color"
@@ -341,12 +307,6 @@ const ColorInput = props => (
         onChange={props.onChange}
     />
 );
-ColorInput.propTypes = {
-    id: PropTypes.string.isRequired,
-    onChange: PropTypes.func.isRequired,
-    value: PropTypes.string.isRequired
-};
-
 const ResetButton = ({
     addonId,
     settingId,
@@ -365,12 +325,6 @@ const ResetButton = ({
         />
     </button>
 );
-ResetButton.propTypes = {
-    addonId: PropTypes.string,
-    settingId: PropTypes.string,
-    forTextInput: PropTypes.bool
-};
-
 const Setting = ({
     addonId,
     setting,
@@ -470,28 +424,6 @@ const Setting = ({
         </div>
     );
 };
-Setting.propTypes = {
-    addonId: PropTypes.string,
-    setting: PropTypes.shape({
-        type: PropTypes.string,
-        id: PropTypes.string,
-        name: PropTypes.string,
-        min: PropTypes.number,
-        max: PropTypes.number,
-        default: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.bool]),
-        potentialValues: PropTypes.arrayOf(PropTypes.shape({
-            id: PropTypes.string,
-            name: PropTypes.string
-        })),
-        if: PropTypes.shape({
-            addonEnabled: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]),
-            // eslint-disable-next-line react/forbid-prop-types
-            settings: PropTypes.object
-        })
-    }),
-    value: PropTypes.oneOfType([PropTypes.string, PropTypes.bool, PropTypes.number])
-};
-
 const Notice = ({
     type,
     text
@@ -511,11 +443,6 @@ const Notice = ({
         </div>
     </div>
 );
-Notice.propTypes = {
-    type: PropTypes.string,
-    text: PropTypes.string
-};
-
 const Presets = ({
     addonId,
     presets
@@ -541,16 +468,6 @@ const Presets = ({
         })}
     </div>
 );
-Presets.propTypes = {
-    addonId: PropTypes.string,
-    presets: PropTypes.arrayOf(PropTypes.shape({
-        name: PropTypes.string,
-        id: PropTypes.string,
-        description: PropTypes.string,
-        values: PropTypes.shape({})
-    }))
-};
-
 const Addon = ({
     id,
     settings,
@@ -671,29 +588,6 @@ const Addon = ({
         )}
     </div>
 );
-Addon.propTypes = {
-    id: PropTypes.string,
-    settings: PropTypes.shape({
-        enabled: PropTypes.bool,
-        dirty: PropTypes.bool
-    }),
-    manifest: PropTypes.shape({
-        name: PropTypes.string,
-        description: PropTypes.string,
-        credits: PropTypes.arrayOf(PropTypes.shape({})),
-        info: PropTypes.arrayOf(PropTypes.shape({
-            id: PropTypes.string
-        })),
-        settings: PropTypes.arrayOf(PropTypes.shape({
-            id: PropTypes.string
-        })),
-        presets: PropTypes.arrayOf(PropTypes.shape({})),
-        tags: PropTypes.arrayOf(PropTypes.string),
-        noCompiler: PropTypes.bool
-    }),
-    extended: PropTypes.bool
-};
-
 const Dirty = props => (
     <div className={styles.dirtyOuter}>
         <div className={styles.dirtyInner}>
@@ -709,10 +603,6 @@ const Dirty = props => (
         </div>
     </div>
 );
-Dirty.propTypes = {
-    onReloadNow: PropTypes.func
-};
-
 const UnsupportedAddons = ({addons: addonList}) => (
     <div className={styles.unsupportedContainer}>
         <span className={styles.unsupportedText}>
@@ -731,15 +621,6 @@ const UnsupportedAddons = ({addons: addonList}) => (
         ))}
     </div>
 );
-UnsupportedAddons.propTypes = {
-    addons: PropTypes.arrayOf(PropTypes.shape({
-        id: PropTypes.string,
-        manifest: PropTypes.shape({
-            name: PropTypes.string
-        })
-    }))
-};
-
 const InternalAddonList = ({addons, extended}) => (
     addons.map(({id, manifest, state}) => (
         <Addon
@@ -795,17 +676,6 @@ class AddonGroup extends React.Component {
         );
     }
 }
-AddonGroup.propTypes = {
-    label: PropTypes.string,
-    open: PropTypes.bool,
-    addons: PropTypes.arrayOf(PropTypes.shape({
-        id: PropTypes.string.isRequired,
-        state: PropTypes.shape({}).isRequired,
-        manifest: PropTypes.shape({}).isRequired
-    })).isRequired,
-    extended: PropTypes.bool.isRequired
-};
-
 const addonToSearchItem = ({id, manifest}) => {
     const texts = new Set();
     const addText = (score, text) => {
@@ -892,16 +762,6 @@ class AddonList extends React.Component {
         );
     }
 }
-AddonList.propTypes = {
-    addons: PropTypes.arrayOf(PropTypes.shape({
-        id: PropTypes.string.isRequired,
-        state: PropTypes.shape({}).isRequired,
-        manifest: PropTypes.shape({}).isRequired
-    })).isRequired,
-    search: PropTypes.string.isRequired,
-    extended: PropTypes.bool.isRequired
-};
-
 class AddonSettingsComponent extends React.Component {
     constructor (props) {
         super(props);
@@ -1172,8 +1032,4 @@ class AddonSettingsComponent extends React.Component {
         );
     }
 }
-AddonSettingsComponent.propTypes = {
-    onExportSettings: PropTypes.func
-};
-
 export default AddonSettingsComponent;

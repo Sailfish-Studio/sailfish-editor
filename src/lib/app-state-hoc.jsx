@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {Provider} from 'react-redux';
 import {createStore, combineReducers, compose} from 'redux';
 import ConnectedIntlProvider from './connected-intl-provider.jsx';
@@ -125,13 +124,6 @@ const AppStateHOC = function (WrappedComponent, localesOnly) {
             );
         }
     }
-    AppStateWrapper.propTypes = {
-        isFullScreen: PropTypes.bool,
-        isPlayerOnly: PropTypes.bool,
-        isTelemetryEnabled: PropTypes.bool,
-        showTelemetryModal: PropTypes.bool,
-        isEmbedded: PropTypes.bool
-    };
     return AppStateWrapper;
 };
 

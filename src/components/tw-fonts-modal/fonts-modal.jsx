@@ -1,5 +1,4 @@
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import Modal from '../../containers/modal.jsx';
@@ -139,26 +138,5 @@ const FontModal = props => (
         </div>
     </Modal>
 );
-
-FontModal.propTypes = {
-    intl: intlShape,
-    onClose: PropTypes.func.isRequired,
-    fonts: PropTypes.arrayOf(PropTypes.shape({
-        system: PropTypes.bool.isRequired,
-        name: PropTypes.string.isRequired,
-        family: PropTypes.string.isRequired,
-        data: PropTypes.instanceOf(Uint8Array),
-        format: PropTypes.string
-    }).isRequired).isRequired,
-    fontManager: PropTypes.shape({}),
-    screen: PropTypes.oneOf([
-        '',
-        'system',
-        'custom'
-    ]),
-    onOpenSystemFonts: PropTypes.func.isRequired,
-    // onOpenLibraryFonts: PropTypes.func.isRequired,
-    onOpenCustomFonts: PropTypes.func.isRequired
-};
 
 export default injectIntl(FontModal);

@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
@@ -72,16 +71,5 @@ const SettingsMenu = ({
         </MenuBarMenu>
     </MenuLabel>
 );
-
-SettingsMenu.propTypes = {
-    canChangeLanguage: PropTypes.bool,
-    canChangeTheme: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    onClickDesktopSettings: PropTypes.func,
-    onOpenCustomSettings: PropTypes.func,
-    onRequestClose: PropTypes.func,
-    onRequestOpen: PropTypes.func,
-    settingsMenuOpen: PropTypes.bool
-};
 
 export default SettingsMenu;

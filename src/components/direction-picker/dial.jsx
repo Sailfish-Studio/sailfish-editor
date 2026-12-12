@@ -1,5 +1,4 @@
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import React from 'react';
 import {getEventXY} from '../../lib/touch-utils';
 
@@ -141,12 +140,6 @@ class Dial extends React.Component {
         );
     }
 }
-
-Dial.propTypes = {
-    direction: PropTypes.number,
-    onChange: PropTypes.func.isRequired,
-    radius: PropTypes.number
-};
 
 Dial.defaultProps = {
     direction: 90, // degrees

@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {connect} from 'react-redux';
@@ -46,11 +45,6 @@ const GuiThemeMenu = ({
         </div>
     </MenuItem>
 );
-
-GuiThemeMenu.propTypes = {
-    onChangeTheme: PropTypes.func,
-    theme: PropTypes.instanceOf(Theme)
-};
 
 const mapStateToProps = state => ({
     theme: state.scratchGui.theme.theme

@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {FormattedMessage} from 'react-intl';
 import styles from './monitor.module.css';
@@ -51,29 +50,6 @@ const ListMonitor = ({draggable, label, width, height, value, onResizeMouseDown,
         </div>
     </div>
 );
-
-ListMonitor.propTypes = {
-    activeIndex: PropTypes.number,
-    categoryColor: PropTypes.shape({
-        background: PropTypes.string.isRequired,
-        text: PropTypes.string.isRequired
-    }).isRequired,
-    draggable: PropTypes.bool.isRequired,
-    height: PropTypes.number,
-    label: PropTypes.string.isRequired,
-    onActivate: PropTypes.func,
-    onAdd: PropTypes.func,
-    onResizeMouseDown: PropTypes.func,
-    value: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number,
-        PropTypes.arrayOf(PropTypes.oneOfType([
-            PropTypes.string,
-            PropTypes.number
-        ]))
-    ]),
-    width: PropTypes.number
-};
 
 ListMonitor.defaultProps = {
     width: 110,

@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 import {connect} from 'react-redux';
@@ -67,10 +66,6 @@ const ColorIcon = props => (
     )
 );
 
-ColorIcon.propTypes = {
-    id: PropTypes.string
-};
-
 const AccentMenuItem = props => (
     <MenuItem onClick={props.onClick}>
         <div className={styles.option}>
@@ -86,12 +81,6 @@ const AccentMenuItem = props => (
         </div>
     </MenuItem>
 );
-
-AccentMenuItem.propTypes = {
-    id: PropTypes.string,
-    isSelected: PropTypes.bool,
-    onClick: PropTypes.func
-};
 
 const AccentThemeMenu = ({
     isOpen,
@@ -132,14 +121,6 @@ const AccentThemeMenu = ({
         </Submenu>
     </MenuItem>
 );
-
-AccentThemeMenu.propTypes = {
-    isOpen: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    onChangeTheme: PropTypes.func,
-    onOpen: PropTypes.func,
-    theme: PropTypes.instanceOf(Theme)
-};
 
 const mapStateToProps = state => ({
     isOpen: accentMenuOpen(state),

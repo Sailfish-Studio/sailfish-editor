@@ -1,9 +1,8 @@
 import {DOCS_ORIGIN} from '../lib/service-endpoints';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import debounce from 'lodash.debounce';
 import defaultsDeep from 'lodash.defaultsdeep';
 import makeToolboxXML from '../lib/make-toolbox-xml';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {intlShape, injectIntl, defineMessages} from 'react-intl';
 import VMScratchBlocks from '../lib/blocks';
@@ -734,50 +733,6 @@ class Blocks extends React.Component {
         );
     }
 }
-
-Blocks.propTypes = {
-    intl: intlShape,
-    anyModalVisible: PropTypes.bool,
-    canUseCloud: PropTypes.bool,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    customProceduresVisible: PropTypes.bool,
-    extensionLibraryVisible: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    isVisible: PropTypes.bool,
-    locale: PropTypes.string.isRequired,
-    messages: PropTypes.objectOf(PropTypes.string),
-    onActivateColorPicker: PropTypes.func,
-    onActivateCustomProcedures: PropTypes.func,
-    onOpenConnectionModal: PropTypes.func,
-    onOpenSoundRecorder: PropTypes.func,
-    onOpenCustomExtensionModal: PropTypes.func,
-    reduxOnOpenCustomExtensionModal: PropTypes.func,
-    onRequestCloseCustomProcedures: PropTypes.func,
-    onRequestCloseExtensionLibrary: PropTypes.func,
-    options: PropTypes.shape({
-        media: PropTypes.string,
-        zoom: PropTypes.shape({
-            controls: PropTypes.bool,
-            wheel: PropTypes.bool,
-            startScale: PropTypes.number
-        }),
-        comments: PropTypes.bool,
-        collapse: PropTypes.bool
-    }),
-    stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired,
-    theme: PropTypes.instanceOf(Theme),
-    toolboxXML: PropTypes.string,
-    updateMetrics: PropTypes.func,
-    updateToolboxState: PropTypes.func,
-    useCatBlocks: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired,
-    workspaceMetrics: PropTypes.shape({
-        targets: PropTypes.objectOf(PropTypes.object)
-    })
-};
 
 Blocks.defaultOptions = {
     zoom: {

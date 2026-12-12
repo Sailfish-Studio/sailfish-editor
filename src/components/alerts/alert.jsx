@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {FormattedMessage} from 'react-intl';
 
@@ -117,22 +116,6 @@ const AlertComponent = ({
         </div>
     </Box>
 );
-
-AlertComponent.propTypes = {
-    closeButton: PropTypes.bool,
-    content: PropTypes.oneOfType([PropTypes.element, PropTypes.string]),
-    extensionName: PropTypes.string,
-    iconSpinner: PropTypes.bool,
-    iconURL: PropTypes.string,
-    level: PropTypes.string,
-    onCloseAlert: PropTypes.func.isRequired,
-    onDownload: PropTypes.func,
-    onReconnect: PropTypes.func,
-    onSaveNow: PropTypes.func,
-    showDownload: PropTypes.bool,
-    showReconnect: PropTypes.bool,
-    showSaveNow: PropTypes.bool
-};
 
 AlertComponent.defaultProps = {
     level: AlertLevels.WARN

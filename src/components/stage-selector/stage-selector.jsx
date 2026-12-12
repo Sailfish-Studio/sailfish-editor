@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {defineMessages, intlShape, injectIntl, FormattedMessage} from 'react-intl';
 
@@ -128,26 +127,6 @@ const StageSelector = props => {
             />
         </Box>
     );
-};
-
-StageSelector.propTypes = {
-    backdropCount: PropTypes.number.isRequired,
-    containerRef: PropTypes.func,
-    dragOver: PropTypes.bool,
-    fileInputRef: PropTypes.func,
-    intl: intlShape.isRequired,
-    onBackdropFileUpload: PropTypes.func,
-    onBackdropFileUploadClick: PropTypes.func,
-    onClick: PropTypes.func,
-    onEmptyBackdropClick: PropTypes.func,
-    onMouseEnter: PropTypes.func,
-    onMouseLeave: PropTypes.func,
-    onNewBackdropClick: PropTypes.func,
-    onSurpriseBackdropClick: PropTypes.func,
-    raised: PropTypes.bool.isRequired,
-    receivedBlocks: PropTypes.bool.isRequired,
-    selected: PropTypes.bool.isRequired,
-    url: PropTypes.string
 };
 
 export default injectIntl(StageSelector);

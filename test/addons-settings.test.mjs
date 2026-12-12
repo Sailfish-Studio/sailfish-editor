@@ -1,4 +1,4 @@
-import {test, beforeEach, mock} from 'node:test';
+import {test, beforeEach, vi} from 'vitest';
 import assert from 'node:assert/strict';
 import SettingStore from '../src/addons/settings-store.js';
 import upstreamMeta from '../src/addons/generated/upstream-meta.json' with {type: 'json'};
@@ -29,7 +29,7 @@ const darkTheme = {
 
 test('enabled, event', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     assert.equal(store.getAddonEnabled('editor-devtools'), true);
     assert.equal('enabled' in store.store['editor-devtools'], false);
@@ -41,24 +41,24 @@ test('enabled, event', () => {
     assert.equal('enabled' in store.store['cat-blocks'], true);
     store.setAddonEnabled('cat-blocks', null);
     assert.equal('enabled' in store.store['cat-blocks'], false);
-    assert.equal(fn.mock.callCount(), 4);
-    assert.equal(fn.mock.calls[0].arguments[0].detail.addonId, 'editor-devtools');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.settingId, 'enabled');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.value, false);
-    assert.equal(fn.mock.calls[1].arguments[0].detail.addonId, 'editor-devtools');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.settingId, 'enabled');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.value, true);
-    assert.equal(fn.mock.calls[2].arguments[0].detail.addonId, 'cat-blocks');
-    assert.equal(fn.mock.calls[2].arguments[0].detail.settingId, 'enabled');
-    assert.equal(fn.mock.calls[2].arguments[0].detail.value, true);
-    assert.equal(fn.mock.calls[3].arguments[0].detail.addonId, 'cat-blocks');
-    assert.equal(fn.mock.calls[3].arguments[0].detail.settingId, 'enabled');
-    assert.equal(fn.mock.calls[3].arguments[0].detail.value, false);
+    assert.equal(fn.mock.calls.length, 4);
+    assert.equal(fn.mock.calls[0][0].detail.addonId, 'editor-devtools');
+    assert.equal(fn.mock.calls[0][0].detail.settingId, 'enabled');
+    assert.equal(fn.mock.calls[0][0].detail.value, false);
+    assert.equal(fn.mock.calls[1][0].detail.addonId, 'editor-devtools');
+    assert.equal(fn.mock.calls[1][0].detail.settingId, 'enabled');
+    assert.equal(fn.mock.calls[1][0].detail.value, true);
+    assert.equal(fn.mock.calls[2][0].detail.addonId, 'cat-blocks');
+    assert.equal(fn.mock.calls[2][0].detail.settingId, 'enabled');
+    assert.equal(fn.mock.calls[2][0].detail.value, true);
+    assert.equal(fn.mock.calls[3][0].detail.addonId, 'cat-blocks');
+    assert.equal(fn.mock.calls[3][0].detail.settingId, 'enabled');
+    assert.equal(fn.mock.calls[3][0].detail.value, false);
 });
 
 test('settings, event, default values', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     assert.equal(store.getAddonSetting('onion-skinning', 'default'), false);
     assert.equal('default' in store.store['onion-skinning'], false);
     store.addEventListener('setting-changed', fn);
@@ -68,60 +68,60 @@ test('settings, event, default values', () => {
     store.setAddonSetting('onion-skinning', 'default', null);
     assert.equal('default' in store.store['onion-skinning'], false);
     assert.equal(store.getAddonSetting('onion-skinning', 'default'), false);
-    assert.equal(fn.mock.callCount(), 2);
-    assert.equal(fn.mock.calls[0].arguments[0].detail.addonId, 'onion-skinning');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.settingId, 'default');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.value, true);
-    assert.equal(fn.mock.calls[1].arguments[0].detail.addonId, 'onion-skinning');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.settingId, 'default');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.value, false);
+    assert.equal(fn.mock.calls.length, 2);
+    assert.equal(fn.mock.calls[0][0].detail.addonId, 'onion-skinning');
+    assert.equal(fn.mock.calls[0][0].detail.settingId, 'default');
+    assert.equal(fn.mock.calls[0][0].detail.value, true);
+    assert.equal(fn.mock.calls[1][0].detail.addonId, 'onion-skinning');
+    assert.equal(fn.mock.calls[1][0].detail.settingId, 'default');
+    assert.equal(fn.mock.calls[1][0].detail.value, false);
 });
 
 test('no actual change emits no event', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     for (let i = 0; i < 5; i++) store.setAddonEnabled('cat-blocks', true);
-    assert.equal(fn.mock.callCount(), 1);
+    assert.equal(fn.mock.calls.length, 1);
     for (let i = 0; i < 5; i++) store.setAddonEnabled('cat-blocks', false);
-    assert.equal(fn.mock.callCount(), 2);
+    assert.equal(fn.mock.calls.length, 2);
     for (let i = 0; i < 5; i++) store.setAddonSetting('onion-skinning', 'default', true);
-    assert.equal(fn.mock.callCount(), 3);
+    assert.equal(fn.mock.calls.length, 3);
     for (let i = 0; i < 5; i++) store.setAddonSetting('onion-skinning', 'default', false);
-    assert.equal(fn.mock.callCount(), 4);
+    assert.equal(fn.mock.calls.length, 4);
 });
 
 test('changing enabled throws on unknown addons', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     assert.throws(() => store.setAddonEnabled('egriohergoijergijregojiergdfoijre', true));
-    assert.equal(fn.mock.callCount(), 0);
+    assert.equal(fn.mock.calls.length, 0);
 });
 
 test('changing settings throws on unknown settings', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     assert.throws(() => store.setAddonSetting('onion-skinning', 'sdlkjfslkdjfljksd', true));
     assert.throws(() => store.setAddonSetting('ergfoijgi', 'sdflkjsfdlkj', true));
-    assert.equal(fn.mock.callCount(), 0);
+    assert.equal(fn.mock.calls.length, 0);
 });
 
 test('changing enabled throws on invalid values', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     assert.throws(() => store.setAddonEnabled('cat-blocks', 'sdfjlksdflk'));
     assert.throws(() => store.setAddonEnabled('cat-blocks', 0));
     assert.throws(() => store.setAddonEnabled('cat-blocks', []));
     assert.throws(() => store.setAddonEnabled('cat-blocks', {}));
-    assert.equal(fn.mock.callCount(), 0);
+    assert.equal(fn.mock.calls.length, 0);
 });
 
 test('changing settings checks value validity and throws', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     // boolean
     assert.throws(() => store.setAddonSetting('onion-skinning', 'default', '#abcdef'));
@@ -153,7 +153,7 @@ test('changing settings checks value validity and throws', () => {
     assert.throws(() => store.setAddonSetting('onion-skinning', 'beforeTint', ''));
     assert.throws(() => store.setAddonSetting('onion-skinning', 'beforeTint', false));
     assert.throws(() => store.setAddonSetting('onion-skinning', 'beforeTint', 1));
-    assert.equal(fn.mock.callCount(), 4);
+    assert.equal(fn.mock.calls.length, 4);
 });
 
 test('colors with alpha channel', () => {
@@ -187,54 +187,54 @@ test('reset settings, event', () => {
     const store = new SettingStore();
     store.setAddonSetting('onion-skinning', 'default', true);
     store.setAddonSetting('onion-skinning', 'next', 3);
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     store.resetAddon('onion-skinning');
     assert.equal(store.getAddonSetting('onion-skinning', 'default'), false);
     assert.equal(store.getAddonSetting('onion-skinning', 'next'), 0);
-    assert.equal(fn.mock.callCount(), 2);
-    assert.equal(fn.mock.calls[0].arguments[0].detail.addonId, 'onion-skinning');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.settingId, 'default');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.value, false);
-    assert.equal(fn.mock.calls[1].arguments[0].detail.addonId, 'onion-skinning');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.settingId, 'next');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.value, 0);
+    assert.equal(fn.mock.calls.length, 2);
+    assert.equal(fn.mock.calls[0][0].detail.addonId, 'onion-skinning');
+    assert.equal(fn.mock.calls[0][0].detail.settingId, 'default');
+    assert.equal(fn.mock.calls[0][0].detail.value, false);
+    assert.equal(fn.mock.calls[1][0].detail.addonId, 'onion-skinning');
+    assert.equal(fn.mock.calls[1][0].detail.settingId, 'next');
+    assert.equal(fn.mock.calls[1][0].detail.value, 0);
 });
 
 test('reset all addons', () => {
     const store = new SettingStore();
     store.setAddonEnabled('cat-blocks', true);
     store.setAddonSetting('onion-skinning', 'default', true);
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     store.resetAllAddons();
-    assert.equal(fn.mock.callCount(), 2);
-    assert.equal(fn.mock.calls[0].arguments[0].detail.addonId, 'cat-blocks');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.settingId, 'enabled');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.value, false);
-    assert.equal(fn.mock.calls[1].arguments[0].detail.addonId, 'onion-skinning');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.settingId, 'default');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.value, false);
+    assert.equal(fn.mock.calls.length, 2);
+    assert.equal(fn.mock.calls[0][0].detail.addonId, 'cat-blocks');
+    assert.equal(fn.mock.calls[0][0].detail.settingId, 'enabled');
+    assert.equal(fn.mock.calls[0][0].detail.value, false);
+    assert.equal(fn.mock.calls[1][0].detail.addonId, 'onion-skinning');
+    assert.equal(fn.mock.calls[1][0].detail.settingId, 'default');
+    assert.equal(fn.mock.calls[1][0].detail.value, false);
 });
 
 test('apply preset', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     store.setAddonSetting('editor-theme3', 'motion-color', '#abcdef');
     store.applyAddonPreset('editor-theme3', 'original');
-    assert.ok(fn.mock.callCount() > 5);
+    assert.ok(fn.mock.calls.length > 5);
     assert.equal(store.getAddonSetting('editor-theme3', 'motion-color'), '#4a6cd4');
     // TODO: test that settings not specified in the preset don't change
 });
 
 test('unknown preset throws', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     store.addEventListener('setting-changed', fn);
     assert.throws(() => store.applyAddonPreset('alksdfjlksdf', 'jksdflkjsdf'));
     assert.throws(() => store.applyAddonPreset('editor-theme3', 'jksdflkjsdf'));
-    assert.equal(fn.mock.callCount(), 0);
+    assert.equal(fn.mock.calls.length, 0);
 });
 
 test('export core', () => {
@@ -276,26 +276,26 @@ test('import, event', () => {
     store.setAddonSetting('onion-skinning', 'next', 5);
     const newStore = new SettingStore();
     newStore.setAddonSetting('onion-skinning', 'next', 10);
-    const fn = mock.fn();
+    const fn = vi.fn();
     newStore.addEventListener('setting-changed', fn);
     newStore.import(store.export({theme: lightTheme}));
     assert.equal(newStore.getAddonEnabled('onion-skinning'), false);
     assert.equal(newStore.getAddonSetting('onion-skinning', 'next'), 5);
-    assert.equal(fn.mock.callCount(), 2);
-    assert.equal(fn.mock.calls[0].arguments[0].detail.addonId, 'onion-skinning');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.settingId, 'enabled');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.value, false);
-    assert.equal(fn.mock.calls[1].arguments[0].detail.addonId, 'onion-skinning');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.settingId, 'next');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.value, 5);
+    assert.equal(fn.mock.calls.length, 2);
+    assert.equal(fn.mock.calls[0][0].detail.addonId, 'onion-skinning');
+    assert.equal(fn.mock.calls[0][0].detail.settingId, 'enabled');
+    assert.equal(fn.mock.calls[0][0].detail.value, false);
+    assert.equal(fn.mock.calls[1][0].detail.addonId, 'onion-skinning');
+    assert.equal(fn.mock.calls[1][0].detail.settingId, 'next');
+    assert.equal(fn.mock.calls[1][0].detail.value, 5);
 });
 
 test('export is identical after import', () => {
     const store = new SettingStore();
-    const fn = mock.fn();
+    const fn = vi.fn();
     const exported = store.export({theme: lightTheme});
     store.import(exported);
-    assert.equal(fn.mock.callCount(), 0);
+    assert.equal(fn.mock.calls.length, 0);
     assert.deepEqual(store.export({theme: lightTheme}), exported);
 });
 
@@ -391,16 +391,16 @@ test('setStore diffing', () => {
     const pageStore = new SettingStore();
     settingsStore.setAddonEnabled('editor-devtools', false);
     pageStore.setAddonEnabled('editor-devtools', false);
-    const fn = mock.fn();
+    const fn = vi.fn();
     pageStore.addEventListener('addon-changed', fn);
     pageStore.setStore(settingsStore.store);
-    assert.equal(fn.mock.callCount(), 0);
+    assert.equal(fn.mock.calls.length, 0);
     settingsStore.setAddonEnabled('editor-devtools', true);
     settingsStore.setAddonSetting('onion-skinning', 'next', 10);
     pageStore.setStore(settingsStore.store);
-    assert.equal(fn.mock.callCount(), 2);
-    assert.equal(fn.mock.calls[0].arguments[0].detail.addonId, 'editor-devtools');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.addonId, 'onion-skinning');
+    assert.equal(fn.mock.calls.length, 2);
+    assert.equal(fn.mock.calls[0][0].detail.addonId, 'editor-devtools');
+    assert.equal(fn.mock.calls[1][0].detail.addonId, 'onion-skinning');
 });
 
 test('setStore dynamic enable/disable', () => {
@@ -408,18 +408,18 @@ test('setStore dynamic enable/disable', () => {
     const pageStore = new SettingStore();
     settingsStore.setAddonEnabled('block-palette-icons', false);
     pageStore.setStore(settingsStore.store);
-    const fn = mock.fn();
+    const fn = vi.fn();
     pageStore.addEventListener('addon-changed', fn);
     settingsStore.setAddonEnabled('block-palette-icons', true);
     pageStore.setStore(settingsStore.store);
-    assert.equal(fn.mock.calls[0].arguments[0].detail.addonId, 'block-palette-icons');
-    assert.equal(fn.mock.calls[0].arguments[0].detail.dynamicEnable, true);
-    assert.equal(fn.mock.calls[0].arguments[0].detail.dynamicDisable, false);
+    assert.equal(fn.mock.calls[0][0].detail.addonId, 'block-palette-icons');
+    assert.equal(fn.mock.calls[0][0].detail.dynamicEnable, true);
+    assert.equal(fn.mock.calls[0][0].detail.dynamicDisable, false);
     settingsStore.setAddonEnabled('block-palette-icons', false);
     pageStore.setStore(settingsStore.store);
-    assert.equal(fn.mock.calls[1].arguments[0].detail.addonId, 'block-palette-icons');
-    assert.equal(fn.mock.calls[1].arguments[0].detail.dynamicEnable, false);
-    assert.equal(fn.mock.calls[1].arguments[0].detail.dynamicDisable, true);
+    assert.equal(fn.mock.calls[1][0].detail.addonId, 'block-palette-icons');
+    assert.equal(fn.mock.calls[1][0].detail.dynamicEnable, false);
+    assert.equal(fn.mock.calls[1][0].detail.dynamicDisable, true);
 });
 
 test('setStore weird values', () => {
@@ -447,19 +447,19 @@ test('resetting an addon through setStore', () => {
 
 test('setStoreWithVersionCheck', () => {
     const store = new SettingStore();
-    store.setStore = mock.fn();
+    store.setStore = vi.fn();
     store.setStoreWithVersionCheck({
         store: '1234',
         version: upstreamMeta.commit
     });
-    assert.equal(store.setStore.mock.callCount(), 1);
-    assert.deepEqual(store.setStore.mock.calls[0].arguments, ['1234']);
-    store.setStore = mock.fn();
+    assert.equal(store.setStore.mock.calls.length, 1);
+    assert.deepEqual(store.setStore.mock.calls[0], ['1234']);
+    store.setStore = vi.fn();
     store.setStoreWithVersionCheck({
         store: '1234',
         version: 'something invalid'
     });
-    assert.equal(store.setStore.mock.callCount(), 0);
+    assert.equal(store.setStore.mock.calls.length, 0);
 });
 
 test('parseUrlParameter', () => {

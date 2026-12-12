@@ -1,6 +1,5 @@
 import {PROJECT_META_ORIGIN, PROJECT_META_FALLBACK_ORIGIN, AVATARS_ORIGIN} from './service-endpoints';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 import log from './log';
 
@@ -122,12 +121,6 @@ const TWProjectMetaFetcherHOC = function (WrappedComponent) {
             );
         }
     }
-    ProjectMetaFetcherComponent.propTypes = {
-        reduxProjectId: PropTypes.string,
-        onSetAuthor: PropTypes.func,
-        onSetDescription: PropTypes.func,
-        onSetProjectTitle: PropTypes.func
-    };
     const mapStateToProps = state => ({
         reduxProjectId: state.scratchGui.projectState.projectId
     });

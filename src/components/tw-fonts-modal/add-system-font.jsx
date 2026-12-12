@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import FontName from './font-name.jsx';
 import FontPlayground from './font-playground.jsx';
 import FontFallback from './font-fallback.jsx';
@@ -77,13 +76,5 @@ class AddSystemFont extends React.Component {
         );
     }
 }
-
-AddSystemFont.propTypes = {
-    fontManager: PropTypes.shape({
-        addSystemFont: PropTypes.func.isRequired,
-        hasFont: PropTypes.func.isRequired
-    }).isRequired,
-    onClose: PropTypes.func.isRequired
-};
 
 export default AddSystemFont;

@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 import TWRenderRecoloredImage from '../../lib/tw-recolor/render.jsx';
@@ -35,18 +34,6 @@ const ToggleButtons = ({buttons, className, disabled}) => (
         ))}
     </div>
 );
-
-ToggleButtons.propTypes = {
-    buttons: PropTypes.arrayOf(PropTypes.shape({
-        title: PropTypes.string.isRequired,
-        handleClick: PropTypes.func.isRequired,
-        icon: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
-        iconClassName: PropTypes.string,
-        isSelected: PropTypes.bool
-    })),
-    className: PropTypes.string,
-    disabled: PropTypes.bool
-};
 
 ToggleButtons.defaultProps = {
     disabled: false

@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import VM from '@sailfish/vm';
 import {setVariableValue} from '../lib/variable-utils';
@@ -43,16 +42,6 @@ class SliderMonitor extends React.Component {
         );
     }
 }
-
-SliderMonitor.propTypes = {
-    id: PropTypes.string,
-    targetId: PropTypes.string,
-    value: PropTypes.oneOfType([
-        PropTypes.number,
-        PropTypes.string
-    ]),
-    vm: PropTypes.instanceOf(VM)
-};
 
 const mapStateToProps = state => ({vm: state.scratchGui.vm});
 

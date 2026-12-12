@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import styles from './prehistoric-mode.module.css';
 import {connect} from 'react-redux';
 import {isTimeTravel220022BC} from '../../reducers/time-travel';
@@ -54,10 +53,6 @@ class PrehistoricMode extends React.Component {
         );
     }
 }
-
-PrehistoricMode.propTypes = {
-    show: PropTypes.bool
-};
 
 const mapStateToProps = state => ({
     // This is the button's mode, as opposed to the actual current state

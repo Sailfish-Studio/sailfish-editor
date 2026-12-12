@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styles from './fonts-modal.module.css';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 
 // TODO: is this something to localize?
 const QUICK_BROWN_FOX = 'The quick brown fox jumps over the lazy dog.';
@@ -37,9 +36,5 @@ class FontPlayground extends React.Component {
         );
     }
 }
-
-FontPlayground.propTypes = {
-    family: PropTypes.string.isRequired
-};
 
 export default FontPlayground;

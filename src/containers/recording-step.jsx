@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import RecordingStepComponent from '../components/record-modal/recording-step.jsx';
 import AudioRecorder from '../lib/audio/audio-recorder.js';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
@@ -77,12 +76,5 @@ class RecordingStep extends React.Component {
         );
     }
 }
-
-RecordingStep.propTypes = {
-    intl: intlShape.isRequired,
-    onRecord: PropTypes.func.isRequired,
-    onStopRecording: PropTypes.func.isRequired,
-    recording: PropTypes.bool
-};
 
 export default injectIntl(RecordingStep);

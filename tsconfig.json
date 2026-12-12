@@ -1,7 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "rootDir": "src"
   },
   // @why 只收集 .ts/.tsx。老的 .js/.jsx 不参与检查（但会被 allowJs 推导签名），

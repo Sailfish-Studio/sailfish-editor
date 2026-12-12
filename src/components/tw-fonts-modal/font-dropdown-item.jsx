@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import styles from './fonts-modal.module.css';
 
 class FontDropdownItem extends React.Component {
@@ -30,10 +29,5 @@ class FontDropdownItem extends React.Component {
         );
     }
 }
-
-FontDropdownItem.propTypes = {
-    family: PropTypes.string.isRequired,
-    onSelect: PropTypes.func.isRequired
-};
 
 export default FontDropdownItem;

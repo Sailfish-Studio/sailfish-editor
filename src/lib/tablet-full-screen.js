@@ -1,14 +1,16 @@
-import bowser from 'bowser';
+import Bowser from 'bowser';
 
 /**
  * Helper method to request full screen in the browser when on a tablet.
  */
 export default function () {
-    if (bowser.tablet) {
-        if ((bowser.webkit || bowser.blink) && document.documentElement.webkitRequestFullScreen) {
+    const browser = Bowser.getParser(window.navigator.userAgent);
+    const browserName = browser.getBrowserName().toLowerCase();
+    if (browser.getPlatformType() === 'tablet') {
+        if ((browserName === 'webkit' || browserName === 'chrome') && document.documentElement.webkitRequestFullScreen) {
             document.documentElement.webkitRequestFullScreen();
         }
-        if (bowser.gecko && document.documentElement.mozRequestFullScreen) {
+        if (browserName === 'firefox' && document.documentElement.mozRequestFullScreen) {
             document.documentElement.mozRequestFullScreen();
         }
     }

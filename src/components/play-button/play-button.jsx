@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -57,17 +56,6 @@ const PlayButtonComponent = ({
             />
         </div>
     );
-};
-
-PlayButtonComponent.propTypes = {
-    className: PropTypes.string,
-    intl: intlShape,
-    isPlaying: PropTypes.bool.isRequired,
-    onClick: PropTypes.func.isRequired,
-    onMouseDown: PropTypes.func.isRequired,
-    onMouseEnter: PropTypes.func.isRequired,
-    onMouseLeave: PropTypes.func.isRequired,
-    setButtonRef: PropTypes.func.isRequired
 };
 
 export default injectIntl(PlayButtonComponent);

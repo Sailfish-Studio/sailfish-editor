@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -58,15 +57,6 @@ closeIcons = {
     [CloseButton.COLOR_NEUTRAL]: closeIcon,
     [CloseButton.COLOR_GREEN]: closeIcon, // TODO: temporary, need green icon
     [CloseButton.COLOR_ORANGE]: closeIconOrange
-};
-
-
-CloseButton.propTypes = {
-    buttonType: PropTypes.oneOf(['back', 'close']),
-    className: PropTypes.string,
-    color: PropTypes.string,
-    onClick: PropTypes.func.isRequired,
-    size: PropTypes.oneOf([CloseButton.SIZE_SMALL, CloseButton.SIZE_LARGE])
 };
 
 CloseButton.defaultProps = {

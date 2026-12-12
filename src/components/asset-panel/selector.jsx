@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import SpriteSelectorItem from '../../containers/sprite-selector-item.jsx';
@@ -88,31 +87,6 @@ const Selector = props => {
             {newButtonSection}
         </Box>
     );
-};
-
-Selector.propTypes = {
-    buttons: PropTypes.arrayOf(PropTypes.shape({
-        title: PropTypes.string.isRequired,
-        img: PropTypes.string.isRequired,
-        onClick: PropTypes.func
-    })),
-    containerRef: PropTypes.func,
-    dragType: PropTypes.oneOf(Object.keys(DragConstants)),
-    draggingIndex: PropTypes.number,
-    draggingType: PropTypes.oneOf(Object.keys(DragConstants)),
-    isRtl: PropTypes.bool,
-    items: PropTypes.arrayOf(PropTypes.shape({
-        url: PropTypes.string,
-        name: PropTypes.any // modified by folders addon
-    })),
-    onAddSortable: PropTypes.func,
-    onDeleteClick: PropTypes.func,
-    onDuplicateClick: PropTypes.func,
-    onExportClick: PropTypes.func,
-    onItemClick: PropTypes.func.isRequired,
-    onRemoveSortable: PropTypes.func,
-    ordering: PropTypes.arrayOf(PropTypes.number),
-    selectedItemIndex: PropTypes.number.isRequired
 };
 
 export default SortableHOC(Selector);

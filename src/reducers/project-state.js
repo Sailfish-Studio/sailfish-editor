@@ -1,4 +1,4 @@
-import keyMirror from 'keymirror';
+import keyMirror from '../lib/key-mirror';
 
 const DONE_CREATING_COPY = '@sailfish/gui/project-state/DONE_CREATING_COPY';
 const DONE_CREATING_NEW = '@sailfish/gui/project-state/DONE_CREATING_NEW';

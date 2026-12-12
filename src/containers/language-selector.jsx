@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 import {selectLocale} from '../reducers/locales';
@@ -39,14 +38,6 @@ class LanguageSelector extends React.Component {
         );
     }
 }
-
-LanguageSelector.propTypes = {
-    children: PropTypes.node,
-    currentLocale: PropTypes.string.isRequired,
-    // Only checking key presence for messagesByLocale, no need to be more specific than object
-    messagesByLocale: PropTypes.object, // eslint-disable-line react/forbid-prop-types
-    onChangeLanguage: PropTypes.func.isRequired
-};
 
 const mapStateToProps = state => ({
     currentLocale: state.locales.locale,

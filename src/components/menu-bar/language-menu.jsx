@@ -1,6 +1,5 @@
 import classNames from 'classnames';
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../../lib/bind-all';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import {connect} from 'react-redux';
@@ -116,16 +115,6 @@ class LanguageMenu extends React.PureComponent {
         );
     }
 }
-
-LanguageMenu.propTypes = {
-    currentLocale: PropTypes.string,
-    isRtl: PropTypes.bool,
-    label: PropTypes.string,
-    menuOpen: PropTypes.bool,
-    onChangeLanguage: PropTypes.func,
-    onRequestCloseSettings: PropTypes.func,
-    onRequestOpen: PropTypes.func
-};
 
 const mapStateToProps = state => ({
     currentLocale: state.locales.locale,

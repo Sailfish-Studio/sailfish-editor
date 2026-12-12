@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import styles from './watermark.module.css';
@@ -17,10 +16,6 @@ const Watermark = props => {
             draggable={false}
         />
     );
-};
-
-Watermark.propTypes = {
-    costumeURL: PropTypes.string
 };
 
 export default Watermark;

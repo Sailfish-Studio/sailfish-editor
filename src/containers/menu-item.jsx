@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 
 import {MenuItem as MenuItemComponent} from '../components/menu/menu.jsx';
@@ -31,13 +30,5 @@ class MenuItem extends React.Component {
         );
     }
 }
-
-MenuItem.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    // can take an onClick prop, or take an href and build an onClick handler
-    href: PropTypes.string,
-    onClick: PropTypes.func
-};
 
 export default MenuItem;

@@ -1,6 +1,5 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import PropTypes from 'prop-types';
 import Draggable from 'react-draggable';
 import {FormattedMessage} from 'react-intl';
 import {ContextMenuTrigger} from 'react-contextmenu';
@@ -140,33 +139,6 @@ const MonitorComponent = props => (
 );
 
 const monitorModes = Object.keys(modes);
-
-MonitorComponent.propTypes = {
-    category: PropTypes.oneOf(Object.keys(categoryColorMap)),
-    componentRef: PropTypes.func.isRequired,
-    draggable: PropTypes.bool.isRequired,
-    id: PropTypes.string.isRequired,
-    label: PropTypes.string.isRequired,
-    mode: PropTypes.oneOf(monitorModes),
-    opcode: PropTypes.string.isRequired,
-    onDragEnd: PropTypes.func.isRequired,
-    onExport: PropTypes.func,
-    onImport: PropTypes.func,
-    onHide: PropTypes.func,
-    onNextMode: PropTypes.func.isRequired,
-    onSetModeToDefault: PropTypes.func,
-    onSetModeToLarge: PropTypes.func,
-    onSetModeToSlider: PropTypes.func,
-    onSliderPromptOpen: PropTypes.func,
-    theme: PropTypes.instanceOf(Theme).isRequired,
-    stageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number,
-        widthDefault: PropTypes.number,
-        heightDefault: PropTypes.number,
-        scale: PropTypes.number
-    }).isRequired
-};
 
 MonitorComponent.defaultProps = {
     category: 'extension',

@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 
 import TagButtonComponent from '../components/tag-button/tag-button.jsx';
@@ -23,10 +22,5 @@ class TagButton extends React.Component {
         );
     }
 }
-
-TagButton.propTypes = {
-    ...TagButtonComponent.propTypes,
-    onClick: PropTypes.func
-};
 
 export default TagButton;

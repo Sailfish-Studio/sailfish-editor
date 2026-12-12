@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 
 import PlayButtonComponent from '../components/play-button/play-button.jsx';
 
@@ -104,12 +103,5 @@ class PlayButton extends React.Component {
         );
     }
 }
-
-PlayButton.propTypes = {
-    className: PropTypes.string,
-    isPlaying: PropTypes.bool.isRequired,
-    onPlay: PropTypes.func.isRequired,
-    onStop: PropTypes.func.isRequired
-};
 
 export default PlayButton;

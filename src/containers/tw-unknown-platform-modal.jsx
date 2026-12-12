@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {closeUnknownPlatformModal} from '../reducers/modals';
 import UnknownPlatformModalComponent from '../components/tw-unknown-platform-modal/unknown-platform-modal.jsx';
 
@@ -42,15 +41,6 @@ class TWUnknownPlatformModal extends React.Component {
         );
     }
 }
-
-TWUnknownPlatformModal.propTypes = {
-    onClose: PropTypes.func.isRequired,
-    platform: PropTypes.shape({
-        name: PropTypes.string,
-        url: PropTypes.string
-    }),
-    callback: PropTypes.func
-};
 
 const mapStateToProps = state => ({
     vm: state.scratchGui.vm,

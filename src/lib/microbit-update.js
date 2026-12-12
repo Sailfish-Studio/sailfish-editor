@@ -3,7 +3,7 @@ import {
     separateUniversalHex
 } from '@microbit/microbit-universal-hex';
 import {WebUSB, DAPLink} from 'dapjs';
-import keyMirror from 'keymirror';
+import keyMirror from './key-mirror';
 
 import log from './log.js';
 

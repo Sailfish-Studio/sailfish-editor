@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import {APP_NAME} from '../../lib/brand.js';
 import styles from './download.module.css';
@@ -138,10 +137,6 @@ const FileName = props => {
     );
 };
 
-FileName.propTypes = {
-    name: PropTypes.string.isRequired
-};
-
 const DownloadModal = props => (
     <div>
         <p>
@@ -185,9 +180,5 @@ const DownloadModal = props => (
         )}
     </div>
 );
-
-DownloadModal.propTypes = {
-    name: PropTypes.string.isRequired
-};
 
 export default DownloadModal;

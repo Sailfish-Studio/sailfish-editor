@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
-import omit from 'lodash.omit';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
+import omit from '../lib/omit';
 import React from 'react';
 import {intlShape, injectIntl} from 'react-intl';
 
@@ -186,19 +185,6 @@ class StageSelector extends React.Component {
         );
     }
 }
-StageSelector.propTypes = {
-    ...StageSelectorComponent.propTypes,
-    id: PropTypes.string,
-    intl: intlShape.isRequired,
-    isRtl: PropTypes.bool,
-    onCloseImporting: PropTypes.func,
-    onSelect: PropTypes.func,
-    onShowImporting: PropTypes.func,
-    workspaceMetrics: PropTypes.shape({
-        targets: PropTypes.object
-    })
-};
-
 const mapStateToProps = (state, {asset, id}) => ({
     isRtl: state.locales.isRtl,
     url: asset && asset.encodeDataURI(),

@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import {connect} from 'react-redux';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {defineMessages, intlShape, injectIntl} from 'react-intl';
 import {setProjectTitle} from '../../reducers/project-title';
@@ -35,13 +34,6 @@ const ProjectTitleInput = ({
         onSubmit={onSubmit}
     />
 );
-
-ProjectTitleInput.propTypes = {
-    className: PropTypes.string,
-    intl: intlShape.isRequired,
-    onSubmit: PropTypes.func,
-    projectTitle: PropTypes.string
-};
 
 const mapStateToProps = state => ({
     projectTitle: state.scratchGui.projectTitle

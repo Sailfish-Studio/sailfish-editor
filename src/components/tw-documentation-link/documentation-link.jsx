@@ -1,6 +1,5 @@
 import {DOCS_ORIGIN} from '../../lib/service-endpoints';
 import React from 'react';
-import PropTypes from 'prop-types';
 
 const DocumentationLink = ({slug, children}) => (
     <a
@@ -11,9 +10,4 @@ const DocumentationLink = ({slug, children}) => (
         {children}
     </a>
 );
-DocumentationLink.propTypes = {
-    slug: PropTypes.string,
-    children: PropTypes.node
-};
-
 export default DocumentationLink;

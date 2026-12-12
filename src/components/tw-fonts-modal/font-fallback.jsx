@@ -1,9 +1,8 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import styles from './fonts-modal.module.css';
 import VanillaFonts from '@sailfish/paint/src/lib/fonts';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
 
 class FontFallbackButton extends React.Component {
@@ -48,12 +47,6 @@ class FontFallbackButton extends React.Component {
     }
 }
 
-FontFallbackButton.propTypes = {
-    family: PropTypes.string.isRequired,
-    onClick: PropTypes.func.isRequired,
-    selected: PropTypes.bool.isRequired
-};
-
 const FontFallback = props => (
     <div className={styles.fallbackContainer}>
         <div className={styles.fallbackLabel}>
@@ -78,10 +71,5 @@ const FontFallback = props => (
 );
 
 FontFallback.DEFAULT = 'Sans Serif';
-
-FontFallback.propTypes = {
-    fallback: PropTypes.string.isRequired,
-    onChange: PropTypes.func.isRequired
-};
 
 export default FontFallback;

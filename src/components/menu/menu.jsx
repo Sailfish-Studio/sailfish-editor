@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import styles from './menu.module.css';
@@ -25,14 +24,6 @@ const MenuComponent = ({
     </ul>
 );
 
-MenuComponent.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    componentRef: PropTypes.func,
-    place: PropTypes.oneOf(['left', 'right'])
-};
-
-
 const Submenu = ({children, className, place, ...props}) => (
     <div
         className={classNames(
@@ -53,12 +44,6 @@ const Submenu = ({children, className, place, ...props}) => (
     </div>
 );
 
-Submenu.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    place: PropTypes.oneOf(['left', 'right'])
-};
-
 const MenuItem = ({
     children,
     className,
@@ -78,14 +63,6 @@ const MenuItem = ({
     </li>
 );
 
-MenuItem.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    expanded: PropTypes.bool,
-    onClick: PropTypes.func
-};
-
-
 const addDividerClassToFirstChild = (child, id) => (
     child && React.cloneElement(child, {
         className: classNames(
@@ -101,10 +78,6 @@ const MenuSection = ({children}) => (
         React.Children.map(children, addDividerClassToFirstChild)
     }</React.Fragment>
 );
-
-MenuSection.propTypes = {
-    children: PropTypes.node
-};
 
 export {
     MenuComponent as default,

@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 import styles from './monitor.module.css';
@@ -34,22 +33,6 @@ const SliderMonitor = ({categoryColor, isDiscrete, label, min, max, value, onSli
 
     </div>
 );
-
-SliderMonitor.propTypes = {
-    categoryColor: PropTypes.shape({
-        background: PropTypes.string.isRequired,
-        text: PropTypes.string.isRequired
-    }).isRequired,
-    isDiscrete: PropTypes.bool,
-    label: PropTypes.string.isRequired,
-    max: PropTypes.number,
-    min: PropTypes.number,
-    onSliderUpdate: PropTypes.func.isRequired,
-    value: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-    ])
-};
 
 SliderMonitor.defaultProps = {
     isDiscrete: true,

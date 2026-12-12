@@ -1,7 +1,6 @@
 import {WINDCHIME_ENDPOINT} from '../lib/service-endpoints';
 import React from 'react';
 import {connect} from 'react-redux';
-import PropTypes from 'prop-types';
 import VM from '@sailfish/vm';
 import {getIsError} from '../reducers/project-state';
 import {ProjectUnsharedError, ProjectFetchError} from '../lib/tw-load-project-error';
@@ -123,15 +122,6 @@ class TWWindchimeSubmitter extends React.Component {
         return null;
     }
 }
-
-TWWindchimeSubmitter.propTypes = {
-    error: PropTypes.any,
-    isEmbedded: PropTypes.bool.isRequired,
-    isError: PropTypes.bool.isRequired,
-    isStarted: PropTypes.bool.isRequired,
-    projectId: PropTypes.string,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 const mapStateToProps = state => ({
     error: state.scratchGui.projectState.error,

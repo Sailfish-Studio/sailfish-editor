@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import VM from '@sailfish/vm';
 import {STAGE_DISPLAY_SCALE_METADATA, STAGE_DISPLAY_SIZES, STAGE_SIZE_MODES} from '../lib/layout-constants';
 import {setStageSize} from '../reducers/stage-size';
@@ -62,25 +61,6 @@ class StageHeader extends React.Component {
         );
     }
 }
-
-StageHeader.propTypes = {
-    isFullScreen: PropTypes.bool.isRequired,
-    // tw: update when dimensions or isWindowFullScreen changes
-    isWindowFullScreen: PropTypes.bool.isRequired,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number.isRequired,
-        height: PropTypes.number.isRequired
-    }).isRequired,
-    dimensions: PropTypes.arrayOf(PropTypes.number),
-    isPlayerOnly: PropTypes.bool,
-    onSetStageUnFullScreen: PropTypes.func.isRequired,
-    onSetStageFull: PropTypes.func.isRequired,
-    onOpenSettings: PropTypes.func.isRequired,
-    // tw: replace showBranding
-    isEmbedded: PropTypes.bool.isRequired,
-    stageSizeMode: PropTypes.oneOf(Object.keys(STAGE_SIZE_MODES)).isRequired,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 const mapStateToProps = state => ({
     customStageSize: state.scratchGui.customStageSize,

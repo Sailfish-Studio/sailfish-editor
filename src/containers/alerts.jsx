@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 
 import {
@@ -21,12 +20,6 @@ const Alerts = ({
         onCloseAlert={onCloseAlert}
     />
 );
-
-Alerts.propTypes = {
-    alertsList: PropTypes.arrayOf(PropTypes.object),
-    className: PropTypes.string,
-    onCloseAlert: PropTypes.func
-};
 
 const mapStateToProps = state => ({
     alertsList: state.scratchGui.alerts.alertsList

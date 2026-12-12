@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {FormattedMessage, defineMessages} from 'react-intl';
 import {connect} from 'react-redux';
@@ -56,10 +55,6 @@ const ThemeIcon = ({id}) => (
     />
 );
 
-ThemeIcon.propTypes = {
-    id: PropTypes.string
-};
-
 const ThemeMenuItem = ({id, disabled, isSelected, onClick}) => (
     <MenuItem onClick={disabled ? null : onClick}>
         <div className={classNames(styles.option, {[styles.disabled]: disabled})}>
@@ -84,13 +79,6 @@ const ThemeMenuItem = ({id, disabled, isSelected, onClick}) => (
         </div>
     </MenuItem>
 );
-
-ThemeMenuItem.propTypes = {
-    id: PropTypes.string,
-    isSelected: PropTypes.bool,
-    onClick: PropTypes.func,
-    disabled: PropTypes.bool
-};
 
 const BlocksThemeMenu = ({
     isOpen,
@@ -142,15 +130,6 @@ const BlocksThemeMenu = ({
         </Submenu>
     </MenuItem>
 );
-
-BlocksThemeMenu.propTypes = {
-    isOpen: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    onChangeTheme: PropTypes.func,
-    onOpenCustomSettings: PropTypes.func,
-    onOpenMenu: PropTypes.func,
-    theme: PropTypes.instanceOf(Theme)
-};
 
 const mapStateToProps = state => ({
     isOpen: blocksThemeMenuOpen(state),

@@ -1,4 +1,4 @@
-import bindAll from 'lodash.bindall';
+import bindAll from './bind-all';
 import {getEventXY} from '../lib/touch-utils';
 
 class DragRecognizer {

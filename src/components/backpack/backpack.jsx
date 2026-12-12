@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import {FormattedMessage, defineMessages, injectIntl, intlShape} from 'react-intl';
 import DragConstants from '../../lib/drag-constants';
@@ -157,29 +156,6 @@ const Backpack = ({
         ) : null}
     </div>
 );
-
-Backpack.propTypes = {
-    blockDragOver: PropTypes.bool,
-    containerRef: PropTypes.func,
-    contents: PropTypes.arrayOf(PropTypes.shape({
-        id: PropTypes.string,
-        thumbnailUrl: PropTypes.string,
-        type: PropTypes.string,
-        name: PropTypes.string
-    })),
-    dragOver: PropTypes.bool,
-    error: PropTypes.oneOfType([PropTypes.bool, PropTypes.string]),
-    expanded: PropTypes.bool,
-    intl: intlShape,
-    loading: PropTypes.bool,
-    onDelete: PropTypes.func,
-    onRename: PropTypes.func,
-    onMore: PropTypes.func,
-    onMouseEnter: PropTypes.func,
-    onMouseLeave: PropTypes.func,
-    onToggle: PropTypes.func,
-    showMore: PropTypes.bool
-};
 
 Backpack.defaultProps = {
     blockDragOver: false,

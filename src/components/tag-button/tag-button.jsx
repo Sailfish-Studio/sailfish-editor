@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 
@@ -33,20 +32,6 @@ const TagButtonComponent = ({
         )}
     </Button>
 );
-
-TagButtonComponent.propTypes = {
-    ...Button.propTypes,
-    active: PropTypes.bool,
-    intlLabel: PropTypes.oneOfType([
-        PropTypes.shape({
-            defaultMessage: PropTypes.string,
-            description: PropTypes.string,
-            id: PropTypes.string
-        }),
-        PropTypes.string
-    ]).isRequired,
-    tag: PropTypes.string.isRequired
-};
 
 TagButtonComponent.defaultProps = {
     active: false

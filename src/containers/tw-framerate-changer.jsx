@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
@@ -50,13 +49,6 @@ class FramerateChanger extends React.Component {
         return this.props.children(this.changeFramerate, props);
     }
 }
-
-FramerateChanger.propTypes = {
-    intl: intlShape,
-    children: PropTypes.func,
-    framerate: PropTypes.number,
-    vm: PropTypes.instanceOf(VM)
-};
 
 const mapStateToProps = state => ({
     framerate: state.scratchGui.tw.framerate,

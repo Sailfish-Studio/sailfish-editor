@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styles from './drag-layer.module.css';
 
 /* eslint no-confusing-arrow: ["error", {"allowParens": true}] */
@@ -19,14 +18,5 @@ const DragLayer = ({dragging, img, currentOffset}) => (dragging ? (
         </div>
     </div>
 ) : null);
-
-DragLayer.propTypes = {
-    currentOffset: PropTypes.shape({
-        x: PropTypes.number.isRequired,
-        y: PropTypes.number.isRequired
-    }),
-    dragging: PropTypes.bool.isRequired,
-    img: PropTypes.string
-};
 
 export default DragLayer;

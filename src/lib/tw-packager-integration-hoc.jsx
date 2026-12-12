@@ -1,7 +1,6 @@
 import {PACKAGER_ORIGIN as PACKAGER_SERVICE_ORIGIN} from './service-endpoints';
 import React from 'react';
 import {connect} from 'react-redux';
-import PropTypes from 'prop-types';
 import log from './log';
 import {getIsShowingProject} from '../reducers/project-state';
 
@@ -82,13 +81,6 @@ const PackagerIntegrationHOC = function (WrappedComponent) {
             );
         }
     }
-    PackagerIntegrationComponent.propTypes = {
-        canOpenPackager: PropTypes.bool,
-        reduxProjectTitle: PropTypes.string,
-        vm: PropTypes.shape({
-            saveProjectSb3: PropTypes.func
-        })
-    };
     const mapStateToProps = state => ({
         canOpenPackager: getIsShowingProject(state.scratchGui.projectState.loadingState),
         reduxProjectTitle: state.scratchGui.projectTitle,

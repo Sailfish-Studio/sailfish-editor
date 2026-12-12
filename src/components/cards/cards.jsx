@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React, {Fragment} from 'react';
 import classNames from 'classnames';
 import {FormattedMessage} from 'react-intl';
@@ -144,11 +143,6 @@ class VideoStep extends React.Component {
     }
 }
 
-VideoStep.propTypes = {
-    expanded: PropTypes.bool.isRequired,
-    video: PropTypes.string.isRequired
-};
-
 const ImageStep = ({title, image}) => (
     <Fragment>
         <div className={styles.stepTitle}>
@@ -164,11 +158,6 @@ const ImageStep = ({title, image}) => (
         </div>
     </Fragment>
 );
-
-ImageStep.propTypes = {
-    image: PropTypes.string.isRequired,
-    title: PropTypes.node.isRequired
-};
 
 const NextPrevButtons = ({isRtl, onNextStep, onPrevStep, expanded}) => (
     <Fragment>
@@ -202,21 +191,6 @@ const NextPrevButtons = ({isRtl, onNextStep, onPrevStep, expanded}) => (
         ) : null}
     </Fragment>
 );
-
-NextPrevButtons.propTypes = {
-    expanded: PropTypes.bool.isRequired,
-    isRtl: PropTypes.bool,
-    onNextStep: PropTypes.func,
-    onPrevStep: PropTypes.func
-};
-CardHeader.propTypes = {
-    expanded: PropTypes.bool.isRequired,
-    onCloseCards: PropTypes.func.isRequired,
-    onShowAll: PropTypes.func.isRequired,
-    onShrinkExpandCards: PropTypes.func.isRequired,
-    step: PropTypes.number,
-    totalSteps: PropTypes.number
-};
 
 const PreviewsStep = ({deckIds, content, onActivateDeckFactory, onShowAll}) => (
     <Fragment>
@@ -257,24 +231,6 @@ const PreviewsStep = ({deckIds, content, onActivateDeckFactory, onShowAll}) => (
         </div>
     </Fragment>
 );
-
-PreviewsStep.propTypes = {
-    content: PropTypes.shape({
-        id: PropTypes.shape({
-            name: PropTypes.node.isRequired,
-            img: PropTypes.string.isRequired,
-            steps: PropTypes.arrayOf(PropTypes.shape({
-                title: PropTypes.node,
-                image: PropTypes.string,
-                video: PropTypes.string,
-                deckIds: PropTypes.arrayOf(PropTypes.string)
-            }))
-        })
-    }).isRequired,
-    deckIds: PropTypes.arrayOf(PropTypes.string).isRequired,
-    onActivateDeckFactory: PropTypes.func.isRequired,
-    onShowAll: PropTypes.func.isRequired
-};
 
 const Cards = props => {
     const {
@@ -393,39 +349,6 @@ const Cards = props => {
             </Draggable>
         </div>
     );
-};
-
-Cards.propTypes = {
-    activeDeckId: PropTypes.string.isRequired,
-    content: PropTypes.shape({
-        id: PropTypes.shape({
-            name: PropTypes.node.isRequired,
-            img: PropTypes.string.isRequired,
-            steps: PropTypes.arrayOf(PropTypes.shape({
-                title: PropTypes.node,
-                image: PropTypes.string,
-                video: PropTypes.string,
-                deckIds: PropTypes.arrayOf(PropTypes.string)
-            }))
-        })
-    }),
-    dragging: PropTypes.bool.isRequired,
-    expanded: PropTypes.bool.isRequired,
-    isRtl: PropTypes.bool.isRequired,
-    locale: PropTypes.string.isRequired,
-    onActivateDeckFactory: PropTypes.func.isRequired,
-    onCloseCards: PropTypes.func.isRequired,
-    onDrag: PropTypes.func,
-    onEndDrag: PropTypes.func,
-    onNextStep: PropTypes.func.isRequired,
-    onPrevStep: PropTypes.func.isRequired,
-    onShowAll: PropTypes.func,
-    onShrinkExpandCards: PropTypes.func.isRequired,
-    onStartDrag: PropTypes.func,
-    showVideos: PropTypes.bool,
-    step: PropTypes.number.isRequired,
-    x: PropTypes.number,
-    y: PropTypes.number
 };
 
 Cards.defaultProps = {

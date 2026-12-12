@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import QuestionComponent from '../components/question/question.jsx';
 
 class Question extends React.Component {
@@ -36,10 +35,5 @@ class Question extends React.Component {
         );
     }
 }
-
-Question.propTypes = {
-    onQuestionAnswered: PropTypes.func.isRequired,
-    question: PropTypes.string
-};
 
 export default Question;

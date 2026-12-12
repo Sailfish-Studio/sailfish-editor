@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import ScanningStepComponent, {PHASES} from '../components/connection-modal/auto-scanning-step.jsx';
 import VM from '@sailfish/vm';
 
@@ -77,13 +76,5 @@ class AutoScanningStep extends React.Component {
         );
     }
 }
-
-AutoScanningStep.propTypes = {
-    connectionTipIconURL: PropTypes.string,
-    extensionId: PropTypes.string.isRequired,
-    onConnecting: PropTypes.func.isRequired,
-    onUpdatePeripheral: PropTypes.func,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 export default AutoScanningStep;

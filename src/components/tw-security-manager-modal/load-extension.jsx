@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import styles from './load-extension.module.css';
 import URL from './url.jsx';
@@ -70,11 +69,5 @@ const LoadExtensionModal = props => (
         )}
     </div>
 );
-
-LoadExtensionModal.propTypes = {
-    url: PropTypes.string.isRequired,
-    unsandboxed: PropTypes.bool.isRequired,
-    onChangeUnsandboxed: PropTypes.func
-};
 
 export default LoadExtensionModal;

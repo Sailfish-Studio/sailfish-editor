@@ -1,12 +1,10 @@
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import Box from '../box/box.jsx';
 import Modal from '../../containers/modal.jsx';
 
 import styles from './slider-prompt.module.css';
-
 
 const messages = defineMessages({
     minValue: {
@@ -87,16 +85,5 @@ const SliderPromptComponent = props => (
         </Box>
     </Modal>
 );
-
-SliderPromptComponent.propTypes = {
-    intl: intlShape,
-    maxValue: PropTypes.string,
-    minValue: PropTypes.string,
-    onCancel: PropTypes.func.isRequired,
-    onChangeMax: PropTypes.func.isRequired,
-    onChangeMin: PropTypes.func.isRequired,
-    onKeyPress: PropTypes.func.isRequired,
-    onOk: PropTypes.func.isRequired
-};
 
 export default injectIntl(SliderPromptComponent);

@@ -1,4 +1,4 @@
-import keyMirror from 'keymirror';
+import keyMirror from './key-mirror';
 
 /**
  * Names for each state of the stage size toggle

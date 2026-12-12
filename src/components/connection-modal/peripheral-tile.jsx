@@ -1,8 +1,7 @@
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import Box from '../box/box.jsx';
 
 import styles from './connection-modal.module.css';
@@ -76,13 +75,5 @@ class PeripheralTile extends React.Component {
         );
     }
 }
-
-PeripheralTile.propTypes = {
-    connectionSmallIconURL: PropTypes.string,
-    name: PropTypes.string,
-    onConnecting: PropTypes.func,
-    peripheralId: PropTypes.string,
-    rssi: PropTypes.number
-};
 
 export default PeripheralTile;

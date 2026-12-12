@@ -51,7 +51,6 @@ const setTimeTravel1990 = function () {
     };
 };
 
-
 const isTimeTravel2020 = function (state) {
     return state.scratchGui.timeTravel.year === YEAR_2020;
 };

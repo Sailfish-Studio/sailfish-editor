@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 
@@ -62,18 +61,6 @@ const Controls = function (props) {
             )}
         </div>
     );
-};
-
-Controls.propTypes = {
-    active: PropTypes.bool,
-    className: PropTypes.string,
-    intl: intlShape.isRequired,
-    onGreenFlagClick: PropTypes.func.isRequired,
-    onStopAllClick: PropTypes.func.isRequired,
-    framerate: PropTypes.number,
-    interpolation: PropTypes.bool,
-    isSmall: PropTypes.bool,
-    turbo: PropTypes.bool
 };
 
 Controls.defaultProps = {

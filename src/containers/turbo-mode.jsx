@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -40,14 +39,6 @@ class TurboMode extends React.Component {
         return this.props.children(this.toggleTurboMode, props);
     }
 }
-
-TurboMode.propTypes = {
-    children: PropTypes.func,
-    turboMode: PropTypes.bool,
-    vm: PropTypes.shape({
-        setTurboMode: PropTypes.func
-    })
-};
 
 const mapStateToProps = state => ({
     vm: state.scratchGui.vm,

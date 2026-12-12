@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from './bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 import VM from '@sailfish/vm';
 
@@ -354,49 +353,6 @@ const ProjectSaverHOC = function (WrappedComponent) {
         }
     }
 
-    ProjectSaverComponent.propTypes = {
-        autoSaveIntervalSecs: PropTypes.number.isRequired,
-        autoSaveTimeoutId: PropTypes.number,
-        canCreateNew: PropTypes.bool,
-        canSave: PropTypes.bool,
-        isAnyCreatingNewState: PropTypes.bool,
-        isCreatingCopy: PropTypes.bool,
-        isCreatingNew: PropTypes.bool,
-        isLoading: PropTypes.bool,
-        isManualUpdating: PropTypes.bool,
-        isRemixing: PropTypes.bool,
-        isShared: PropTypes.bool,
-        isShowingSaveable: PropTypes.bool,
-        isShowingWithId: PropTypes.bool,
-        isShowingWithoutId: PropTypes.bool,
-        isUpdating: PropTypes.bool,
-        loadingState: PropTypes.oneOf(LoadingStates),
-        locale: PropTypes.string.isRequired,
-        onAutoUpdateProject: PropTypes.func,
-        onCreateProject: PropTypes.func,
-        onCreatedProject: PropTypes.func,
-        onProjectError: PropTypes.func,
-        onProjectTelemetryEvent: PropTypes.func,
-        onRemixing: PropTypes.func,
-        onSetProjectSaver: PropTypes.func.isRequired,
-        onSetProjectThumbnailer: PropTypes.func.isRequired,
-        onSetProjectUnchanged: PropTypes.func.isRequired,
-        onShowAlert: PropTypes.func,
-        onShowCopySuccessAlert: PropTypes.func,
-        onShowCreatingCopyAlert: PropTypes.func,
-        onShowCreatingRemixAlert: PropTypes.func,
-        onShowRemixSuccessAlert: PropTypes.func,
-        onShowSaveSuccessAlert: PropTypes.func,
-        onShowSavingAlert: PropTypes.func,
-        onUpdateProjectData: PropTypes.func.isRequired,
-        onUpdateProjectThumbnail: PropTypes.func,
-        onUpdatedProject: PropTypes.func,
-        projectChanged: PropTypes.bool,
-        reduxProjectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        reduxProjectTitle: PropTypes.string,
-        setAutoSaveTimeoutId: PropTypes.func.isRequired,
-        vm: PropTypes.instanceOf(VM).isRequired
-    };
     ProjectSaverComponent.defaultProps = {
         autoSaveIntervalSecs: 600, // 10 minutes = 600 seconds
         onRemixing: () => {},

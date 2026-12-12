@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styles from './waveform.module.css';
 
 // Waveform is expensive to compute, make sure it only updates when data does
@@ -58,11 +57,5 @@ class Waveform extends React.PureComponent {
         );
     }
 }
-
-Waveform.propTypes = {
-    data: PropTypes.arrayOf(PropTypes.number),
-    height: PropTypes.number,
-    width: PropTypes.number
-};
 
 export default Waveform;

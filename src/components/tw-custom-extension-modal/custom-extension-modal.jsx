@@ -1,6 +1,5 @@
 import {EXTENSIONS_ORIGIN} from '../../lib/service-endpoints';
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import Box from '../box/box.jsx';
 import Modal from '../../containers/modal.jsx';
@@ -198,28 +197,5 @@ const CustomExtensionModal = props => (
         </Box>
     </Modal>
 );
-
-CustomExtensionModal.propTypes = {
-    intl: intlShape,
-    canLoadExtension: PropTypes.bool.isRequired,
-    type: PropTypes.oneOf(['url', 'file', 'text']).isRequired,
-    onSwitchToFile: PropTypes.func.isRequired,
-    onSwitchToURL: PropTypes.func.isRequired,
-    onSwitchToText: PropTypes.func.isRequired,
-    files: PropTypes.instanceOf(FileList),
-    onChangeFiles: PropTypes.func.isRequired,
-    onDragOver: PropTypes.func.isRequired,
-    onDragLeave: PropTypes.func.isRequired,
-    onDrop: PropTypes.func.isRequired,
-    url: PropTypes.string.isRequired,
-    onChangeURL: PropTypes.func.isRequired,
-    onKeyDown: PropTypes.func.isRequired,
-    text: PropTypes.string.isRequired,
-    onChangeText: PropTypes.func.isRequired,
-    unsandboxed: PropTypes.bool.isRequired,
-    onChangeUnsandboxed: PropTypes.func,
-    onLoadExtension: PropTypes.func.isRequired,
-    onClose: PropTypes.func.isRequired
-};
 
 export default injectIntl(CustomExtensionModal);

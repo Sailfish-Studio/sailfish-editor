@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import CrashMessageComponent from '../components/crash-message/crash-message.jsx';
 import log from '../lib/log.js';
 
@@ -86,10 +85,5 @@ class ErrorBoundary extends React.Component {
         return this.props.children;
     }
 }
-
-ErrorBoundary.propTypes = {
-    action: PropTypes.string.isRequired, // Used for defining tracking action
-    children: PropTypes.node
-};
 
 export default ErrorBoundary;

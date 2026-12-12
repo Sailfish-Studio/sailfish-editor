@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import defaultsDeep from 'lodash.defaultsdeep';
-import PropTypes from 'prop-types';
 import React from 'react';
 import CustomProceduresComponent from '../components/custom-procedures/custom-procedures.jsx';
 import LazyScratchBlocks from '../lib/tw-lazy-scratch-blocks';
@@ -154,22 +153,6 @@ class CustomProcedures extends React.Component {
         );
     }
 }
-
-CustomProcedures.propTypes = {
-    isRtl: PropTypes.bool,
-    mutator: PropTypes.instanceOf(Element),
-    onRequestClose: PropTypes.func.isRequired,
-    options: PropTypes.shape({
-        media: PropTypes.string,
-        zoom: PropTypes.shape({
-            controls: PropTypes.bool,
-            wheel: PropTypes.bool,
-            startScale: PropTypes.number
-        }),
-        comments: PropTypes.bool,
-        collapse: PropTypes.bool
-    })
-};
 
 CustomProcedures.defaultOptions = {
     zoom: {

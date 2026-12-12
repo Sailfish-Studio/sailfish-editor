@@ -2,8 +2,7 @@ import React from 'react';
 import {FormattedMessage, injectIntl, intlShape, defineMessages} from 'react-intl';
 import {connect} from 'react-redux';
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import styles from './loader.module.css';
 import {getIsLoadingWithId} from '../../reducers/project-state';
 import topBlock from './top-block.svg';
@@ -152,23 +151,6 @@ class LoaderComponent extends React.Component {
     }
 }
 
-LoaderComponent.propTypes = {
-    intl: intlShape,
-    isFullScreen: PropTypes.bool,
-    isRemote: PropTypes.bool,
-    messageId: PropTypes.string,
-    vm: PropTypes.shape({
-        on: PropTypes.func,
-        off: PropTypes.func,
-        runtime: PropTypes.shape({
-            totalAssetRequests: PropTypes.number,
-            finishedAssetRequests: PropTypes.number,
-            resetProgress: PropTypes.func,
-            on: PropTypes.func,
-            off: PropTypes.func
-        })
-    })
-};
 LoaderComponent.defaultProps = {
     isFullScreen: false,
     messageId: 'gui.loader.headline'

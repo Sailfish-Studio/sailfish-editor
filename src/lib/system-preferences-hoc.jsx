@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 
 import {setTheme} from '../reducers/theme';
@@ -46,10 +45,6 @@ const systemPreferencesHOC = function (WrappedComponent) {
             return <WrappedComponent {...props} />;
         }
     }
-
-    SystemPreferences.propTypes = {
-        onSetTheme: PropTypes.func
-    };
 
     const mapDispatchToProps = dispatch => ({
         onSetTheme: theme => dispatch(setTheme(theme))

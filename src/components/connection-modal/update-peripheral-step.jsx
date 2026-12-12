@@ -1,10 +1,8 @@
-import 'regenerator-runtime/runtime';
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React from 'react';
-import bindAll from 'lodash.bindall';
-import keyMirror from 'keymirror';
+import bindAll from '../../lib/bind-all';
+import keyMirror from '../../lib/key-mirror';
 
 import BalancedFormattedMessage from '../../containers/balanced-formatted-message.jsx';
 import Box from '../box/box.jsx';
@@ -255,12 +253,5 @@ class UpdatePeripheralStep extends React.Component {
         );
     }
 }
-
-UpdatePeripheralStep.propTypes = {
-    connectionSmallIconURL: PropTypes.string,
-    name: PropTypes.string.isRequired,
-    onScanning: PropTypes.func.isRequired,
-    onSendPeripheralUpdate: PropTypes.func.isRequired
-};
 
 export default UpdatePeripheralStep;

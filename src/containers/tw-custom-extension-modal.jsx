@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {connect} from 'react-redux';
 import log from '../lib/log';
 import CustomExtensionModalComponent from '../components/tw-custom-extension-modal/custom-extension-modal.jsx';
@@ -233,15 +232,6 @@ class CustomExtensionModal extends React.Component {
         );
     }
 }
-
-CustomExtensionModal.propTypes = {
-    onClose: PropTypes.func,
-    vm: PropTypes.shape({
-        extensionManager: PropTypes.shape({
-            loadExtensionURL: PropTypes.func
-        })
-    })
-};
 
 const mapStateToProps = state => ({
     vm: state.scratchGui.vm

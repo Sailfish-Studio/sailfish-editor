@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import BackpackComponent from '../components/backpack/backpack.jsx';
 import {
@@ -276,14 +275,6 @@ class Backpack extends React.Component {
         );
     }
 }
-
-Backpack.propTypes = {
-    intl: intlShape,
-    host: PropTypes.string,
-    token: PropTypes.string,
-    username: PropTypes.string,
-    vm: PropTypes.instanceOf(VM)
-};
 
 const getTokenAndUsername = state => {
     // Look for the session state provided by scratch-www

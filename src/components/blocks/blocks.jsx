@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React from 'react';
 import Box from '../box/box.jsx';
@@ -19,9 +18,5 @@ const BlocksComponent = props => {
             componentRef={containerRef}
         />
     );
-};
-BlocksComponent.propTypes = {
-    containerRef: PropTypes.func,
-    dragOver: PropTypes.bool
 };
 export default BlocksComponent;

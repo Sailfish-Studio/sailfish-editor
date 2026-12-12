@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {closeFontsModal} from '../reducers/modals';
 import FontsModalComponent from '../components/tw-fonts-modal/fonts-modal.jsx';
 
@@ -85,20 +84,6 @@ class TWFontsModal extends React.Component {
         );
     }
 }
-
-TWFontsModal.propTypes = {
-    onClose: PropTypes.func.isRequired,
-    vm: PropTypes.shape({
-        runtime: PropTypes.shape({
-            fontManager: PropTypes.shape({
-                getFonts: PropTypes.func,
-                addSystemFont: PropTypes.func,
-                on: PropTypes.func,
-                off: PropTypes.func
-            })
-        })
-    })
-};
 
 const mapStateToProps = state => ({
     vm: state.scratchGui.vm

@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styles from './meter.module.css';
 
 const Meter = props => {
@@ -55,12 +54,6 @@ const Meter = props => {
             />
         </div>
     );
-};
-
-Meter.propTypes = {
-    height: PropTypes.number,
-    level: PropTypes.number,
-    width: PropTypes.number
 };
 
 export default Meter;

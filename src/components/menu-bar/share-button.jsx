@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import Button from '../button/button.jsx';
 
@@ -34,12 +33,6 @@ const ShareButton = ({
         )}
     </Button>
 );
-
-ShareButton.propTypes = {
-    className: PropTypes.string,
-    isShared: PropTypes.bool,
-    onClick: PropTypes.func
-};
 
 ShareButton.defaultProps = {
     onClick: () => {}

@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 
 import SpriteInfoComponent from '../components/sprite-info/sprite-info.jsx';
@@ -30,17 +29,5 @@ class SpriteInfo extends React.Component {
         );
     }
 }
-
-SpriteInfo.propTypes = {
-    ...SpriteInfoComponent.propTypes,
-    onChangeDirection: PropTypes.func,
-    onChangeName: PropTypes.func,
-    onChangeSize: PropTypes.func,
-    onChangeVisibility: PropTypes.func,
-    onChangeX: PropTypes.func,
-    onChangeY: PropTypes.func,
-    x: PropTypes.number,
-    y: PropTypes.number
-};
 
 export default SpriteInfo;

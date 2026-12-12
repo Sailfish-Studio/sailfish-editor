@@ -1,5 +1,4 @@
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -63,11 +62,5 @@ const ConnectingStep = props => (
         </Box>
     </Box>
 );
-
-ConnectingStep.propTypes = {
-    connectingMessage: PropTypes.node.isRequired,
-    connectionIconURL: PropTypes.string.isRequired,
-    onDisconnect: PropTypes.func
-};
 
 export default ConnectingStep;

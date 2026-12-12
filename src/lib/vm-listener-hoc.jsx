@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from './bind-all';
 import React from 'react';
 import VM from '@sailfish/vm';
 
@@ -255,42 +254,6 @@ const vmListenerHOC = function (WrappedComponent) {
             return <WrappedComponent {...props} />;
         }
     }
-    VMListener.propTypes = {
-        attachKeyboardEvents: PropTypes.bool,
-        isEditorObscured: PropTypes.bool.isRequired,
-        isEditorUsable: PropTypes.bool.isRequired,
-        onBlockDragUpdate: PropTypes.func.isRequired,
-        onGreenFlag: PropTypes.func,
-        onKeyDown: PropTypes.func,
-        onKeyUp: PropTypes.func,
-        onMicListeningUpdate: PropTypes.func.isRequired,
-        onMonitorsUpdate: PropTypes.func.isRequired,
-        onProjectChanged: PropTypes.func.isRequired,
-        onProjectRunStart: PropTypes.func.isRequired,
-        onProjectRunStop: PropTypes.func.isRequired,
-        onProjectSaved: PropTypes.func.isRequired,
-        onRuntimeStarted: PropTypes.func.isRequired,
-        onRuntimeStopped: PropTypes.func.isRequired,
-        onShowExtensionAlert: PropTypes.func.isRequired,
-        onTargetsUpdate: PropTypes.func.isRequired,
-        onTurboModeOff: PropTypes.func.isRequired,
-        onTurboModeOn: PropTypes.func.isRequired,
-        hasCloudVariables: PropTypes.bool,
-        onHasCloudVariablesChanged: PropTypes.func.isRequired,
-        onFramerateChanged: PropTypes.func.isRequired,
-        onInterpolationChanged: PropTypes.func.isRequired,
-        onCompilerOptionsChanged: PropTypes.func.isRequired,
-        onPlatformMismatch: PropTypes.func.isRequired,
-        onRuntimeOptionsChanged: PropTypes.func.isRequired,
-        onStageSizeChanged: PropTypes.func,
-        onCompileError: PropTypes.func,
-        onClearCompileErrors: PropTypes.func,
-        projectChanged: PropTypes.bool,
-        shouldUpdateTargets: PropTypes.bool,
-        shouldUpdateProjectChanged: PropTypes.bool,
-        username: PropTypes.string,
-        vm: PropTypes.instanceOf(VM).isRequired
-    };
     VMListener.defaultProps = {
         attachKeyboardEvents: true,
         onGreenFlag: () => ({})

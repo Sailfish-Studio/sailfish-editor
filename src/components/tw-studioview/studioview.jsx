@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 
@@ -75,12 +74,5 @@ class StudioViewComponent extends React.Component {
         );
     }
 }
-
-StudioViewComponent.propTypes = {
-    id: PropTypes.string.isRequired,
-    intl: intlShape.isRequired,
-    placeholder: PropTypes.bool,
-    onSelect: PropTypes.func.isRequired
-};
 
 export default injectIntl(StudioViewComponent);

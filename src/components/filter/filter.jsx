@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import TWRenderRecoloredImage from '../../lib/tw-recolor/render.jsx';
@@ -46,14 +45,6 @@ const FilterComponent = props => {
     );
 };
 
-FilterComponent.propTypes = {
-    className: PropTypes.string,
-    filterQuery: PropTypes.string,
-    inputClassName: PropTypes.string,
-    onChange: PropTypes.func,
-    onClear: PropTypes.func,
-    placeholderText: PropTypes.string
-};
 FilterComponent.defaultProps = {
     placeholderText: 'Search'
 };

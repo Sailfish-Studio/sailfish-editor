@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import VM from '@sailfish/vm';
 import PaintEditor from '../lib/tw-scratch-paint';
 import {inlineSvgFonts, sanitizeSvg} from '@sailfish/svg';
@@ -87,23 +86,6 @@ class PaintEditorWrapper extends React.Component {
         );
     }
 }
-
-PaintEditorWrapper.propTypes = {
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    onManageFonts: PropTypes.func.isRequired,
-    imageFormat: PropTypes.string.isRequired,
-    imageId: PropTypes.string.isRequired,
-    theme: PropTypes.instanceOf(Theme),
-    name: PropTypes.string,
-    rotationCenterX: PropTypes.number,
-    rotationCenterY: PropTypes.number,
-    rtl: PropTypes.bool,
-    selectedCostumeIndex: PropTypes.number.isRequired,
-    vm: PropTypes.instanceOf(VM)
-};
 
 const mapStateToProps = (state, {selectedCostumeIndex}) => {
     const targetId = state.scratchGui.vm.editingTarget.id;

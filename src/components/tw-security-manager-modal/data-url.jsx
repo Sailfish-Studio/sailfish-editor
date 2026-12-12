@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {base64ToArrayBuffer} from '../../lib/tw-base64-utils';
 import styles from './data-url.module.css';
 
@@ -39,9 +38,5 @@ const DataURL = props => (
         autoComplete="off"
     />
 );
-
-DataURL.propTypes = {
-    url: PropTypes.string.isRequired
-};
 
 export default DataURL;

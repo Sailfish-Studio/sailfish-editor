@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import styles from './oldtimey-mode.module.css';
 import oldtimeySound from './projector2.mp3';
@@ -19,10 +18,6 @@ const OldTimeyMode = props => {
             />
         </div>
     );
-};
-
-OldTimeyMode.propTypes = {
-    show: PropTypes.bool
 };
 
 const mapStateToProps = state => ({

@@ -44,7 +44,6 @@ const messages = defineMessages({
         id: 'gui.opcodeLabels.backdropnumber'
     },
 
-
     // Sound
     sound_volume: {
         defaultMessage: 'volume',

@@ -1,5 +1,4 @@
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import Modal from '../../containers/modal.jsx';
 import RestorePoint from './restore-point.jsx';
@@ -72,12 +71,6 @@ const IntervalSelector = props => (
         )}
     </select>
 );
-IntervalSelector.propTypes = {
-    intl: intlShape,
-    value: PropTypes.number.isRequired,
-    onChange: PropTypes.func.isRequired
-};
-
 const RestorePointModal = props => (
     <Modal
         className={styles.modalContent}
@@ -214,22 +207,5 @@ const RestorePointModal = props => (
         </div>
     </Modal>
 );
-
-RestorePointModal.propTypes = {
-    intl: intlShape,
-    interval: PropTypes.number.isRequired,
-    onChangeInterval: PropTypes.func.isRequired,
-    onClose: PropTypes.func.isRequired,
-    onClickCreate: PropTypes.func.isRequired,
-    onClickDelete: PropTypes.func.isRequired,
-    onClickDeleteAll: PropTypes.func.isRequired,
-    onClickExport: PropTypes.func.isRequired,
-    onClickLoad: PropTypes.func.isRequired,
-    isExporting: PropTypes.func.isRequired,
-    isLoading: PropTypes.bool.isRequired,
-    totalSize: PropTypes.number.isRequired,
-    restorePoints: PropTypes.arrayOf(PropTypes.shape({})),
-    error: PropTypes.string
-};
 
 export default injectIntl(RestorePointModal);

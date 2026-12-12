@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import {connect} from 'react-redux';
@@ -41,15 +40,6 @@ class CloudVariablesToggler extends React.Component {
         return this.props.children(this.toggleCloudVariables, props);
     }
 }
-
-CloudVariablesToggler.propTypes = {
-    intl: intlShape,
-    children: PropTypes.func,
-    enabled: PropTypes.bool,
-    username: PropTypes.string,
-    onCloudChange: PropTypes.func,
-    canUseCloudVariables: PropTypes.bool
-};
 
 const mapStateToProps = state => ({
     username: state.scratchGui.tw.username,

@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 
 import {
@@ -37,11 +36,6 @@ const InlineMessages = ({
             level={level}
         />
     );
-};
-
-InlineMessages.propTypes = {
-    alertsList: PropTypes.arrayOf(PropTypes.object),
-    className: PropTypes.string
 };
 
 const mapStateToProps = state => ({

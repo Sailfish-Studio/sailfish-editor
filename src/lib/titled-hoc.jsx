@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
@@ -89,16 +88,6 @@ const TitledHOC = function (WrappedComponent) {
             );
         }
     }
-
-    TitledComponent.propTypes = {
-        intl: intlShape,
-        isAnyCreatingNewState: PropTypes.bool,
-        isShowingWithoutId: PropTypes.bool,
-        onChangedProjectTitle: PropTypes.func,
-        onUpdateProjectTitle: PropTypes.func,
-        projectTitle: PropTypes.string,
-        reduxProjectTitle: PropTypes.string
-    };
 
     TitledComponent.defaultProps = {
         onUpdateProjectTitle: () => {}

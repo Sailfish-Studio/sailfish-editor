@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../../lib/bind-all';
 import React from 'react';
 import {defineMessages, injectIntl, intlShape, FormattedMessage} from 'react-intl';
 import ReactModal from 'react-modal';
@@ -200,16 +199,5 @@ class TelemetryModal extends React.PureComponent {
         </ReactModal>);
     }
 }
-
-TelemetryModal.propTypes = {
-    intl: intlShape.isRequired,
-    isRtl: PropTypes.bool,
-    isTelemetryEnabled: PropTypes.bool, // false=disabled, true=enabled, undefined=undecided
-    onCancel: PropTypes.func,
-    onOptIn: PropTypes.func.isRequired,
-    onOptOut: PropTypes.func.isRequired,
-    onRequestClose: PropTypes.func,
-    onShowPrivacyPolicy: PropTypes.func
-};
 
 export default injectIntl(TelemetryModal);

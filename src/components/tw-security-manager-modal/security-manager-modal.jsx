@@ -1,5 +1,4 @@
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import Box from '../box/box.jsx';
 import Modal from '../../containers/modal.jsx';
@@ -88,17 +87,6 @@ const SecurityManagerModalComponent = props => (
         </Box>
     </Modal>
 );
-
-SecurityManagerModalComponent.propTypes = {
-    intl: intlShape,
-    type: PropTypes.oneOf(Object.values(SecurityModals)),
-    enableButtons: PropTypes.bool,
-    // Each modal may have different type of data
-    // eslint-disable-next-line react/forbid-prop-types
-    data: PropTypes.object.isRequired,
-    onAllowed: PropTypes.func.isRequired,
-    onDenied: PropTypes.func.isRequired
-};
 
 // Prevent accidentally pressing buttons immediately when a prompt appears.
 const BUTTON_DELAY = 750;

@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {connect} from 'react-redux';
 import {setUsername, setUsernameInvalid} from '../reducers/tw';
 import UsernameModalComponent from '../components/tw-username-modal/username-modal.jsx';
@@ -66,13 +65,6 @@ class UsernameModal extends React.Component {
         );
     }
 }
-
-UsernameModal.propTypes = {
-    onCloseUsernameModal: PropTypes.func,
-    onSetUsername: PropTypes.func,
-    username: PropTypes.string,
-    usernameInvalid: PropTypes.bool
-};
 
 const mapStateToProps = state => ({
     username: state.scratchGui.tw.username,

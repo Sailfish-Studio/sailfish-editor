@@ -1,6 +1,5 @@
 import {UPSTREAM_GUI_URL} from '../../lib/service-endpoints';
 import React from 'react';
-import PropTypes from 'prop-types';
 import render from '../app-target';
 import styles from './credits.module.css';
 
@@ -33,12 +32,6 @@ const User = ({image, text, href}) => (
         </div>
     </a>
 );
-User.propTypes = {
-    image: PropTypes.string.isRequired,
-    text: PropTypes.string.isRequired,
-    href: PropTypes.string
-};
-
 const UserList = ({users}) => (
     <div className={styles.users}>
         {users.map((data, index) => (
@@ -49,10 +42,6 @@ const UserList = ({users}) => (
         ))}
     </div>
 );
-UserList.propTypes = {
-    users: PropTypes.arrayOf(PropTypes.object)
-};
-
 const Credits = () => (
     <main className={styles.main}>
         <header className={styles.headerContainer}>

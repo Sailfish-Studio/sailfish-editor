@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import Box from '../box/box.jsx';
@@ -248,38 +247,5 @@ class SpriteInfo extends React.Component {
         );
     }
 }
-
-SpriteInfo.propTypes = {
-    direction: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-    ]),
-    disabled: PropTypes.bool,
-    intl: intlShape,
-    name: PropTypes.string,
-    onChangeDirection: PropTypes.func,
-    onChangeName: PropTypes.func,
-    onChangeRotationStyle: PropTypes.func,
-    onChangeSize: PropTypes.func,
-    onChangeX: PropTypes.func,
-    onChangeY: PropTypes.func,
-    onClickNotVisible: PropTypes.func,
-    onClickVisible: PropTypes.func,
-    rotationStyle: PropTypes.string,
-    size: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-    ]),
-    stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired,
-    visible: PropTypes.bool,
-    x: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-    ]),
-    y: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-    ])
-};
 
 export default injectIntl(SpriteInfo);

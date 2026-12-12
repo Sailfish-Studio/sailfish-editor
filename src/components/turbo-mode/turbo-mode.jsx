@@ -1,6 +1,5 @@
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 
 import turboIcon from './icon--turbo.svg';
 
@@ -26,10 +25,6 @@ const TurboMode = ({isSmall}) => (
         )}
     </div>
 );
-
-TurboMode.propTypes = {
-    isSmall: PropTypes.bool
-};
 
 TurboMode.defaultProps = {
     isSmall: false

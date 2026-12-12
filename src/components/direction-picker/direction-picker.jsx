@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import Popover from 'react-popover';
 import {injectIntl, intlShape, defineMessages, FormattedMessage} from 'react-intl';
 
@@ -105,21 +104,6 @@ const DirectionPicker = props => (
     </Label>
 
 );
-
-DirectionPicker.propTypes = {
-    direction: PropTypes.number,
-    disabled: PropTypes.bool.isRequired,
-    intl: intlShape,
-    labelAbove: PropTypes.bool,
-    onChangeDirection: PropTypes.func.isRequired,
-    onClickAllAround: PropTypes.func.isRequired,
-    onClickDontRotate: PropTypes.func.isRequired,
-    onClickLeftRight: PropTypes.func.isRequired,
-    onClosePopover: PropTypes.func.isRequired,
-    onOpenPopover: PropTypes.func.isRequired,
-    popoverOpen: PropTypes.bool.isRequired,
-    rotationStyle: PropTypes.string
-};
 
 DirectionPicker.defaultProps = {
     labelAbove: false

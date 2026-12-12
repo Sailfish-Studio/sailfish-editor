@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import styles from './audio-trimmer.module.css';
@@ -13,9 +12,5 @@ const Playhead = props => (
         />
     </div>
 );
-
-Playhead.propTypes = {
-    playbackPosition: PropTypes.number
-};
 
 export default Playhead;

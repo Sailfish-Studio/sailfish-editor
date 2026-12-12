@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import styles from './spinner.module.css';
@@ -24,12 +23,6 @@ const SpinnerComponent = function (props) {
             )}
         />
     );
-};
-SpinnerComponent.propTypes = {
-    className: PropTypes.string,
-    large: PropTypes.bool,
-    level: PropTypes.string,
-    small: PropTypes.bool
 };
 SpinnerComponent.defaultProps = {
     className: '',

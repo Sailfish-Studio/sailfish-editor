@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import {APP_NAME} from '../../lib/brand';
 import URL from './url.jsx';
@@ -25,9 +24,5 @@ const OpenWindowModal = props => (
         </p>
     </div>
 );
-
-OpenWindowModal.propTypes = {
-    url: PropTypes.string.isRequired
-};
 
 export default OpenWindowModal;

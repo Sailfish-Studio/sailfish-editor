@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 
 import ConnectedIntlProvider from './connected-intl-provider.jsx';
@@ -31,11 +30,6 @@ const LocalizationHOC = function (WrappedComponent) {
             );
         }
     }
-    LocalizationWrapper.propTypes = {
-        locale: PropTypes.string,
-        onSetLanguage: PropTypes.func
-    };
-
     LocalizationWrapper.defaultProps = {
         onSetLanguage: () => {}
     };

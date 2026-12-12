@@ -1,5 +1,4 @@
 import {connect} from 'react-redux';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import {
@@ -38,10 +37,6 @@ class Cards extends React.Component {
         );
     }
 }
-
-Cards.propTypes = {
-    locale: PropTypes.string.isRequired
-};
 
 const mapStateToProps = state => ({
     visible: state.scratchGui.cards.visible,

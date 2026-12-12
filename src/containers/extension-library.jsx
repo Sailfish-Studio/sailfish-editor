@@ -1,6 +1,5 @@
 import {EXTENSIONS_ORIGIN, EXTENSIONS_METADATA_URL} from '../lib/service-endpoints';
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import VM from '@sailfish/vm';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
@@ -193,15 +192,5 @@ class ExtensionLibrary extends React.PureComponent {
         );
     }
 }
-
-ExtensionLibrary.propTypes = {
-    intl: intlShape.isRequired,
-    onCategorySelected: PropTypes.func,
-    onEnableProcedureReturns: PropTypes.func,
-    onOpenCustomExtensionModal: PropTypes.func,
-    onRequestClose: PropTypes.func,
-    visible: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired // eslint-disable-line react/no-unused-prop-types
-};
 
 export default injectIntl(ExtensionLibrary);

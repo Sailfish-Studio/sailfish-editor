@@ -1,5 +1,4 @@
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React from 'react';
 
@@ -97,10 +96,5 @@ const UnavailableStep = props => (
         </Box>
     </Box>
 );
-
-UnavailableStep.propTypes = {
-    onHelp: PropTypes.func,
-    onScanning: PropTypes.func
-};
 
 export default UnavailableStep;

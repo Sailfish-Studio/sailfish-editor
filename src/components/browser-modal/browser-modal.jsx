@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import ReactModal from 'react-modal';
 import Box from '../box/box.jsx';
@@ -122,12 +121,6 @@ const BrowserModal = ({intl, ...props}) => {
             </div>
         </ReactModal>
     );
-};
-
-BrowserModal.propTypes = {
-    intl: intlShape.isRequired,
-    isRtl: PropTypes.bool,
-    onClickDesktopSettings: PropTypes.func
 };
 
 const WrappedBrowserModal = injectIntl(BrowserModal);

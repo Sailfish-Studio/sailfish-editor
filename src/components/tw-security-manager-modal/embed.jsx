@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import URL from './url.jsx';
 import DataURL from './data-url.jsx';
@@ -48,9 +47,5 @@ const EmbedModal = props => (
         )}
     </div>
 );
-
-EmbedModal.propTypes = {
-    url: PropTypes.string.isRequired
-};
 
 export default EmbedModal;

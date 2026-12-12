@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -148,28 +147,6 @@ const StageComponent = props => {
             ) : null}
         </React.Fragment>
     );
-};
-StageComponent.propTypes = {
-    canvas: PropTypes.instanceOf(Element).isRequired,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    overlay: PropTypes.instanceOf(Element).isRequired,
-    colorInfo: Loupe.propTypes.colorInfo,
-    dragRef: PropTypes.func,
-    isColorPicking: PropTypes.bool,
-    isFullScreen: PropTypes.bool.isRequired,
-    isPlayerOnly: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    isStarted: PropTypes.bool,
-    micIndicator: PropTypes.bool,
-    onDeactivateColorPicker: PropTypes.func,
-    onDoubleClick: PropTypes.func,
-    onQuestionAnswered: PropTypes.func,
-    question: PropTypes.string,
-    stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired,
-    useEditorDragStyle: PropTypes.bool
 };
 StageComponent.defaultProps = {
     dragRef: () => {}

@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from './bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {intlShape, injectIntl} from 'react-intl';
 import {connect} from 'react-redux';
 import log from '../lib/log';
@@ -291,32 +290,6 @@ const SBFileUploaderHOC = function (WrappedComponent) {
         }
     }
 
-    SBFileUploaderComponent.propTypes = {
-        canSave: PropTypes.bool,
-        cancelFileUpload: PropTypes.func,
-        closeFileMenu: PropTypes.func,
-        intl: intlShape.isRequired,
-        isLoadingUpload: PropTypes.bool,
-        isShowingProject: PropTypes.bool,
-        isShowingWithoutId: PropTypes.bool,
-        loadingState: PropTypes.oneOf(LoadingStates),
-        onLoadingFailed: PropTypes.func,
-        onLoadingFinished: PropTypes.func,
-        onLoadingStarted: PropTypes.func,
-        onSetProjectTitle: PropTypes.func,
-        projectChanged: PropTypes.bool,
-        requestProjectUpload: PropTypes.func,
-        showOpenFilePicker: PropTypes.func,
-        userOwnsProject: PropTypes.bool,
-        vm: PropTypes.shape({
-            loadProject: PropTypes.func,
-            quit: PropTypes.func,
-            renderer: PropTypes.shape({
-                draw: PropTypes.func
-            })
-        }),
-        onSetFileHandle: PropTypes.func
-    };
     SBFileUploaderComponent.defaultProps = {
         showOpenFilePicker: getShowOpenFilePicker()
     };

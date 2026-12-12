@@ -1,4 +1,3 @@
-import getUserMedia from 'get-user-media-promise';
 
 // Single Setup For All Video Streams used by the GUI
 // While VideoProvider uses a private _singleSetup
@@ -11,7 +10,7 @@ const requestStack = [];
 const requestVideoStream = videoDesc => {
     let streamPromise;
     if (requestStack.length === 0) {
-        streamPromise = getUserMedia({
+        streamPromise = navigator.mediaDevices.getUserMedia({
             audio: false,
             video: videoDesc
         });

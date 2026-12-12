@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import VM from '@sailfish/vm';
@@ -15,7 +14,6 @@ const messages = defineMessages({
         id: 'gui.costumeLibrary.chooseABackdrop'
     }
 });
-
 
 class BackdropLibrary extends React.Component {
     constructor (props) {
@@ -58,11 +56,5 @@ class BackdropLibrary extends React.Component {
         );
     }
 }
-
-BackdropLibrary.propTypes = {
-    intl: intlShape.isRequired,
-    onRequestClose: PropTypes.func,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 export default injectIntl(BackdropLibrary);

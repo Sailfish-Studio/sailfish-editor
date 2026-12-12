@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import {connect} from 'react-redux';
 import VM from '@sailfish/vm';
@@ -58,15 +57,6 @@ class TargetHighlight extends React.Component {
         );
     }
 }
-
-TargetHighlight.propTypes = {
-    className: PropTypes.string,
-    highlightedTargetId: PropTypes.string,
-    highlightedTargetTime: PropTypes.number,
-    stageHeight: PropTypes.number,
-    stageWidth: PropTypes.number,
-    vm: PropTypes.instanceOf(VM)
-};
 
 const mapStateToProps = state => ({
     highlightedTargetTime: state.scratchGui.targets.highlightedTargetTime,

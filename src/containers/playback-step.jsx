@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import PlaybackStepComponent from '../components/record-modal/playback-step.jsx';
 import AudioBufferPlayer from '../lib/audio/audio-buffer-player.js';
 
@@ -48,11 +47,5 @@ class PlaybackStep extends React.Component {
         );
     }
 }
-
-PlaybackStep.propTypes = {
-    sampleRate: PropTypes.number.isRequired,
-    samples: PropTypes.instanceOf(Float32Array).isRequired,
-    ...PlaybackStepComponent.propTypes
-};
 
 export default PlaybackStep;

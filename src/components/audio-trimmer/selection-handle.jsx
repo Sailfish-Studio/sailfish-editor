@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import Box from '../box/box.jsx';
@@ -26,10 +25,5 @@ const SelectionHandle = props => (
         </Box>
     </Box>
 );
-
-SelectionHandle.propTypes = {
-    handleStyle: PropTypes.string,
-    onMouseDown: PropTypes.func
-};
 
 export default SelectionHandle;

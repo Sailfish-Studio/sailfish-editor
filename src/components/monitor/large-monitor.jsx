@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import styles from './monitor.module.css';
 
 const LargeMonitor = ({categoryColor, value}) => (
@@ -15,16 +14,5 @@ const LargeMonitor = ({categoryColor, value}) => (
         </div>
     </div>
 );
-
-LargeMonitor.propTypes = {
-    categoryColor: PropTypes.shape({
-        background: PropTypes.string.isRequired,
-        text: PropTypes.string.isRequired
-    }).isRequired,
-    value: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.number
-    ])
-};
 
 export default LargeMonitor;

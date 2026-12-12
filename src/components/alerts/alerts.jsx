@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import Box from '../box/box.jsx';
 import Alert from '../../containers/alert.jsx';
@@ -37,11 +36,5 @@ const AlertsComponent = ({
         </Box>
     </Box>
 );
-
-AlertsComponent.propTypes = {
-    alertsList: PropTypes.arrayOf(PropTypes.object),
-    className: PropTypes.string,
-    onCloseAlert: PropTypes.func
-};
 
 export default AlertsComponent;

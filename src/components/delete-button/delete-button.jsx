@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 
@@ -26,12 +25,6 @@ const DeleteButton = props => (
     </div>
 
 );
-
-DeleteButton.propTypes = {
-    className: PropTypes.string,
-    onClick: PropTypes.func.isRequired,
-    tabIndex: PropTypes.number
-};
 
 DeleteButton.defaultProps = {
     tabIndex: 0

@@ -1,8 +1,12 @@
-import omit from 'lodash.omit';
-import PropTypes from 'prop-types';
+import omit from '../lib/omit';
 import React from 'react';
-import Style from 'to-style';
-import stylePropType from 'react-style-proptype';
+/**
+ * Convert a React inline style object into a CSS text declaration.
+ */
+const styleToCssText = style => Object.keys(style)
+    .filter(key => typeof style[key] !== 'undefined' && style[key] !== null)
+    .map(key => `${key.startsWith('--') ? key : key.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`)}: ${style[key]}`)
+    .join('; ');
 
 /*
  * DOMElementRenderer wraps a DOM element, allowing it to be
@@ -38,16 +42,11 @@ class DOMElementRenderer extends React.Component {
 
         // Convert react style prop to dom element styling.
         if (this.props.style) {
-            this.props.domElement.style.cssText = Style.string(this.props.style);
+            this.props.domElement.style.cssText = styleToCssText(this.props.style);
         }
 
         return <div ref={this.setContainer} />;
     }
 }
-
-DOMElementRenderer.propTypes = {
-    domElement: PropTypes.instanceOf(Element).isRequired,
-    style: stylePropType
-};
 
 export default DOMElementRenderer;

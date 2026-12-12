@@ -1,9 +1,8 @@
 import {EXTENSIONS_ORIGIN, PROJECT_META_ORIGIN, PROJECT_META_FALLBACK_ORIGIN, WEBSITE} from '../lib/service-endpoints';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 import log from '../lib/log';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import SecurityManagerModal from '../components/tw-security-manager-modal/security-manager-modal.jsx';
 import SecurityModals from '../lib/tw-security-manager-constants';
 import {getPersistedUnsandboxed, setPersistedUnsandboxed} from '../lib/tw-persisted-unsandboxed.js';
@@ -491,24 +490,6 @@ class TWSecurityManagerComponent extends React.Component {
         return null;
     }
 }
-
-TWSecurityManagerComponent.propTypes = {
-    vm: PropTypes.shape({
-        runtime: PropTypes.shape({
-            on: PropTypes.func.isRequired,
-            off: PropTypes.func.isRequired
-        }).isRequired,
-        extensionManager: PropTypes.shape({
-            securityManager: PropTypes.shape(
-                SECURITY_MANAGER_METHODS.reduce((obj, method) => {
-                    obj[method] = PropTypes.func.isRequired;
-                    return obj;
-                }, {})
-            ).isRequired
-        }).isRequired
-    }).isRequired,
-    securityManager: PropTypes.shape(Object.fromEntries(SECURITY_MANAGER_METHODS.map(i => [i, PropTypes.func])))
-};
 
 TWSecurityManagerComponent.defaultProps = {
     securityManager: {}

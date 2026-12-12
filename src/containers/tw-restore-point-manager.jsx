@@ -1,8 +1,7 @@
 import React from 'react';
 import {connect} from 'react-redux';
 import {intlShape, injectIntl, defineMessages} from 'react-intl';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import {showAlertWithTimeout, showStandardAlert} from '../reducers/alerts';
 import {closeLoadingProject, closeRestorePointModal, openLoadingProject} from '../reducers/modals';
 import {LoadingStates, getIsShowingProject, onLoadedProject, requestProjectUpload} from '../reducers/project-state';
@@ -328,31 +327,6 @@ class TWRestorePointManager extends React.Component {
         return null;
     }
 }
-
-TWRestorePointManager.propTypes = {
-    intl: intlShape,
-    projectChanged: PropTypes.bool.isRequired,
-    projectTitle: PropTypes.string.isRequired,
-    onStartCreatingRestorePoint: PropTypes.func.isRequired,
-    onFinishCreatingRestorePoint: PropTypes.func.isRequired,
-    onErrorCreatingRestorePoint: PropTypes.func.isRequired,
-    onStartLoadingRestorePoint: PropTypes.func.isRequired,
-    onFinishLoadingRestorePoint: PropTypes.func.isRequired,
-    onCloseModal: PropTypes.func.isRequired,
-    loadingState: PropTypes.oneOf(LoadingStates).isRequired,
-    isShowingProject: PropTypes.bool.isRequired,
-    isModalVisible: PropTypes.bool.isRequired,
-    hasEverEnteredEditor: PropTypes.bool.isRequired,
-    vm: PropTypes.shape({
-        on: PropTypes.func.isRequired,
-        off: PropTypes.func.isRequired,
-        loadProject: PropTypes.func.isRequired,
-        stop: PropTypes.func.isRequired,
-        renderer: PropTypes.shape({
-            draw: PropTypes.func.isRequired
-        })
-    }).isRequired
-};
 
 const mapStateToProps = state => ({
     projectChanged: state.scratchGui.projectChanged,

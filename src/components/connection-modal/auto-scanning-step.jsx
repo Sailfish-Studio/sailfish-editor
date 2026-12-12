@@ -1,7 +1,6 @@
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
-import keyMirror from 'keymirror';
+import keyMirror from '../../lib/key-mirror';
 import classNames from 'classnames';
 
 import BalancedFormattedMessage from '../../containers/balanced-formatted-message.jsx';
@@ -185,14 +184,6 @@ const AutoScanningStep = props => {
             </Box>
         </Box>
     </Box>);
-};
-
-AutoScanningStep.propTypes = {
-    connectionTipIconURL: PropTypes.string,
-    onRefresh: PropTypes.func,
-    onStartScan: PropTypes.func,
-    onUpdatePeripheral: PropTypes.func,
-    phase: PropTypes.oneOf(Object.keys(PHASES))
 };
 
 AutoScanningStep.defaultProps = {

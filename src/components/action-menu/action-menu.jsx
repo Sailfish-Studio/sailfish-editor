@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import ReactTooltip from 'react-tooltip';
 
 import styles from './action-menu.module.css';
@@ -189,22 +188,5 @@ class ActionMenu extends React.Component {
         );
     }
 }
-
-ActionMenu.propTypes = {
-    className: PropTypes.string,
-    img: PropTypes.string,
-    moreButtons: PropTypes.arrayOf(PropTypes.shape({
-        img: PropTypes.string,
-        title: PropTypes.node.isRequired,
-        onClick: PropTypes.func, // Optional, "coming soon" if no callback provided
-        fileAccept: PropTypes.string, // Optional, only for file upload
-        fileChange: PropTypes.func, // Optional, only for file upload
-        fileInput: PropTypes.func, // Optional, only for file upload
-        fileMultiple: PropTypes.bool // Optional, only for file upload
-    })),
-    onClick: PropTypes.func.isRequired,
-    title: PropTypes.node.isRequired,
-    tooltipPlace: PropTypes.string
-};
 
 export default ActionMenu;

@@ -1,6 +1,5 @@
 import {connect} from 'react-redux';
 import {FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import InlineMessages from '../../containers/inline-messages.jsx';
@@ -39,12 +38,6 @@ const SaveStatus = ({
             />
         </div>
     ));
-
-SaveStatus.propTypes = {
-    alertsList: PropTypes.arrayOf(PropTypes.object),
-    onClickSave: PropTypes.func,
-    projectChanged: PropTypes.bool
-};
 
 const mapStateToProps = state => ({
     alertsList: state.scratchGui.alerts.alertsList,

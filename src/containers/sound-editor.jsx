@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import WavEncoder from 'wav-encoder';
 import VM from '@sailfish/vm';
@@ -476,19 +475,6 @@ class SoundEditor extends React.Component {
         );
     }
 }
-
-SoundEditor.propTypes = {
-    isStereo: PropTypes.bool,
-    duration: PropTypes.number,
-    size: PropTypes.number,
-    isFullScreen: PropTypes.bool,
-    name: PropTypes.string.isRequired,
-    sampleRate: PropTypes.number,
-    samples: PropTypes.instanceOf(Float32Array),
-    soundId: PropTypes.string,
-    soundIndex: PropTypes.number,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 const mapStateToProps = (state, {soundIndex}) => {
     const sprite = state.scratchGui.vm.editingTarget.sprite;

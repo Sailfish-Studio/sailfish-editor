@@ -1,7 +1,6 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import classNames from 'classnames';
 import {defineMessages, injectIntl, intlShape, FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import ReactTooltip from 'react-tooltip';
 
@@ -90,13 +89,6 @@ class ComingSoonContent extends React.Component {
     }
 }
 
-ComingSoonContent.propTypes = {
-    className: PropTypes.string,
-    intl: intlShape,
-    place: PropTypes.oneOf(['top', 'right', 'bottom', 'left']),
-    tooltipId: PropTypes.string.isRequired
-};
-
 ComingSoonContent.defaultProps = {
     place: 'bottom'
 };
@@ -122,16 +114,6 @@ const ComingSoonTooltip = props => (
         />
     </div>
 );
-
-ComingSoonTooltip.propTypes = {
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
-    delayHide: PropTypes.number,
-    delayShow: PropTypes.number,
-    place: PropTypes.oneOf(['top', 'right', 'bottom', 'left']),
-    tooltipClassName: PropTypes.string,
-    tooltipId: PropTypes.string.isRequired
-};
 
 ComingSoonTooltip.defaultProps = {
     delayHide: 0,

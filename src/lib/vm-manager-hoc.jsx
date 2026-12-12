@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from './bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -119,25 +118,6 @@ const vmManagerHOC = function (WrappedComponent) {
             );
         }
     }
-
-    VMManager.propTypes = {
-        canSave: PropTypes.bool,
-        cloudHost: PropTypes.string,
-        fontsLoaded: PropTypes.bool,
-        isLoadingWithId: PropTypes.bool,
-        isPlayerOnly: PropTypes.bool,
-        isStarted: PropTypes.bool,
-        loadingState: PropTypes.oneOf(LoadingStates),
-        locale: PropTypes.string,
-        messages: PropTypes.objectOf(PropTypes.string),
-        onError: PropTypes.func,
-        onLoadedProject: PropTypes.func,
-        onSetProjectUnchanged: PropTypes.func,
-        projectData: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
-        projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        username: PropTypes.string,
-        vm: PropTypes.instanceOf(VM).isRequired
-    };
 
     const mapStateToProps = state => {
         const loadingState = state.scratchGui.projectState.loadingState;

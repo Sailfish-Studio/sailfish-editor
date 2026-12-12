@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from './bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 import {indexForPositionOnList} from './drag-utils';
@@ -109,25 +108,6 @@ const SortableHOC = function (WrappedComponent) {
             );
         }
     }
-
-    SortableWrapper.propTypes = {
-        dragInfo: PropTypes.shape({
-            currentOffset: PropTypes.shape({
-                x: PropTypes.number,
-                y: PropTypes.number
-            }),
-            dragType: PropTypes.string,
-            dragging: PropTypes.bool,
-            index: PropTypes.number
-        }),
-        items: PropTypes.arrayOf(PropTypes.shape({
-            url: PropTypes.string,
-            name: PropTypes.string.isRequired
-        })),
-        onClose: PropTypes.func,
-        onDrop: PropTypes.func,
-        isRtl: PropTypes.bool
-    };
 
     const mapStateToProps = state => ({
         dragInfo: state.scratchGui.assetDrag,

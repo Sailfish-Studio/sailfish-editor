@@ -1,5 +1,4 @@
 import {defineMessages, FormattedMessage, intlShape, injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {APP_NAME} from '../../lib/brand.js';
 import Modal from '../../containers/modal.jsx';
@@ -76,15 +75,5 @@ const UnknownPlatformModal = props => (
         </div>
     </Modal>
 );
-
-UnknownPlatformModal.propTypes = {
-    intl: intlShape,
-    onClose: PropTypes.func.isRequired,
-    canClose: PropTypes.bool,
-    platform: PropTypes.shape({
-        name: PropTypes.string,
-        url: PropTypes.string
-    })
-};
 
 export default injectIntl(UnknownPlatformModal);

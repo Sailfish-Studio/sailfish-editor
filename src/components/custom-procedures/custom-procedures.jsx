@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import Modal from '../../containers/modal.jsx';
 import Box from '../box/box.jsx';
@@ -142,17 +141,5 @@ const CustomProcedures = props => (
         </Box>
     </Modal>
 );
-
-CustomProcedures.propTypes = {
-    componentRef: PropTypes.func.isRequired,
-    intl: intlShape,
-    onAddBoolean: PropTypes.func.isRequired,
-    onAddLabel: PropTypes.func.isRequired,
-    onAddTextNumber: PropTypes.func.isRequired,
-    onCancel: PropTypes.func.isRequired,
-    onOk: PropTypes.func.isRequired,
-    onToggleWarp: PropTypes.func.isRequired,
-    warp: PropTypes.bool.isRequired
-};
 
 export default injectIntl(CustomProcedures);

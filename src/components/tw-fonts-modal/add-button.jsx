@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 import styles from './fonts-modal.module.css';
 
@@ -16,10 +15,5 @@ const AddButton = props => (
         />
     </button>
 );
-
-AddButton.propTypes = {
-    onClick: PropTypes.func.isRequired,
-    disabled: PropTypes.bool
-};
 
 export default AddButton;

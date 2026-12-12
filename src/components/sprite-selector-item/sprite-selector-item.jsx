@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import DeleteButton from '../delete-button/delete-button.jsx';
@@ -96,25 +95,5 @@ const SpriteSelectorItem = props => (
         ) : null}
     </ContextMenuTrigger>
 );
-
-SpriteSelectorItem.propTypes = {
-    className: PropTypes.string,
-    componentRef: PropTypes.func,
-    costumeURL: PropTypes.string,
-    details: PropTypes.string,
-    // eslint-disable-next-line react/forbid-prop-types
-    name: PropTypes.any,
-    number: PropTypes.number,
-    onClick: PropTypes.func,
-    onDeleteButtonClick: PropTypes.func,
-    onDuplicateButtonClick: PropTypes.func,
-    onExportButtonClick: PropTypes.func,
-    onRenameButtonClick: PropTypes.func,
-    onMouseDown: PropTypes.func,
-    onMouseEnter: PropTypes.func,
-    onMouseLeave: PropTypes.func,
-    preventContextMenu: PropTypes.bool,
-    selected: PropTypes.bool.isRequired
-};
 
 export default SpriteSelectorItem;

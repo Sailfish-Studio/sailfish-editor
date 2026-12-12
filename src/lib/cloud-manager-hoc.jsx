@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from './bind-all';
 
 import VM from '@sailfish/vm';
 import CloudProvider from '../lib/cloud-provider';
@@ -169,21 +168,6 @@ const cloudManagerHOC = function (WrappedComponent) {
             );
         }
     }
-
-    CloudManager.propTypes = {
-        canModifyCloudData: PropTypes.bool.isRequired,
-        cloudHost: PropTypes.string,
-        reduxCloudHost: PropTypes.string,
-        cloudVariablesDisabledByUser: PropTypes.bool.isRequired,
-        onSetReduxCloudHost: PropTypes.func,
-        hasCloudPermission: PropTypes.bool,
-        isShowingWithId: PropTypes.bool.isRequired,
-        onInvalidUsername: PropTypes.func,
-        onShowCloudInfo: PropTypes.func,
-        projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-        username: PropTypes.string,
-        vm: PropTypes.instanceOf(VM).isRequired
-    };
 
     CloudManager.defaultProps = {
         cloudHost: null,

@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import VM from '@sailfish/vm';
 import {connect} from 'react-redux';
@@ -58,16 +57,6 @@ class Controls extends React.Component {
         );
     }
 }
-
-Controls.propTypes = {
-    isStarted: PropTypes.bool.isRequired,
-    projectRunning: PropTypes.bool.isRequired,
-    turbo: PropTypes.bool.isRequired,
-    framerate: PropTypes.number.isRequired,
-    interpolation: PropTypes.bool.isRequired,
-    isSmall: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM)
-};
 
 const mapStateToProps = state => ({
     isStarted: state.scratchGui.vmStatus.started,

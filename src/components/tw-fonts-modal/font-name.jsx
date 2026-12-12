@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import styles from './fonts-modal.module.css';
 import FontDropdownItem from './font-dropdown-item.jsx';
 
@@ -157,15 +156,5 @@ class FontName extends React.Component {
         );
     }
 }
-
-FontName.propTypes = {
-    name: PropTypes.string.isRequired,
-    onChange: PropTypes.func.isRequired,
-    fontManager: PropTypes.shape({
-        getUnusedSystemFont: PropTypes.func.isRequired,
-        getUnusedCustomFont: PropTypes.func.isRequired
-    }).isRequired,
-    isCustom: PropTypes.bool.isRequired
-};
 
 export default FontName;

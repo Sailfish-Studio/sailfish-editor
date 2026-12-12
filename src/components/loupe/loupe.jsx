@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 
 import Box from '../box/box.jsx';
 import styles from './loupe.module.css';
@@ -86,21 +85,5 @@ class LoupeComponent extends React.Component {
         );
     }
 }
-
-LoupeComponent.propTypes = {
-    colorInfo: PropTypes.shape({
-        color: PropTypes.shape({
-            r: PropTypes.number,
-            g: PropTypes.number,
-            b: PropTypes.number,
-            a: PropTypes.number
-        }),
-        data: PropTypes.instanceOf(Uint8Array),
-        width: PropTypes.number,
-        height: PropTypes.number,
-        x: PropTypes.number,
-        y: PropTypes.number
-    })
-};
 
 export default LoupeComponent;

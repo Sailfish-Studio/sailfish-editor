@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import AudioTrimmerComponent from '../components/audio-trimmer/audio-trimmer.jsx';
 import DragRecognizer from '../lib/drag-recognizer';
 
@@ -64,13 +63,5 @@ class AudioTrimmer extends React.Component {
         );
     }
 }
-
-AudioTrimmer.propTypes = {
-    onSetTrimEnd: PropTypes.func,
-    onSetTrimStart: PropTypes.func,
-    playhead: PropTypes.number,
-    trimEnd: PropTypes.number,
-    trimStart: PropTypes.number
-};
 
 export default AudioTrimmer;

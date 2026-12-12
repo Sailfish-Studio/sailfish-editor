@@ -1,6 +1,5 @@
 import {connect} from 'react-redux';
-import PropTypes from 'prop-types';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import SB3Downloader from './sb3-downloader.jsx';
 
@@ -48,13 +47,6 @@ const MenuBarHOC = function (WrappedComponent) {
         }
     }
 
-    MenuBarContainer.propTypes = {
-        canCreateNew: PropTypes.bool,
-        canSave: PropTypes.bool,
-        confirmWithMessage: PropTypes.func,
-        projectChanged: PropTypes.bool,
-        showSaveFilePicker: PropTypes.func
-    };
     MenuBarContainer.defaultProps = {
         // default to using standard js confirm
         confirmWithMessage: message => (confirm(message)) // eslint-disable-line no-alert

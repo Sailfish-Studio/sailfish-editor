@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -45,13 +44,6 @@ class Modal extends React.Component {
         return <ModalComponent {...this.props} />;
     }
 }
-
-Modal.propTypes = {
-    id: PropTypes.string.isRequired,
-    isRtl: PropTypes.bool,
-    onRequestClose: PropTypes.func,
-    onRequestOpen: PropTypes.func
-};
 
 const mapStateToProps = state => ({
     isRtl: state.locales.isRtl

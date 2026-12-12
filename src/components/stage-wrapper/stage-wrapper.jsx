@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import classNames from 'classnames';
 import VM from '@sailfish/vm';
@@ -56,16 +55,6 @@ const StageWrapperComponent = function (props) {
             ) : null}
         </Box>
     );
-};
-
-StageWrapperComponent.propTypes = {
-    isEmbedded: PropTypes.bool,
-    isFullScreen: PropTypes.bool,
-    isRendererSupported: PropTypes.bool.isRequired,
-    isRtl: PropTypes.bool.isRequired,
-    loading: PropTypes.bool,
-    stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)).isRequired,
-    vm: PropTypes.instanceOf(VM).isRequired
 };
 
 export default StageWrapperComponent;

@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 
 import DirectionComponent, {RotationStyles} from '../components/direction-picker/direction-picker.jsx';
@@ -51,14 +50,5 @@ class DirectionPicker extends React.Component {
         );
     }
 }
-
-DirectionPicker.propTypes = {
-    direction: PropTypes.number,
-    disabled: PropTypes.bool,
-    labelAbove: PropTypes.bool,
-    onChangeDirection: PropTypes.func,
-    onChangeRotationStyle: PropTypes.func,
-    rotationStyle: PropTypes.string
-};
 
 export default DirectionPicker;

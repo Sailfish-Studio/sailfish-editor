@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import ConnectionModalComponent, {PHASES} from '../components/connection-modal/connection-modal.jsx';
 import VM from '@sailfish/vm';
 import analytics from '../lib/analytics';
@@ -159,12 +158,6 @@ class ConnectionModal extends React.Component {
         );
     }
 }
-
-ConnectionModal.propTypes = {
-    extensionId: PropTypes.string.isRequired,
-    onCancel: PropTypes.func.isRequired,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 const mapStateToProps = state => ({
     extensionId: state.scratchGui.connectionModal.extensionId

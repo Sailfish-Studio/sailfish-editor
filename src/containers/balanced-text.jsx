@@ -7,10 +7,9 @@
  */
 
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import balanceText from 'balance-text';
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 
 class BalancedText extends React.Component {
     constructor (props) {
@@ -83,12 +82,6 @@ class BalancedText extends React.Component {
         );
     }
 }
-
-BalancedText.propTypes = {
-    children: PropTypes.node,
-    resize: PropTypes.bool,
-    style: PropTypes.object // eslint-disable-line react/forbid-prop-types
-};
 
 BalancedText.defaultProps = {
     resize: true

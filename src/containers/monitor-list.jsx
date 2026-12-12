@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 import {injectIntl, intlShape} from 'react-intl';
 
 import {connect} from 'react-redux';
@@ -47,19 +46,6 @@ class MonitorList extends React.Component {
     }
 }
 
-MonitorList.propTypes = {
-    intl: intlShape.isRequired,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    monitorLayout: PropTypes.shape({
-        monitors: PropTypes.object, // eslint-disable-line react/forbid-prop-types
-        savedMonitorPositions: PropTypes.object // eslint-disable-line react/forbid-prop-types
-    }).isRequired,
-    moveMonitorRect: PropTypes.func.isRequired,
-    resetMonitorLayout: PropTypes.func
-};
 const mapStateToProps = state => ({
     customStageSize: state.scratchGui.customStageSize,
     monitors: state.scratchGui.monitors,

@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import keyMirror from 'keymirror';
+import keyMirror from '../../lib/key-mirror';
 
 import Box from '../box/box.jsx';
 import Modal from '../../containers/modal.jsx';
@@ -45,18 +44,6 @@ const ConnectionModalComponent = props => (
         </Box>
     </Modal>
 );
-
-ConnectionModalComponent.propTypes = {
-    connectingMessage: PropTypes.node.isRequired,
-    connectionSmallIconURL: PropTypes.string,
-    connectionTipIconURL: PropTypes.string,
-    name: PropTypes.node,
-    onCancel: PropTypes.func.isRequired,
-    onHelp: PropTypes.func.isRequired,
-    phase: PropTypes.oneOf(Object.keys(PHASES)).isRequired,
-    title: PropTypes.string.isRequired,
-    useAutoScan: PropTypes.bool.isRequired
-};
 
 ConnectionModalComponent.defaultProps = {
     connectingMessage: 'Connecting'

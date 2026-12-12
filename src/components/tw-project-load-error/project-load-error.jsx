@@ -1,6 +1,5 @@
 import {DOCS_ORIGIN} from '../../lib/service-endpoints';
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {FormattedMessage} from 'react-intl';
 import Box from '../box/box.jsx';
@@ -29,11 +28,6 @@ const Link = ({href, children}) => (
         {children || href}
     </a>
 );
-
-Link.propTypes = {
-    children: PropTypes.node,
-    href: PropTypes.string.isRequired
-};
 
 const handleReload = () => {
     window.location.reload();
@@ -117,10 +111,6 @@ const UnavailableLegalReasonsMessage = ({moreUrl}) => (
     </React.Fragment>
 );
 
-UnavailableLegalReasonsMessage.propTypes = {
-    moreUrl: PropTypes.string
-};
-
 /**
  * @param {unknown} error The error that stopped the project from loading.
  * @returns {boolean} true if ProjectLoadError has a friendly message for this error.
@@ -145,11 +135,6 @@ const ProjectLoadError = ({error, isFullScreen}) => (
         </Box>
     </div>
 );
-
-ProjectLoadError.propTypes = {
-    error: PropTypes.instanceOf(Error).isRequired,
-    isFullScreen: PropTypes.bool
-};
 
 export {
     ProjectLoadError as default,

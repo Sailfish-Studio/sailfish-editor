@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import Box from '../box/box.jsx';
 import {FormattedMessage} from 'react-intl';
@@ -60,11 +59,5 @@ const CrashMessage = props => (
         </Box>
     </div>
 );
-
-CrashMessage.propTypes = {
-    eventId: PropTypes.string,
-    errorMessage: PropTypes.string,
-    onReload: PropTypes.func.isRequired
-};
 
 export default CrashMessage;

@@ -16,7 +16,6 @@ import {DESKTOP_ORIGIN, PACKAGER_ORIGIN, DOCS_ORIGIN, ORG_GITHUB_URL} from '../l
  */
 
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
 import {compose} from 'redux';
@@ -304,24 +303,6 @@ class Interface extends React.Component {
         );
     }
 }
-
-Interface.propTypes = {
-    intl: intlShape,
-    hasCloudVariables: PropTypes.bool,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    description: PropTypes.shape({
-        credits: PropTypes.string,
-        instructions: PropTypes.string
-    }),
-    isFullScreen: PropTypes.bool,
-    isLoading: PropTypes.bool,
-    isPlayerOnly: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    projectId: PropTypes.string
-};
 
 const mapStateToProps = state => ({
     hasCloudVariables: state.scratchGui.tw.hasCloudVariables,

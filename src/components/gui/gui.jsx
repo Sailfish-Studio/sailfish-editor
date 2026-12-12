@@ -1,6 +1,5 @@
 import classNames from 'classnames';
-import omit from 'lodash.omit';
-import PropTypes from 'prop-types';
+import omit from '../../lib/omit';
 import React from 'react';
 import {defineMessages, FormattedMessage, injectIntl, intlShape} from 'react-intl';
 import {connect} from 'react-redux';
@@ -455,93 +454,6 @@ const GUIComponent = props => {
     }}</MediaQuery>);
 };
 
-GUIComponent.propTypes = {
-    accountNavOpen: PropTypes.bool,
-    activeTabIndex: PropTypes.number,
-    authorId: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]), // can be false
-    authorThumbnailUrl: PropTypes.string,
-    authorUsername: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]), // can be false
-    backdropLibraryVisible: PropTypes.bool,
-    backpackHost: PropTypes.string,
-    backpackVisible: PropTypes.bool,
-    basePath: PropTypes.string,
-    blocksTabVisible: PropTypes.bool,
-    blocksId: PropTypes.string,
-    canChangeLanguage: PropTypes.bool,
-    canChangeTheme: PropTypes.bool,
-    canCreateCopy: PropTypes.bool,
-    canCreateNew: PropTypes.bool,
-    canEditTitle: PropTypes.bool,
-    canManageFiles: PropTypes.bool,
-    canRemix: PropTypes.bool,
-    canSave: PropTypes.bool,
-    canShare: PropTypes.bool,
-    canUseCloud: PropTypes.bool,
-    cardsVisible: PropTypes.bool,
-    children: PropTypes.node,
-    costumeLibraryVisible: PropTypes.bool,
-    costumesTabVisible: PropTypes.bool,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    enableCommunity: PropTypes.bool,
-    intl: intlShape.isRequired,
-    isCreating: PropTypes.bool,
-    isEmbedded: PropTypes.bool,
-    isFullScreen: PropTypes.bool,
-    isPlayerOnly: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    isShared: PropTypes.bool,
-    isWindowFullScreen: PropTypes.bool,
-    isTotallyNormal: PropTypes.bool,
-    loading: PropTypes.bool,
-    logo: PropTypes.string,
-    onActivateCostumesTab: PropTypes.func,
-    onActivateSoundsTab: PropTypes.func,
-    onActivateTab: PropTypes.func,
-    onClickAccountNav: PropTypes.func,
-    onClickAddonSettings: PropTypes.func,
-    onClickDesktopSettings: PropTypes.func,
-    onClickNewWindow: PropTypes.func,
-    onClickPackager: PropTypes.func,
-    onClickLogo: PropTypes.func,
-    onCloseAccountNav: PropTypes.func,
-    onExtensionButtonClick: PropTypes.func,
-    onOpenCustomExtensionModal: PropTypes.func,
-    onLogOut: PropTypes.func,
-    onOpenRegistration: PropTypes.func,
-    onRequestCloseBackdropLibrary: PropTypes.func,
-    onRequestCloseCostumeLibrary: PropTypes.func,
-    onRequestCloseTelemetryModal: PropTypes.func,
-    onSeeCommunity: PropTypes.func,
-    onShare: PropTypes.func,
-    onShowPrivacyPolicy: PropTypes.func,
-    onStartSelectingFileUpload: PropTypes.func,
-    onTabSelect: PropTypes.func,
-    onTelemetryModalCancel: PropTypes.func,
-    onTelemetryModalOptIn: PropTypes.func,
-    onTelemetryModalOptOut: PropTypes.func,
-    onToggleLoginOpen: PropTypes.func,
-    renderLogin: PropTypes.func,
-    securityManager: PropTypes.shape({}),
-    showComingSoon: PropTypes.bool,
-    showOpenFilePicker: PropTypes.func,
-    showSaveFilePicker: PropTypes.func,
-    soundsTabVisible: PropTypes.bool,
-    stageSizeMode: PropTypes.oneOf(Object.keys(STAGE_SIZE_MODES)),
-    targetIsStage: PropTypes.bool,
-    telemetryModalVisible: PropTypes.bool,
-    theme: PropTypes.instanceOf(Theme),
-    tipsLibraryVisible: PropTypes.bool,
-    usernameModalVisible: PropTypes.bool,
-    settingsModalVisible: PropTypes.bool,
-    customExtensionModalVisible: PropTypes.bool,
-    fontsModalVisible: PropTypes.bool,
-    unknownPlatformModalVisible: PropTypes.bool,
-    invalidProjectModalVisible: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 GUIComponent.defaultProps = {
     backpackHost: null,
     backpackVisible: false,

@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import greenFlagIcon from './icon--green-flag.svg';
@@ -31,12 +30,6 @@ const GreenFlagComponent = function (props) {
             {...componentProps}
         />
     );
-};
-GreenFlagComponent.propTypes = {
-    active: PropTypes.bool,
-    className: PropTypes.string,
-    onClick: PropTypes.func.isRequired,
-    title: PropTypes.string
 };
 GreenFlagComponent.defaultProps = {
     active: false,

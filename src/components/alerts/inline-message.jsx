@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 import Spinner from '../spinner/spinner.jsx';
@@ -26,12 +25,6 @@ const InlineMessageComponent = ({
         {content}
     </div>
 );
-
-InlineMessageComponent.propTypes = {
-    content: PropTypes.element,
-    iconSpinner: PropTypes.bool,
-    level: PropTypes.string
-};
 
 InlineMessageComponent.defaultProps = {
     level: AlertLevels.INFO

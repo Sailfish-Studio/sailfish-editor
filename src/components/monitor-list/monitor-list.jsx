@@ -2,7 +2,6 @@ import React from 'react';
 import classNames from 'classnames';
 import Box from '../box/box.jsx';
 import Monitor from '../../containers/monitor.jsx';
-import PropTypes from 'prop-types';
 import {stageSizeToTransform} from '../../lib/screen-utils';
 
 import styles from './monitor-list.module.css';
@@ -42,20 +41,5 @@ const MonitorList = props => (
             ))}
     </Box>
 );
-
-MonitorList.propTypes = {
-    draggable: PropTypes.bool.isRequired,
-    monitors: PropTypes.shape({
-        valueSeq: PropTypes.func
-    }),
-    onMonitorChange: PropTypes.func.isRequired,
-    stageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number,
-        widthDefault: PropTypes.number,
-        heightDefault: PropTypes.number,
-        scale: PropTypes.number
-    }).isRequired
-};
 
 export default MonitorList;

@@ -1,6 +1,5 @@
 import classNames from 'classnames';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
 import VM from '@sailfish/vm';
@@ -234,28 +233,6 @@ const mapStateToProps = state => ({
     // This is the button's mode, as opposed to the actual current state
     stageSizeMode: state.scratchGui.stageSize.stageSize
 });
-
-StageHeaderComponent.propTypes = {
-    intl: intlShape,
-    customStageSize: PropTypes.shape({
-        width: PropTypes.number,
-        height: PropTypes.number
-    }),
-    showFixedLargeSize: PropTypes.bool,
-    isFullScreen: PropTypes.bool.isRequired,
-    isPlayerOnly: PropTypes.bool.isRequired,
-    onKeyPress: PropTypes.func.isRequired,
-    onSetStageFullScreen: PropTypes.func.isRequired,
-    onSetStageUnFullScreen: PropTypes.func.isRequired,
-    onSetStageLarge: PropTypes.func.isRequired,
-    onSetStageSmall: PropTypes.func.isRequired,
-    onSetStageFull: PropTypes.func.isRequired,
-    onOpenSettings: PropTypes.func.isRequired,
-    isEmbedded: PropTypes.bool.isRequired,
-    stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)),
-    stageSizeMode: PropTypes.oneOf(Object.keys(STAGE_SIZE_MODES)),
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 StageHeaderComponent.defaultProps = {
     stageSizeMode: STAGE_SIZE_MODES.large

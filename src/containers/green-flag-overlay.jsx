@@ -1,6 +1,5 @@
-import bindAll from 'lodash.bindall';
+import bindAll from '../lib/bind-all';
 import React from 'react';
-import PropTypes from 'prop-types';
 
 import {connect} from 'react-redux';
 import VM from '@sailfish/vm';
@@ -43,13 +42,6 @@ class GreenFlagOverlay extends React.Component {
         );
     }
 }
-
-GreenFlagOverlay.propTypes = {
-    className: PropTypes.string,
-    vm: PropTypes.instanceOf(VM),
-    wrapperClass: PropTypes.string,
-    onStarted: PropTypes.func
-};
 
 const mapStateToProps = state => ({
     vm: state.scratchGui.vm

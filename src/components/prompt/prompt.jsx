@@ -1,7 +1,6 @@
 import {PACKAGER_ORIGIN} from '../../lib/service-endpoints';
 import classNames from 'classnames';
 import {defineMessages, FormattedMessage} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 
 import Box from '../box/box.jsx';
@@ -10,7 +9,6 @@ import Modal from '../../containers/modal.jsx';
 import styles from './prompt.module.css';
 import {SCRATCH_MAX_CLOUD_VARIABLES} from '../../lib/tw-cloud-limits';
 import isScratchDesktop from '../../lib/isScratchDesktop.js';
-
 
 const messages = defineMessages({
     forAllSpritesMessage: {
@@ -203,26 +201,5 @@ const PromptComponent = props => (
         </Box>
     </Modal>
 );
-
-PromptComponent.propTypes = {
-    isAddingCloudVariableScratchSafe: PropTypes.bool.isRequired,
-    canAddCloudVariable: PropTypes.bool.isRequired,
-    cloudSelected: PropTypes.bool.isRequired,
-    defaultValue: PropTypes.string,
-    globalSelected: PropTypes.bool.isRequired,
-    isStage: PropTypes.bool.isRequired,
-    showListMessage: PropTypes.bool.isRequired,
-    label: PropTypes.string.isRequired,
-    onCancel: PropTypes.func.isRequired,
-    onChange: PropTypes.func.isRequired,
-    onCloudVarOptionChange: PropTypes.func,
-    onFocus: PropTypes.func.isRequired,
-    onKeyPress: PropTypes.func.isRequired,
-    onOk: PropTypes.func.isRequired,
-    onScopeOptionSelection: PropTypes.func.isRequired,
-    showCloudOption: PropTypes.bool.isRequired,
-    showVariableOptions: PropTypes.bool.isRequired,
-    title: PropTypes.string.isRequired
-};
 
 export default PromptComponent;

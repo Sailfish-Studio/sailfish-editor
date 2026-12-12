@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import omit from 'lodash.omit';
+import omit from './omit';
 import {connect} from 'react-redux';
 import {setFontsLoaded} from '../reducers/fonts-loaded';
 import {loadFonts} from '@sailfish/fonts';
@@ -26,11 +25,6 @@ const FontLoaderHOC = function (WrappedComponent) {
         }
     }
 
-
-    FontLoaderComponent.propTypes = {
-        fontsLoaded: PropTypes.bool.isRequired,
-        onSetFontsLoaded: PropTypes.func.isRequired
-    };
     const mapStateToProps = state => ({
         fontsLoaded: state.scratchGui.fontsLoaded
     });

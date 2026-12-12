@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import VM from '@sailfish/vm';
 import {connect} from 'react-redux';
@@ -108,12 +107,6 @@ class RecordModal extends React.Component {
         );
     }
 }
-
-RecordModal.propTypes = {
-    onClose: PropTypes.func,
-    onNewSound: PropTypes.func,
-    vm: PropTypes.instanceOf(VM)
-};
 
 const mapStateToProps = state => ({
     vm: state.scratchGui.vm

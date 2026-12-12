@@ -1,7 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage, FormattedDate, FormattedTime, FormattedRelative} from 'react-intl';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import styles from './restore-point-modal.module.css';
 import {formatBytes} from '../../lib/tw-bytes-utils';
 import RestorePointAPI from '../../lib/tw-restore-point-api';
@@ -165,18 +164,5 @@ class RestorePoint extends React.Component {
         );
     }
 }
-
-RestorePoint.propTypes = {
-    id: PropTypes.number.isRequired,
-    title: PropTypes.string.isRequired,
-    created: PropTypes.number.isRequired,
-    projectSize: PropTypes.number.isRequired,
-    thumbnailSize: PropTypes.number.isRequired,
-    assets: PropTypes.shape({}).isRequired, // Record<string, number>
-    isExporting: PropTypes.bool.isRequired,
-    onClickDelete: PropTypes.func.isRequired,
-    onClickExport: PropTypes.func.isRequired,
-    onClickLoad: PropTypes.func.isRequired
-};
 
 export default RestorePoint;

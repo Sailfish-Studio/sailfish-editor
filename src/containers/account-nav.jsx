@@ -5,7 +5,6 @@ eventually be consolidated.
 */
 
 import {injectIntl} from 'react-intl';
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -20,16 +19,6 @@ const AccountNav = function (props) {
             {...componentProps}
         />
     );
-};
-
-AccountNav.propTypes = {
-    classroomId: PropTypes.string,
-    isEducator: PropTypes.bool,
-    isRtl: PropTypes.bool,
-    isStudent: PropTypes.bool,
-    profileUrl: PropTypes.string,
-    thumbnailUrl: PropTypes.string,
-    username: PropTypes.string
 };
 
 const mapStateToProps = state => ({

@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {injectIntl, intlShape, defineMessages} from 'react-intl';
 
@@ -176,52 +175,5 @@ class LibraryItem extends React.PureComponent {
         );
     }
 }
-
-LibraryItem.propTypes = {
-    intl: intlShape,
-    bluetoothRequired: PropTypes.bool,
-    collaborator: PropTypes.string,
-    description: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.node
-    ]),
-    disabled: PropTypes.bool,
-    extensionId: PropTypes.string,
-    href: PropTypes.string,
-    featured: PropTypes.bool,
-    hidden: PropTypes.bool,
-    iconMd5: PropTypes.string,
-    iconRawURL: PropTypes.string,
-    icons: PropTypes.arrayOf(
-        PropTypes.shape({
-            baseLayerMD5: PropTypes.string, // 2.0 library format, TODO GH-5084
-            md5ext: PropTypes.string // 3.0 library format
-        })
-    ),
-    id: PropTypes.number.isRequired,
-    incompatibleWithScratch: PropTypes.bool,
-    insetIconURL: PropTypes.string,
-    internetConnectionRequired: PropTypes.bool,
-    isPlaying: PropTypes.bool,
-    name: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.node
-    ]),
-    credits: PropTypes.arrayOf(PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.node
-    ])),
-    docsURI: PropTypes.string,
-    samples: PropTypes.arrayOf(PropTypes.shape({
-        href: PropTypes.string,
-        text: PropTypes.string
-    })),
-    favorite: PropTypes.bool,
-    onFavorite: PropTypes.func,
-    onMouseEnter: PropTypes.func.isRequired,
-    onMouseLeave: PropTypes.func.isRequired,
-    onSelect: PropTypes.func.isRequired,
-    showPlayButton: PropTypes.bool
-};
 
 export default injectIntl(LibraryItem);

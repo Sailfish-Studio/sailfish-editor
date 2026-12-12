@@ -1,5 +1,4 @@
-import bindAll from 'lodash.bindall';
-import PropTypes from 'prop-types';
+import bindAll from '../lib/bind-all';
 import React from 'react';
 import {connect} from 'react-redux';
 
@@ -152,31 +151,6 @@ class SpriteSelectorItem extends React.PureComponent {
         );
     }
 }
-
-SpriteSelectorItem.propTypes = {
-    // eslint-disable-next-line react/forbid-prop-types
-    asset: PropTypes.any,
-    costumeURL: PropTypes.string,
-    dispatchSetHoveredSprite: PropTypes.func.isRequired,
-    // eslint-disable-next-line react/forbid-prop-types
-    dragPayload: PropTypes.any,
-    dragType: PropTypes.string,
-    dragging: PropTypes.bool,
-    // eslint-disable-next-line react/forbid-prop-types
-    id: PropTypes.any,
-    index: PropTypes.number,
-    // eslint-disable-next-line react/forbid-prop-types
-    name: PropTypes.any,
-    onClick: PropTypes.func,
-    onDeleteButtonClick: PropTypes.func,
-    onRenameButtonClick: PropTypes.func,
-    onDrag: PropTypes.func.isRequired,
-    onDuplicateButtonClick: PropTypes.func,
-    onExportButtonClick: PropTypes.func,
-    receivedBlocks: PropTypes.bool.isRequired,
-    selected: PropTypes.bool,
-    vm: PropTypes.instanceOf(VM).isRequired
-};
 
 const mapStateToProps = (state, {id}) => ({
     dragging: state.scratchGui.assetDrag.dragging,

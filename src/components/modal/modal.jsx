@@ -1,5 +1,4 @@
 import classNames from 'classnames';
-import PropTypes from 'prop-types';
 import React from 'react';
 import ReactModal from 'react-modal';
 import {FormattedMessage} from 'react-intl';
@@ -94,20 +93,5 @@ const ModalComponent = props => (
         </Box>
     </ReactModal>
 );
-
-ModalComponent.propTypes = {
-    children: PropTypes.node,
-    className: PropTypes.string,
-    contentLabel: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.object
-    ]).isRequired,
-    fullScreen: PropTypes.bool,
-    headerClassName: PropTypes.string,
-    headerImage: PropTypes.string,
-    isRtl: PropTypes.bool,
-    onHelp: PropTypes.func,
-    onRequestClose: PropTypes.func
-};
 
 export default ModalComponent;

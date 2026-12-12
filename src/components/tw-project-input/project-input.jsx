@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
-import bindAll from 'lodash.bindall';
+import bindAll from '../../lib/bind-all';
 import ReactTooltip from 'react-tooltip';
 import {defineMessages, injectIntl, intlShape} from 'react-intl';
 import {defaultProjectId} from '../../reducers/project-state';
@@ -109,12 +108,6 @@ class ProjectInput extends React.Component {
         );
     }
 }
-
-ProjectInput.propTypes = {
-    intl: intlShape,
-    projectId: PropTypes.string,
-    setProjectId: PropTypes.func
-};
 
 const mapStateToProps = state => ({
     projectId: state.scratchGui.projectState.projectId

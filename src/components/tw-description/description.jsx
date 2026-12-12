@@ -1,15 +1,35 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import {FormattedMessage} from 'react-intl';
 
 import styles from './description.module.css';
-import reactStringReplace from 'react-string-replace';
+
+/**
+ * Split `text` on `regex`, wrapping every match with `replacer(match, index)`.
+ * React can render the resulting array of strings and elements directly.
+ */
+const replaceString = (text, regex, replacer) => {
+    if (typeof text !== 'string') return text;
+    const global = regex.flags.includes('g') ? regex : new RegExp(regex.source, `${regex.flags}g`);
+    const parts = [];
+    let lastIndex = 0;
+    for (const match of text.matchAll(global)) {
+        if (match.index > lastIndex) {
+            parts.push(text.slice(lastIndex, match.index));
+        }
+        parts.push(replacer(match[1], parts.length, match[0]));
+        lastIndex = match.index + match[0].length;
+    }
+    if (lastIndex < text.length) {
+        parts.push(text.slice(lastIndex));
+    }
+    return parts;
+};
 
 const decorate = text => {
     // https://github.com/LLK/scratch-www/blob/25232a06bcceeaddec8fcb24fb63a44d870cf1cf/src/lib/decorate-text.jsx
 
     // Make @mentions clickable
-    text = reactStringReplace(text, /@([\w-]+)/, (match, i) => (
+    text = replaceString(text, /@([\w-]+)/, (match, i) => (
         <a
             href={`https://scratch.mit.edu/users/${match}/`}
             rel="noreferrer"
@@ -19,7 +39,7 @@ const decorate = text => {
 
     // Make links clickable
     const linkRegex = /(https?:\/\/[\w\d_\-.]{1,256}(?:\/(?:\S*[\w:/#[\]@$&'()*+=])?)?(?![^?!,:;\w\s]\S))/g;
-    text = reactStringReplace(text, linkRegex, (match, i) => (
+    text = replaceString(text, linkRegex, (match, i) => (
         <a
             href={match}
             rel="noreferrer"
@@ -28,7 +48,7 @@ const decorate = text => {
     ));
 
     // Make hashtags clickable
-    text = reactStringReplace(text, /#([\w-]+)/g, (match, i) => (
+    text = replaceString(text, /#([\w-]+)/g, (match, i) => (
         <a
             href={`https://scratch.mit.edu/search/projects?q=${match}`}
             key={match + i}
@@ -86,11 +106,5 @@ const Description = ({
         )}
     </div>
 );
-
-Description.propTypes = {
-    instructions: PropTypes.string,
-    credits: PropTypes.string,
-    projectId: PropTypes.string
-};
 
 export default Description;
