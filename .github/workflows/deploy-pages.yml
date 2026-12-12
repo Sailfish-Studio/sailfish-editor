@@ -43,7 +43,8 @@ jobs:
           bun-version: latest
 
       - name: Install
-        run: bun install
+        # 跳过依赖的 lifecycle 脚本：这里只需要运行时代码，native 构建在 CI 上既慢又容易缺系统库。
+        run: bun install --ignore-scripts
 
       - name: Build
         run: cd sailfish-editor && ROOT=/sailfish-editor/ bun run build
