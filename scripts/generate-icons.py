@@ -1,11 +1,18 @@
 """Sailfish Studio 图标生成器。
 
-- 旗鱼：直接沿用第一版品牌图标里的鱼形（白色 + alpha，图层文件
-  static/images/icon-fish.png），只对轮廓做了两次 Chaikin 切角——磨掉尖角，
-  形状、比例、细节（眼睛/胸鳍缺口）都不改。
-- 外框：Lamé 超椭圆 |x/a|^n + |y/b|^n = 1，n = 3.4，曲率连续。
-- 布局：鱼按原始比例（鱼宽 = 画布 × 388/512）放大，水平垂直完全居中。
-- 输出：512.png、192.png、apple-touch-icon.png、favicon.ico（多尺寸）。
+同一只鱼（static/images/icon-fish.png，第一版造型 + 轻微切角）输出两种形态：
+
+需要底板（with base）：
+  - 512.png / 192.png           应用图标，超椭圆底板（PWA any）
+  - maskable-512.png            PWA maskable：整块铺满，内容留安全区
+  - apple-touch-icon.png        iOS：不透明方底（系统自己会切圆角）
+  - favicon.ico                 浏览器标签页：带底板，小尺寸下才认得出来
+
+不需要底板（transparent）：
+  - icon-mark.png               纯标识，透明背景，给站内/文档/合作方等场景
+
+底板形状：Lamé 超椭圆 |x/a|^n + |y/b|^n = 1，n = 3.4，曲率连续。
+布局：鱼按第一版比例（宽 = 画布 × 388/512）放大，水平垂直居中。
 
 用法（需要 Pillow）：
     python3 scripts/generate-icons.py
@@ -28,8 +35,10 @@ BASE = 2048
 TOP = (59, 158, 255)      # #3B9EFF
 BOTTOM = (30, 127, 224)   # #1E7FE0
 
-# 第一版图标里鱼的宽度占比（388 / 512）
-FISH_WIDTH_RATIO = 388 / 512
+FISH_WIDTH_RATIO = 388 / 512          # 应用图标：与第一版一致
+MASKABLE_WIDTH_RATIO = 0.62           # maskable：留安全区
+APPLE_WIDTH_RATIO = 0.70              # iOS：内容别贴边
+MARK_PADDING_RATIO = 0.06             # 纯标识：四周留白
 
 
 def superellipse_points(n: float, samples: int = SAMPLES):
@@ -42,15 +51,19 @@ def superellipse_points(n: float, samples: int = SAMPLES):
         )
 
 
-def background(size: int = BASE) -> Image.Image:
-    gradient = Image.new('RGB', (1, size))
+def gradient(size: int) -> Image.Image:
+    image = Image.new('RGB', (1, size))
     for y in range(size):
         f = y / (size - 1)
-        gradient.putpixel((0, y), tuple(
+        image.putpixel((0, y), tuple(
             round(TOP[i] + (BOTTOM[i] - TOP[i]) * f) for i in range(3)
         ))
-    bg = gradient.resize((size, size))
+    return image.resize((size, size))
 
+
+def squircle_plate(size: int) -> Image.Image:
+    """超椭圆底板（四角透明）。"""
+    bg = gradient(size)
     mask = Image.new('L', (size, size), 0)
     draw = ImageDraw.Draw(mask)
     radius = size / 2.0
@@ -58,39 +71,61 @@ def background(size: int = BASE) -> Image.Image:
         [(radius + x * radius, radius + y * radius) for x, y in superellipse_points(SUPERELLIPSE_N)],
         fill=255
     )
-
     canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
     canvas.paste(bg, (0, 0), mask)
     return canvas
 
 
-def compose(size: int = 512) -> Image.Image:
-    canvas = background(BASE)
+def solid_plate(size: int) -> Image.Image:
+    """整块底板（不透明），用于 maskable / iOS。"""
+    canvas = gradient(size).convert('RGBA')
+    return canvas
 
+
+def load_fish():
     fish = Image.open(IMAGES / 'icon-fish.png').convert('RGBA')
     bbox = fish.getbbox()
-    if bbox:
-        fish = fish.crop(bbox)
+    return fish.crop(bbox) if bbox else fish
 
-    fish_width = round(BASE * FISH_WIDTH_RATIO)
-    fish_height = round(fish.height * fish_width / fish.width)
-    fish = fish.resize((fish_width, fish_height), Image.LANCZOS)
 
-    # 完全居中
-    x = (BASE - fish_width) // 2
-    y = (BASE - fish_height) // 2
-    canvas.alpha_composite(fish, (x, y))
-    return canvas.resize((size, size), Image.LANCZOS)
+def with_fish(plate: Image.Image, fish: Image.Image, ratio: float) -> Image.Image:
+    size = plate.size[0]
+    width = round(size * ratio)
+    height = round(fish.height * width / fish.width)
+    resized = fish.resize((width, height), Image.LANCZOS)
+    x = (size - width) // 2
+    y = (size - height) // 2
+    plate.alpha_composite(resized, (x, y))
+    return plate
 
 
 def main() -> None:
-    master = compose(512)
+    fish = load_fish()
+
+    # 需要底板
+    app_icon = with_fish(squircle_plate(BASE), fish, FISH_WIDTH_RATIO)
+    master = app_icon.resize((512, 512), Image.LANCZOS)
     master.save(IMAGES / '512.png')
     master.resize((192, 192), Image.LANCZOS).save(IMAGES / '192.png')
-    master.resize((180, 180), Image.LANCZOS).save(IMAGES / 'apple-touch-icon.png')
     master.save(STATIC / 'favicon.ico', sizes=[
         (16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)
     ])
+
+    # PWA maskable：整块背景 + 安全区内容
+    maskable = with_fish(solid_plate(BASE), fish, MASKABLE_WIDTH_RATIO)
+    maskable.resize((512, 512), Image.LANCZOS).save(IMAGES / 'maskable-512.png')
+
+    # iOS：不透明方底
+    apple = with_fish(solid_plate(BASE), fish, APPLE_WIDTH_RATIO)
+    apple.resize((180, 180), Image.LANCZOS).save(IMAGES / 'apple-touch-icon.png')
+
+    # 不需要底板：纯标识
+    mark_size = BASE
+    mark = Image.new('RGBA', (mark_size, mark_size), (0, 0, 0, 0))
+    padded = round(mark_size * (1 - MARK_PADDING_RATIO * 2))
+    with_fish(mark, fish, padded / mark_size)
+    mark.resize((512, 512), Image.LANCZOS).save(IMAGES / 'icon-mark.png')
+
     print('icons written to', IMAGES)
 
 
