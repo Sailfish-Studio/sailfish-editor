@@ -4,9 +4,9 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {webpackInlineLoaderCompat} from './vite-plugins/webpack-loader-compat.mjs';
 import {jsonImport} from './vite-plugins/json-import.mjs';
-import {cssModulesCompat} from './vite-plugins/css-modules-compat.mjs';
-import {cjsNamedExports} from './vite-plugins/cjs-named-exports.mjs';
-import {syncRequire} from './vite-plugins/sync-require.mjs';
+import postcssImport from 'postcss-import';
+import postcssSimpleVars from 'postcss-simple-vars';
+import autoprefixer from 'autoprefixer';
 import {twRecolor} from './vite-plugins/tw-recolor.mjs';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -89,9 +89,6 @@ export default defineConfig({
         twRecolor(),
         webpackInlineLoaderCompat(),
         jsonImport(),
-        cssModulesCompat(),
-        cjsNamedExports(),
-        syncRequire(),
         react({
             // @why 上游代码把 JSX 写在 .js 里（scratch-gui 的历史惯例），插件默认只处理
             // .jsx/.tsx，不放宽 include 的话 .js 里的 JSX 会原样进浏览器然后语法报错。
@@ -101,6 +98,23 @@ export default defineConfig({
             jsxRuntime: 'classic'
         })
     ],
+    css: {
+        // @why 复刻 webpack css-loader {modules:true, camelCase:true} 的类名映射：
+        // 既导出原始类名，也导出 - / __ 分隔转驼峰的别名（react-tabs__tab → reactTabsTab）。
+        // Vite 内置 camelCaseOnly 只处理单横线，漏掉 BEM 双下划线，会让 tabStyles.reactTabsTab 变 undefined。
+        modules: {
+            localsConvention: (original, generated) => {
+                const camel = original
+                    .replace(/([-_])+([a-zA-Z0-9])/g, (_, _sep, ch) => ch.toUpperCase());
+                return camel === original ? [generated] : [generated, camel];
+            }
+        },
+        // @constraint 上游 97 个 css 用 @import、14 个用 $var（postcss-simple-vars），
+        // 丢掉任一环都会让样式大面积失效且无报错。Vite 原生 css 走这条 postcss 链。
+        postcss: {
+            plugins: [postcssImport(), postcssSimpleVars(), autoprefixer()]
+        }
+    },
     define: {
         // @constraint global / Buffer 是 webpack 自动注入的 Node 全局，vm 与若干
         // 依赖（buffer、events polyfill）在模块初始化时直接读它们。Vite 只跑浏览器

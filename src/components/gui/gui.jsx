@@ -6,7 +6,7 @@ import {defineMessages, FormattedMessage, injectIntl, intlShape} from 'react-int
 import {connect} from 'react-redux';
 import MediaQuery from 'react-responsive';
 import {Tab, Tabs, TabList, TabPanel} from 'react-tabs';
-import tabStyles from 'react-tabs/style/react-tabs.css';
+import tabStyles from '../../css/vendor/react-tabs.module.css';
 import VM from '@sailfish/vm';
 
 import Blocks from '../../containers/blocks.jsx';
@@ -44,7 +44,7 @@ import {Theme} from '../../lib/themes';
 
 import {isRendererSupported, isBrowserSupported} from '../../lib/tw-environment-support-prober';
 
-import styles from './gui.css';
+import styles from './gui.module.css';
 import addExtensionIcon from './icon--extensions.svg';
 import codeIcon from './icon--code.svg?recolor';
 import costumesIcon from './icon--costumes.svg?recolor';

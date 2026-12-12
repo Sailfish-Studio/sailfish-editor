@@ -11,6 +11,10 @@ import {setPlayer, setFullScreen} from '../reducers/mode.js';
 
 import locales from '@sailfish/i18n';
 import {detectLocale} from './detect-locale';
+// @why 原函数内的同步 require 是历史懒加载写法；Vite 只认静态 import，
+// 提升到这里与 sync-require 插件的改写结果等价，功能不变。
+import * as guiRedux from '../reducers/gui';
+import {ScratchPaintReducer} from './tw-scratch-paint';
 
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 
@@ -45,7 +49,6 @@ const AppStateHOC = function (WrappedComponent, localesOnly) {
             } else {
                 // You are right, this is gross. But it's necessary to avoid
                 // importing unneeded code that will crash unsupported browsers.
-                const guiRedux = require('../reducers/gui');
                 const guiReducer = guiRedux.default;
                 const {
                     guiInitialState,
@@ -55,7 +58,6 @@ const AppStateHOC = function (WrappedComponent, localesOnly) {
                     initEmbedded,
                     initTelemetryModal
                 } = guiRedux;
-                const {ScratchPaintReducer} = require('./tw-scratch-paint');
 
                 let initializedGui = guiInitialState;
                 if (props.isFullScreen || props.isPlayerOnly) {

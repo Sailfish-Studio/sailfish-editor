@@ -5,7 +5,7 @@ import React from 'react';
 import TWRenderRecoloredImage from '../../lib/tw-recolor/render.jsx';
 import filterIcon from './icon--filter.svg?recolor';
 import xIcon from './icon--x.svg?recolor';
-import styles from './filter.css';
+import styles from './filter.module.css';
 
 const FilterComponent = props => {
     const {

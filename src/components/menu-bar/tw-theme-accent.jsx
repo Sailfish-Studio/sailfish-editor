@@ -12,7 +12,7 @@ import {openAccentMenu, accentMenuOpen, closeSettingsMenu} from '../../reducers/
 import {setTheme} from '../../reducers/theme.js';
 import {persistTheme} from '../../lib/themes/themePersistance.js';
 import rainbowIcon from './tw-accent-rainbow.svg';
-import styles from './settings-menu.css';
+import styles from './settings-menu.module.css';
 
 const options = defineMessages({
     [ACCENT_SAILFISH]: {

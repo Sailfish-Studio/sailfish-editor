@@ -19,7 +19,7 @@ import smallStageIcon from './icon--small-stage.svg?recolor';
 import fullStageIcon from './icon--full-stage.svg?recolor';
 import settingsIcon from './icon--settings.svg';
 
-import styles from './stage-header.css';
+import styles from './stage-header.module.css';
 
 import FullscreenAPI from '../../lib/tw-fullscreen-api';
 
