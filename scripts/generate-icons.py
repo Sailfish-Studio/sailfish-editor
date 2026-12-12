@@ -1,11 +1,11 @@
 """Sailfish Studio 图标生成器。
 
-- 外框：Lamé 超椭圆 |x/a|^n + |y/b|^n = 1（n = 3.4，曲率连续，比圆角矩形更圆润）
-- 旗鱼：品牌符号，单独存为 static/images/icon-fish.png（白色 + alpha），
-  轮廓经过 Chaikin 切角平滑处理，转角连续。
-- 布局：按黄金分割 φ = (1+√5)/2 定尺寸，鱼在画布中水平/垂直都居中
-    鱼宽 = 画布 / φ            （61.8%）
-- 渲染：以 2048 合成后 LANCZOS 降采样，输出 512/192/180 与多尺寸 favicon.ico。
+- 旗鱼：直接沿用第一版品牌图标里的鱼形（白色 + alpha，图层文件
+  static/images/icon-fish.png），只对轮廓做了两次 Chaikin 切角——磨掉尖角，
+  形状、比例、细节（眼睛/胸鳍缺口）都不改。
+- 外框：Lamé 超椭圆 |x/a|^n + |y/b|^n = 1，n = 3.4，曲率连续。
+- 布局：鱼按原始比例（鱼宽 = 画布 × 388/512）放大，水平垂直完全居中。
+- 输出：512.png、192.png、apple-touch-icon.png、favicon.ico（多尺寸）。
 
 用法（需要 Pillow）：
     python3 scripts/generate-icons.py
@@ -22,12 +22,14 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / 'static'
 IMAGES = STATIC / 'images'
 
-PHI = (1 + math.sqrt(5)) / 2
 SUPERELLIPSE_N = 3.4
 SAMPLES = 8192
 BASE = 2048
 TOP = (59, 158, 255)      # #3B9EFF
 BOTTOM = (30, 127, 224)   # #1E7FE0
+
+# 第一版图标里鱼的宽度占比（388 / 512）
+FISH_WIDTH_RATIO = 388 / 512
 
 
 def superellipse_points(n: float, samples: int = SAMPLES):
@@ -64,17 +66,17 @@ def background(size: int = BASE) -> Image.Image:
 
 def compose(size: int = 512) -> Image.Image:
     canvas = background(BASE)
+
     fish = Image.open(IMAGES / 'icon-fish.png').convert('RGBA')
-    # 裁到鱼的实际边界，这样“鱼宽 = 画布/φ”才是真的鱼宽
     bbox = fish.getbbox()
     if bbox:
         fish = fish.crop(bbox)
 
-    # 黄金分割定尺寸：鱼宽 = 画布 / φ；位置严格居中
-    fish_width = int(BASE / PHI)
+    fish_width = round(BASE * FISH_WIDTH_RATIO)
     fish_height = round(fish.height * fish_width / fish.width)
     fish = fish.resize((fish_width, fish_height), Image.LANCZOS)
 
+    # 完全居中
     x = (BASE - fish_width) // 2
     y = (BASE - fish_height) // 2
     canvas.alpha_composite(fish, (x, y))
