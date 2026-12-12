@@ -1,3 +1,4 @@
+import {DOCS_ORIGIN} from '../../lib/service-endpoints';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React from 'react';
@@ -7,7 +8,7 @@ import {ProjectUnavailableLegalReasons, ProjectUnsharedError} from '../../lib/tw
 
 import styles from './project-load-error.module.css';
 
-const UNSHARED_DOCS = 'https://docs.turbowarp.org/unshared-projects';
+const UNSHARED_DOCS = `${DOCS_ORIGIN}/unshared-projects`;
 
 const isSafeURL = url => {
     try {

@@ -1,9 +1,10 @@
+import {DOCS_ORIGIN} from '../../lib/service-endpoints';
 import React from 'react';
 import PropTypes from 'prop-types';
 
 const DocumentationLink = ({slug, children}) => (
     <a
-        href={`https://docs.turbowarp.org/${slug}`}
+        href={`${DOCS_ORIGIN}/${slug}`}
         target="_blank"
         rel="noopener noreferrer"
     >

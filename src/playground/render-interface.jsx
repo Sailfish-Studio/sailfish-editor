@@ -1,3 +1,4 @@
+import {DESKTOP_ORIGIN, PACKAGER_ORIGIN, DOCS_ORIGIN, ORG_GITHUB_URL} from '../lib/service-endpoints';
 /**
  * Copyright (C) 2021 Thomas Weber
  *
@@ -128,29 +129,29 @@ const Footer = () => (
                     </a>
                 </div>
                 <div className={styles.footerSection}>
-                    <a href="https://desktop.turbowarp.org/">
+                    <a href={DESKTOP_ORIGIN}>
                         {/* Do not translate */}
                         {'Sailfish Studio Desktop'}
                     </a>
-                    <a href="https://packager.turbowarp.org/">
+                    <a href={PACKAGER_ORIGIN}>
                         {/* Do not translate */}
                         {'Sailfish Studio Packager'}
                     </a>
-                    <a href="https://docs.turbowarp.org/embedding">
+                    <a href={`${DOCS_ORIGIN}/embedding`}>
                         <FormattedMessage
                             defaultMessage="Embedding"
                             description="Link in footer to embedding documentation for embedding link"
                             id="tw.footer.embed"
                         />
                     </a>
-                    <a href="https://docs.turbowarp.org/url-parameters">
+                    <a href={`${DOCS_ORIGIN}/url-parameters`}>
                         <FormattedMessage
                             defaultMessage="URL Parameters"
                             description="Link in footer to URL parameters documentation"
                             id="tw.footer.parameters"
                         />
                     </a>
-                    <a href="https://docs.turbowarp.org/">
+                    <a href={DOCS_ORIGIN}>
                         <FormattedMessage
                             defaultMessage="Documentation"
                             description="Link in footer to additional documentation"
@@ -166,7 +167,7 @@ const Footer = () => (
                             id="tw.feedback"
                         />
                     </a>
-                    <a href="https://github.com/TurboWarp/">
+                    <a href={ORG_GITHUB_URL}>
                         <FormattedMessage
                             defaultMessage="Source Code"
                             description="Link to source code"

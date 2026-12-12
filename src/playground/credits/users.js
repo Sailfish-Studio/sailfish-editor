@@ -1,3 +1,4 @@
+import {AVATARS_ORIGIN} from '../../lib/service-endpoints';
 const shuffle = list => {
     for (let i = list.length - 1; i > 0; i--) {
         const random = Math.floor(Math.random() * (i + 1));
@@ -10,7 +11,7 @@ const shuffle = list => {
 
 const fromHardcoded = ({userID = '0', username}) => {
     const result = {
-        image: `https://trampoline.turbowarp.org/avatars/${userID}`,
+        image: `${AVATARS_ORIGIN}/avatars/${userID}`,
         text: username
     };
     if (username && userID !== '0') {

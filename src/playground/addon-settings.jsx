@@ -1,3 +1,4 @@
+
 /**
  * Copyright (C) 2021 Thomas Weber
  *
@@ -21,7 +22,7 @@ import render from './app-target';
 
 const onExportSettings = settings => {
     const blob = new Blob([JSON.stringify(settings)]);
-    downloadBlob('turbowarp-addon-settings.json', blob);
+    downloadBlob('sailfish-addon-settings.json', blob);
 };
 
 render((
